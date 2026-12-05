@@ -1,0 +1,96 @@
+{
+ "id": "ouija-cat",
+ "deck": "the Ouija Cat deck",
+ "kind": "tarot",
+ "printed_labels": true,
+ "aspect": "7:12",
+ "note": "Our own faces; cards not listed fall back to the 1909 London deck (tools/tarot-board/cards.mjs)",
+ "cards": {
+  "cups-13": {
+   "variants": [
+    {
+     "file": "cups-13-1.webp",
+     "sm": "cups-13-1-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-2.webp",
+     "sm": "cups-13-2-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-3.webp",
+     "sm": "cups-13-3-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-4.webp",
+     "sm": "cups-13-4-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-5.webp",
+     "sm": "cups-13-5-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-6.webp",
+     "sm": "cups-13-6-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-13-7.webp",
+     "sm": "cups-13-7-sm.webp",
+     "w": 700,
+     "h": 1200
+    }
+   ]
+  },
+  "cups-14": {
+   "variants": [
+    {
+     "file": "cups-14-1.webp",
+     "sm": "cups-14-1-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-14-2.webp",
+     "sm": "cups-14-2-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-14-3.webp",
+     "sm": "cups-14-3-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-14-4.webp",
+     "sm": "cups-14-4-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-14-5.webp",
+     "sm": "cups-14-5-sm.webp",
+     "w": 700,
+     "h": 1200
+    },
+    {
+     "file": "cups-14-6.webp",
+     "sm": "cups-14-6-sm.webp",
+     "w": 700,
+     "h": 1200
+    }
+   ]
+  }
+ }
+}
