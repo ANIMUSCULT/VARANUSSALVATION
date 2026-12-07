@@ -1,0 +1,60 @@
+{
+ "note": "Card backs: one set per pull, picked from the seal (tools/tarot-board/backs.mjs)",
+ "aspect": "7:12",
+ "sets": [
+  {
+   "id": "back-01",
+   "name": "Prism",
+   "file": "back-01.webp",
+   "sm": "back-01-sm.webp"
+  },
+  {
+   "id": "back-02",
+   "name": "The Lick",
+   "file": "back-02.webp",
+   "sm": "back-02-sm.webp"
+  },
+  {
+   "id": "back-03",
+   "name": "Two Familiars",
+   "file": "back-03.webp",
+   "sm": "back-03-sm.webp"
+  },
+  {
+   "id": "back-04",
+   "name": "Golden Hour",
+   "file": "back-04.webp",
+   "sm": "back-04-sm.webp"
+  },
+  {
+   "id": "back-05",
+   "name": "Engraving",
+   "file": "back-05.webp",
+   "sm": "back-05-sm.webp"
+  },
+  {
+   "id": "back-06",
+   "name": "Pink Pyramid",
+   "file": "back-06.webp",
+   "sm": "back-06-sm.webp"
+  },
+  {
+   "id": "back-07",
+   "name": "Crazy",
+   "file": "back-07.webp",
+   "sm": "back-07-sm.webp"
+  },
+  {
+   "id": "back-08",
+   "name": "Hookah",
+   "file": "back-08.webp",
+   "sm": "back-08-sm.webp"
+  },
+  {
+   "id": "back-09",
+   "name": "Red Familiar",
+   "file": "back-09.webp",
+   "sm": "back-09-sm.webp"
+  }
+ ]
+}
