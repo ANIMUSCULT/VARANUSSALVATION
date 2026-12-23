@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-QhkCthG/E8F3VwY9yGAKowlqRhIvAFqQWi5l9ZzioLg=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-qD9A5lzJxOGTRqh4z5cLyJ91V2qQEUKRyn7dPmFx0Gw=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-9Z53sqJZymBEltetT19ysaEXqluJRWdUo/I6qMGx1M8=' 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-thnZdCp3Oarm6eqXVp5R2wnue6MZ9RNPxAlv1hv7qUk=' 'sha256-yaaMPDMVwXBwaUrmjKKvicIU4Yfe1QUIC3Vv3fYN7JA=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Numogram · Ouija Cat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=IM+Fell+English&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
 <script>
 /* motion: macOS can ask for less; this site lets you opt back in (stored per browser, all pages) */
 {
@@ -47,25 +47,28 @@ addEventListener('DOMContentLoaded', () => {
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f0d68f;
-  background: rgba(214, 164, 67, 0.12);
-  border: 1px solid rgba(214, 164, 67, 0.6);
+  color: #ffd9cf;
+  background: rgba(248, 131, 125, 0.14);
+  border: 1px solid rgba(248, 131, 125, 0.6);
   padding: 5px 9px;
   cursor: pointer;
   white-space: nowrap;
 }
+/* the colours are the pictures' own: coral, the clock's blue, brass, black */
 :root {
+  --coral: #f8837d;
+  --hot: #ff5148;
+  --blush: #ffd9cf;
+  --blue: #7199b3;
+  --teal: #4f8c94;
+  --deep: #17323d;
   --gold: #d6a443;
   --gold-pale: #f0d68f;
-  --copper: #e9a27e;
-  --cream: #eee4cb;
-  --muted: #a8aecb;
-  --violet: #b49cff;
-  --ice: #9fe3ff;
+  --cream: #ffeee4;
   --amber: #ffb54a;
-  --enamel: #0d2a4a;
+  --ink: #0b0a10;
   --bar: 42px;
-  --display: 'IM Fell English SC', Georgia, serif;
+  --fat: 'Ultra', 'Superclarendon', 'Rockwell', Georgia, serif;
   --serif: 'IM Fell English', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --led: 'VT323', ui-monospace, monospace;
@@ -77,7 +80,7 @@ addEventListener('DOMContentLoaded', () => {
   display: none !important;
 }
 html {
-  background: #04040a;
+  background: var(--ink);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar) + 12px);
 }
@@ -89,15 +92,13 @@ body {
   color: var(--cream);
   font-family: var(--serif);
   background:
-    radial-gradient(90% 55% at 30% 18%, rgba(30, 70, 120, 0.28) 0%, transparent 60%),
-    radial-gradient(120% 60% at 50% 0%, #141626 0%, #07060f 55%, #04040a 100%) fixed;
+    radial-gradient(60% 40% at 12% 62%, rgba(79, 140, 148, 0.24), transparent 70%),
+    radial-gradient(60% 40% at 92% 80%, rgba(248, 131, 125, 0.16), transparent 70%), var(--ink);
   min-height: 100vh;
 }
 .bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   height: var(--bar);
   z-index: 20;
   display: flex;
@@ -114,23 +115,21 @@ body {
   text-transform: uppercase;
   color: var(--cream);
   background: transparent;
-  border: 1px solid rgba(214, 164, 67, 0.5);
+  border: 1px solid rgba(248, 131, 125, 0.5);
   padding: 5px 9px;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
 }
 .bar button[aria-pressed='false'] {
-  opacity: 0.55;
+  opacity: 0.6;
 }
 .bar h1 {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--fat);
   font-weight: 400;
-  font-size: 18px;
-  letter-spacing: 0.1em;
-  color: var(--gold-pale);
-  white-space: nowrap;
+  font-size: 16px;
+  color: var(--coral);
   flex: 1;
 }
 .sr {
@@ -141,90 +140,60 @@ body {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-main {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: calc(var(--bar) + 18px) 16px 24px;
-}
-.title {
-  text-align: center;
-  margin: 0 0 6px;
-}
-.title h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(30px, 4.4vw, 52px);
-  letter-spacing: 0.08em;
-  color: var(--gold-pale);
-  text-shadow: 0 0 28px rgba(240, 190, 90, 0.25);
-}
-.title p {
-  margin: 2px 0 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(238, 228, 203, 0.55);
-}
-.room {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(310px, 0.85fr);
-  gap: 22px;
-  align-items: start;
-  margin-top: 14px;
-}
-/* the drawn console: blue enamel plate in a brass rim (his console's colours) until the render arrives */
-.dialwrap {
+/* ---- the clock ---- */
+.stage {
   position: relative;
-  border-radius: 26px;
-  padding: 14px;
-  background: radial-gradient(70% 70% at 50% 45%, #123a63 0%, #0a2340 55%, #061428 100%);
-  box-shadow:
-    inset 0 0 0 2px rgba(240, 214, 143, 0.55),
-    inset 0 0 0 7px rgba(60, 40, 12, 0.85),
-    inset 0 0 0 9px rgba(214, 164, 67, 0.7),
-    inset 0 0 60px rgba(0, 0, 0, 0.7),
-    0 18px 60px rgba(0, 0, 0, 0.6);
+  margin-top: var(--bar);
+  overflow: hidden;
+  background: #050507;
 }
-.dialwrap::before,
-.dialwrap::after {
-  /* brass screws */
-  content: '';
+.board {
+  --w: min(100vw, calc((100vh - var(--bar) - 104px) * 1.7857));
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 2000 / 1120;
+  margin: 0 auto;
+}
+.board img,
+.board canvas {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  top: 16px;
-  background: radial-gradient(circle at 35% 35%, #fff1c4, #b88a35 55%, #4a3412);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-.dialwrap::before {
-  left: 16px;
-}
-.dialwrap::after {
-  right: 16px;
-}
-#dial {
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#clock,
+#back,
+#top {
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
+}
+#back {
+  mix-blend-mode: screen;
+}
+#front {
+  left: 21%;
+  top: 2.6786%;
+  width: 58%;
+  height: 97.3214%;
+  pointer-events: none;
+}
+#top {
   touch-action: manipulation;
 }
 .omen {
   position: absolute;
   left: 50%;
-  top: 20px;
+  top: 14px;
   transform: translateX(-50%);
   width: min(86%, 520px);
   margin: 0;
   padding: 8px 14px;
   text-align: center;
-  font-style: italic;
-  font-size: 15px;
-  color: #e6dcff;
-  background: rgba(22, 12, 44, 0.78);
-  border: 1px solid rgba(180, 156, 255, 0.45);
+  font-size: 17px;
+  color: #3b0f16;
+  background: #f9aaa1;
+  border: 2px solid #1a1016;
   border-radius: 12px;
   opacity: 0;
   transition: opacity 1.2s ease;
@@ -235,28 +204,26 @@ main {
 }
 .omen b {
   display: block;
-  font-style: normal;
   font-family: var(--mono);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 10px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--violet);
 }
 .say {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 12%;
   transform: translateX(-50%);
-  width: min(88%, 560px);
+  width: max-content;
+  max-width: min(88%, 560px);
   margin: 0;
+  padding: 7px 16px 8px;
   text-align: center;
-  font-size: 17px;
-  font-style: italic;
-  color: var(--gold-pale);
-  text-shadow:
-    0 1px 8px #000,
-    0 0 2px #000;
+  font-size: 18px;
+  color: var(--cream);
+  background: rgba(11, 10, 16, 0.82);
+  border-radius: 999px;
   opacity: 0;
   transition: opacity 0.6s ease;
   pointer-events: none;
@@ -264,114 +231,182 @@ main {
 .say.on {
   opacity: 1;
 }
-.panel {
-  border-radius: 18px;
-  padding: 16px 16px 18px;
-  background: linear-gradient(180deg, rgba(23, 21, 34, 0.94), rgba(10, 9, 16, 0.94));
-  border: 1px solid rgba(214, 164, 67, 0.35);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+/* ---- the sign under the clock: same enamel and brass as her NUMOGRAM plate ---- */
+.sign {
+  scroll-margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+  width: min(900px, calc(100% - 24px));
+  margin: 12px auto 0;
+  padding: 14px 18px 16px;
+  color: #160d12;
+  background: linear-gradient(180deg, #689ea3, #4c868d);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px #2a1d0c,
+    inset 0 0 0 5px #a97f38,
+    inset 0 0 0 6px #2a1d0c,
+    inset 0 0 26px rgba(8, 30, 34, 0.5),
+    0 16px 40px rgba(0, 0, 0, 0.55);
 }
-.panel h3,
-.seed h3,
-.drawer h3 {
-  margin: 0 0 8px;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 20px;
-  letter-spacing: 0.06em;
-  color: var(--gold-pale);
-}
-label.ask {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(238, 228, 203, 0.6);
-  margin-bottom: 6px;
-}
-.row {
+.sign form {
   display: flex;
-  gap: 8px;
+  gap: 10px;
+  align-items: center;
 }
 input[type='text'],
 textarea {
   flex: 1;
   min-width: 0;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 20px;
   color: var(--cream);
-  background: #07070d;
-  border: 1px solid rgba(214, 164, 67, 0.45);
-  border-radius: 10px;
-  padding: 9px 12px;
+  background: #100d14;
+  border: 2px solid #1a1016;
+  border-radius: 8px;
+  padding: 9px 13px;
   outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 217, 207, 0.55);
 }
 input[type='text']:focus,
 textarea:focus {
-  border-color: var(--gold-pale);
-  box-shadow: 0 0 0 3px rgba(240, 214, 143, 0.15);
+  box-shadow: 0 0 0 3px var(--coral);
 }
 .btn {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #1a1206;
-  background: linear-gradient(180deg, #f6dc94, #c9952f);
-  border: 0;
-  border-radius: 10px;
-  padding: 9px 14px;
+  font-family: var(--fat);
+  font-size: 17px;
+  color: #1a0b0f;
+  background: var(--coral);
+  border: 2px solid #1a1016;
+  border-radius: 8px;
+  padding: 9px 18px 10px;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 3px 3px 0 #1a1016;
+}
+.btn:hover {
+  background: #ff9d95;
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1a1016;
 }
 .btn.ghost {
+  font-size: 14px;
   color: var(--cream);
-  background: transparent;
-  border: 1px solid rgba(214, 164, 67, 0.5);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: default;
+  background: #17323d;
 }
 .btn:focus-visible,
 .bar button:focus-visible,
-.seeds button:focus-visible {
-  outline: 2px solid var(--ice);
+.link:focus-visible,
+.seeds button:focus-visible,
+.eye:focus-visible {
+  outline: 3px solid var(--gold-pale);
   outline-offset: 2px;
 }
-.examples {
-  margin: 8px 0 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: rgba(238, 228, 203, 0.5);
+.try {
+  margin: 9px 2px 0;
+  font-size: 16px;
 }
-.examples button {
+.link {
   font: inherit;
-  color: var(--gold-pale);
+  color: inherit;
   background: none;
   border: 0;
-  border-bottom: 1px dotted rgba(240, 214, 143, 0.5);
+  border-bottom: 1.5px solid currentColor;
   padding: 0;
-  margin: 0 4px;
+  margin: 0 5px;
   cursor: pointer;
+}
+.read {
+  margin: 10px 2px 0;
+  font-size: 22px;
+  line-height: 1.35;
+  color: #120a0f;
+}
+.read:empty {
+  display: none;
+}
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 26px 16px 24px;
+}
+/* ---- your card, and the sum ---- */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+h3 {
+  margin: 0 0 10px;
+  font-family: var(--fat);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--coral);
+}
+#card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2000 / 1120;
+  border-radius: 10px;
+}
+.cardw {
+  perspective: 1600px;
+}
+.cardw.deal #card {
+  animation: deal 1s ease-in-out;
+}
+@keyframes deal {
+  0% {
+    transform: rotateY(0);
+  }
+  50% {
+    transform: rotateY(90deg) scale(0.96);
+  }
+  51% {
+    transform: rotateY(-90deg) scale(0.96);
+  }
+  100% {
+    transform: rotateY(0);
+  }
+}
+html:not(.motion-full) .cardw.deal #card {
+  animation: none;
+}
+.under {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.under p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--blush);
 }
 #led {
   display: block;
   width: 100%;
-  height: 64px;
-  margin: 14px 0 12px;
-  border-radius: 8px;
+  height: 58px;
+  margin: 0 0 14px;
+  border-radius: 6px;
   background: #0b0604;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 181, 74, 0.25),
-    inset 0 0 18px rgba(0, 0, 0, 0.9);
+    0 0 0 2px #a97f38,
+    0 0 0 3px #2a1d0c;
 }
 .maths {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
-  color: rgba(238, 228, 203, 0.86);
+  color: rgba(255, 238, 228, 0.9);
 }
 .maths table {
   border-collapse: collapse;
@@ -381,10 +416,8 @@ textarea:focus {
 .maths th {
   text-align: left;
   font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(238, 228, 203, 0.45);
+  font-size: 11px;
+  color: var(--blue);
   padding: 0 6px 4px 0;
 }
 .maths td {
@@ -402,183 +435,150 @@ textarea:focus {
   margin: 4px 0;
 }
 .maths .k {
-  color: var(--gold-pale);
+  color: var(--coral);
 }
 .maths .lbl {
-  color: rgba(238, 228, 203, 0.5);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-family: var(--fat);
+  font-size: 15px;
+  color: var(--coral);
 }
 .empty {
-  font-style: italic;
-  color: rgba(238, 228, 203, 0.5);
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 17px;
+  color: var(--blush);
 }
 ol.steps {
   position: relative;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 0 0 0 32px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.6;
   max-height: 210px;
   overflow: auto;
-  color: rgba(238, 228, 203, 0.55);
+  color: rgba(255, 238, 228, 0.55);
 }
 ol.steps li.now {
   color: var(--amber);
 }
 ol.steps li.done {
-  color: rgba(238, 228, 203, 0.82);
+  color: rgba(255, 238, 228, 0.85);
 }
 ol.steps li.desc::marker {
-  color: var(--violet);
+  color: var(--hot);
 }
-.read {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(214, 164, 67, 0.22);
+/* ---- the omens ---- */
+.seed {
+  margin-top: 44px;
 }
-/* his three eyes, drawn */
-.eyes3 {
+.omens {
   position: relative;
-  flex: 0 0 46px;
-  height: 40px;
-  border-radius: 50% 50% 46% 46%;
-  background: radial-gradient(circle at 50% 30%, #1d1a22, #070609 70%);
-  box-shadow: inset 0 0 0 1px rgba(240, 214, 143, 0.25);
 }
-.eyes3 i {
+.omens img,
+.omens canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2000 / 1120;
+  border-radius: 10px;
+}
+.omens canvas {
   position: absolute;
-  width: 11px;
-  height: 7px;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.eye {
+  position: absolute;
+  width: 3.4%;
+  min-width: 26px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #111 0 1.4px, #d7f36a 2px, #7fae1e 100%);
-  box-shadow: 0 0 6px rgba(200, 240, 90, 0.7);
-  animation: blink 7s infinite;
+  background: none;
+  cursor: pointer;
 }
-.eyes3 i:nth-child(1) {
-  left: 7px;
-  top: 21px;
-}
-.eyes3 i:nth-child(2) {
-  right: 7px;
-  top: 21px;
-}
-.eyes3 i:nth-child(3) {
-  left: 17.5px;
-  top: 8px;
-  width: 11px;
-  height: 7px;
-  animation-delay: 1.3s;
-}
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  95% {
-    transform: scaleY(0.1);
-  }
-}
-html:not(.motion-full) .eyes3 i {
-  animation: none;
-}
-.read p {
+.omtell {
+  position: absolute;
+  z-index: 2;
+  max-width: min(320px, 60%);
   margin: 0;
+  padding: 8px 13px 9px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #160d12;
+  background: #f9aaa1;
+  border: 2px solid #160d12;
+  border-radius: 12px;
+  transform: translate(-50%, calc(-100% - 22px));
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.plant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 26px;
+  margin-top: 18px;
+}
+.lead {
+  margin: 0 0 12px;
   font-size: 18px;
   line-height: 1.45;
-  font-style: italic;
-  color: var(--gold-pale);
+  color: var(--blush);
 }
-.read p.wait {
-  color: rgba(238, 228, 203, 0.45);
+textarea {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  font-size: 18px;
+  border-color: var(--teal);
 }
-.walkbar {
+.row {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
-}
-/* the seed: hyperstition */
-.seed {
-  margin-top: 26px;
-  border-radius: 18px;
-  padding: 18px;
-  background: linear-gradient(180deg, rgba(26, 16, 46, 0.85), rgba(10, 8, 18, 0.9));
-  border: 1px solid rgba(180, 156, 255, 0.3);
-}
-.seed .lead {
-  margin: 0 0 12px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(238, 228, 203, 0.82);
-  max-width: 70ch;
-}
-.seed textarea {
-  width: 100%;
-  min-height: 64px;
-  resize: vertical;
-  font-size: 16px;
-}
-.seed .row {
-  align-items: flex-end;
-  margin-top: 8px;
+  align-items: center;
   justify-content: space-between;
+  margin-top: 8px;
 }
-.seed .count {
+.count {
   font-family: var(--mono);
-  font-size: 11px;
-  color: rgba(238, 228, 203, 0.45);
+  font-size: 12px;
+  color: var(--blue);
 }
 .seeds {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 0;
-  display: grid;
-  gap: 8px;
 }
 .seeds li {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 34px 1fr auto;
   gap: 12px;
   align-items: center;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid rgba(180, 156, 255, 0.2);
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(113, 153, 179, 0.35);
 }
-.seeds li.loose {
-  border-color: rgba(180, 156, 255, 0.6);
-  box-shadow: 0 0 18px rgba(180, 156, 255, 0.15);
+.seeds li.on {
+  background: linear-gradient(90deg, rgba(248, 131, 125, 0.2), transparent);
 }
 .seeds .zn {
-  font-family: var(--led);
+  font-family: var(--fat);
   font-size: 30px;
   line-height: 1;
-  color: var(--violet);
-  width: 26px;
+  color: var(--coral);
   text-align: center;
 }
 .seeds .tx {
-  font-style: italic;
-  font-size: 16px;
+  font-size: 18px;
   overflow-wrap: anywhere;
 }
 .seeds .meta {
   display: block;
-  font-style: normal;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: rgba(238, 228, 203, 0.5);
+  font-size: 11.5px;
+  color: var(--blue);
   margin-top: 3px;
 }
 .meter {
@@ -588,39 +588,36 @@ html:not(.motion-full) .eyes3 i {
   margin-right: 6px;
 }
 .meter i {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(180, 156, 255, 0.55);
+  border: 1px solid var(--coral);
 }
 .meter i.f {
-  background: var(--violet);
-  box-shadow: 0 0 5px rgba(180, 156, 255, 0.7);
+  background: var(--coral);
 }
 .seeds button {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(238, 228, 203, 0.7);
+  font-size: 11px;
+  color: var(--blush);
   background: none;
-  border: 1px solid rgba(238, 228, 203, 0.25);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 217, 207, 0.4);
+  border-radius: 6px;
   padding: 5px 8px;
   cursor: pointer;
 }
-/* the drawer: how the labyrinth works */
+/* ---- the drawer ---- */
 .drawer {
   position: fixed;
   top: var(--bar);
   right: 0;
   bottom: 0;
   z-index: 30;
-  width: min(560px, 100vw);
+  width: min(520px, 100vw);
   overflow: auto;
   padding: 18px 22px 60px;
-  background: linear-gradient(180deg, #120f1a, #08070d);
-  border-left: 1px solid rgba(214, 164, 67, 0.4);
+  background: #101a20;
+  border-left: 5px solid #a97f38;
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.6);
   transform: translateX(104%);
   transition: transform 0.45s ease;
@@ -638,35 +635,33 @@ html:not(.motion-full) .drawer {
   top: 0;
   float: right;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--cream);
-  background: #120f1a;
-  border: 1px solid rgba(214, 164, 67, 0.5);
-  border-radius: 8px;
+  background: #101a20;
+  border: 1px solid var(--coral);
+  border-radius: 6px;
   padding: 6px 10px;
   cursor: pointer;
 }
 .drawer h4 {
-  margin: 22px 0 6px;
-  font-family: var(--display);
+  margin: 24px 0 6px;
+  font-family: var(--fat);
   font-weight: 400;
   font-size: 18px;
-  color: var(--gold-pale);
-  letter-spacing: 0.04em;
+  color: var(--coral);
 }
-.drawer p,
-.drawer li {
-  font-size: 16px;
-  line-height: 1.55;
-  color: rgba(238, 228, 203, 0.86);
+.drawer p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255, 238, 228, 0.9);
 }
-.drawer code,
 .drawer .m {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--amber);
+}
+.drawer .tw {
+  overflow-x: auto;
 }
 .drawer table {
   border-collapse: collapse;
@@ -676,19 +671,19 @@ html:not(.motion-full) .drawer {
 }
 .drawer td,
 .drawer th {
-  border: 1px solid rgba(214, 164, 67, 0.22);
+  border: 1px solid rgba(113, 153, 179, 0.35);
   padding: 4px 8px;
   text-align: center;
 }
 .drawer th {
   font-weight: 400;
-  color: rgba(238, 228, 203, 0.55);
+  color: var(--blue);
 }
 .scrim {
   position: fixed;
   inset: var(--bar) 0 0 0;
   z-index: 29;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.25);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s;
@@ -698,29 +693,43 @@ html:not(.motion-full) .drawer {
   pointer-events: auto;
 }
 .foot {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 16px 40px;
+  padding: 14px 16px 40px;
   font-size: 11.5px;
   font-family: var(--mono);
-  letter-spacing: 0.06em;
-  color: rgba(238, 228, 203, 0.5);
+  color: rgba(255, 238, 228, 0.55);
 }
 @media (max-width: 900px) {
-  .room {
-    grid-template-columns: 1fr;
+  .work,
+  .plant {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .dialwrap {
-    padding: 8px;
-    border-radius: 20px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  /* a phone held upright: the clock fills the width, the shelves either side are cropped */
+  .board {
+    --w: calc(100vw * 2000 / 1170);
+    margin-left: calc(100vw * -412 / 1170);
   }
   .say {
-    position: static;
-    transform: none;
-    width: auto;
-    min-height: 2.8em;
-    margin: 6px 8px 2px;
-    font-size: 15px;
+    font-size: 16px;
+    bottom: 4%;
+    border-radius: 14px;
+  }
+  .read {
+    font-size: 20px;
+  }
+  .sign {
+    padding: 13px 14px 15px;
+  }
+  .omtell {
+    font-size: 14px;
+    padding: 5px 9px 6px;
+  }
+  .under {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>
@@ -879,96 +888,111 @@ html:not(.motion-full) .drawer {
 <header class="bar">
   <h1>Numogram</h1>
   <button type="button" id="bHow" aria-controls="how" aria-expanded="false">How it works</button>
-  <button type="button" id="bSeed">Seed an omen</button>
+  <button type="button" id="bLines" aria-pressed="false" title="Every rung, current and gate, drawn over the clock">Lines</button>
+  <button type="button" id="bSeed">Omens</button>
   <button type="button" id="bSound" aria-pressed="true" title="The zone drones">Sound</button>
 </header>
-<main>
-  <div class="title">
-    <h2>The Numogram</h2>
-    <p>A decimal labyrinth · zones 0 to 9 · he works the planchette</p>
+<section class="stage" id="stage" aria-label="The clock">
+  <div class="board" id="board">
+    <img id="clock" src="numogram-clock.webp" alt="A pink three-eyed Sphynx smoking a hookah in front of a big blue clock with ten hours, 0 to 9. The sign under him says Numogram.">
+    <canvas id="back" aria-hidden="true"></canvas>
+    <img id="front" src="numogram-front.webp" alt="">
+    <canvas id="top" role="img" aria-label="The planchette on the clock"></canvas>
   </div>
-  <div class="room">
-    <div class="dialwrap">
-      <canvas id="dial" role="img" aria-label="The labyrinth: ten zones on a brass dial, five rungs joining the pairs that make nine, currents inside, gates outside"></canvas>
-      <p class="omen" id="omen" aria-live="polite"></p>
-      <p class="say" id="say" aria-hidden="true"></p>
-    </div>
-    <section class="panel" aria-labelledby="hAsk">
-      <h3 id="hAsk">Ask the labyrinth</h3>
-      <form id="ask" autocomplete="off">
-        <label class="ask" for="q">A word, a name, a date or a question</label>
-        <div class="row">
-          <input type="text" id="q" maxlength="80" placeholder="e.g. your name" spellcheck="false">
-          <button class="btn" type="submit" id="go">Walk</button>
-        </div>
-      </form>
-      <p class="examples">Try <button type="button" data-ex="Ouija Cat">Ouija Cat</button><button type="button" data-ex="13 March 1999">a date</button><button type="button" data-ex="Will it come back?">a question</button></p>
-      <canvas id="led" aria-hidden="true"></canvas>
-      <div class="maths" id="maths" aria-live="polite"><p class="empty">The sum shows here, step by step, so you can do it by hand next time.</p></div>
-      <span class="maths"><span class="lbl">The walk</span></span>
+  <p class="omen" id="omen" aria-live="polite"></p>
+  <p class="say" id="say" aria-hidden="true"></p>
+</section>
+<div class="sign">
+  <form id="ask" autocomplete="off">
+    <label class="sr" for="q">A word, a name, a date or a question</label>
+    <input type="text" id="q" maxlength="80" placeholder="A name, a date, a question" spellcheck="false">
+    <button class="btn" type="submit" id="go">Walk</button>
+    <button class="btn ghost" type="button" id="skip" hidden>Skip</button>
+  </form>
+  <p class="try" id="try">Or try<button type="button" class="link" data-ex="Ouija Cat">Ouija Cat</button><button type="button" class="link" data-ex="13 March 1999">a date</button><button type="button" class="link" data-ex="Will they text back?">will they text back?</button></p>
+  <p class="read" id="read" aria-live="polite"></p>
+</div>
+<main>
+  <div class="work">
+    <section aria-labelledby="hCard">
+      <h3 id="hCard">Your card</h3>
+      <div class="cardw" id="cardw"><canvas id="card" width="2000" height="1120" role="img" aria-label="The reading card, waiting for your numbers"></canvas></div>
+      <div class="under">
+        <p id="cardNote">Walk something and the big numbers turn into yours: your root on the left, where he left you on the right, and the whole sum in Roman numerals at the top.</p>
+        <button class="btn" type="button" id="keep" hidden>Keep it</button>
+      </div>
+      <div class="maths" id="walkLbl" hidden><span class="lbl">The walk</span></div>
       <ol class="steps" id="steps"></ol>
-      <div class="walkbar" id="walkbar" hidden>
-        <button class="btn ghost" type="button" id="skip">Skip to the end</button>
-      </div>
-      <div class="read">
-        <div class="eyes3" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p id="read" class="wait" aria-live="polite">He reads you at the bottom of the labyrinth.</p>
-      </div>
+    </section>
+    <section aria-labelledby="hSum">
+      <h3 id="hSum">The sum</h3>
+      <canvas id="led" aria-hidden="true"></canvas>
+      <div class="maths" id="maths"><p class="empty">Every step gets written down here, so you can check his work.</p></div>
     </section>
   </div>
 
   <section class="seed" id="seedbox" aria-labelledby="hSeed">
-    <h3 id="hSeed">Seed an omen</h3>
-    <p class="lead">Write a small fiction or a wish. It's counted into a zone and planted there. Every time it surfaces on a later visit, or your walk passes through its zone, it comes back a little stronger. Nine returns and it's loose: circulating without you. It stays in this browser only.</p>
-    <textarea id="seedText" maxlength="140" placeholder="A small fiction, in the present tense: “The red door is already open.”"></textarea>
-    <div class="row">
-      <span class="count" id="seedCount">0 / 140</span>
-      <button class="btn" type="button" id="seedGo">Seed it</button>
+    <h3 id="hSeed">Omens</h3>
+    <div class="omens" id="omens">
+      <img src="numogram-omens.webp" loading="lazy" alt="A three-eyed cat curled through a pink ring of numbers under the stars, with thirteen shut eyes along its blue back">
+      <canvas id="omcv" aria-hidden="true"></canvas>
+      <p class="omtell" id="tell" hidden></p>
     </div>
-    <ul class="seeds" id="seeds"></ul>
+    <div class="plant">
+      <div>
+        <p class="lead">Write down something you want to happen as if it already did. It gets a number, and one of the eyes on his back opens to look after it. It turns up again when you visit, or when a walk crosses its number. After nine returns it can manage without you.</p>
+        <label class="sr" for="seedText">Your omen</label>
+        <textarea id="seedText" maxlength="140" placeholder="The landlord fixed the boiler and apologised."></textarea>
+        <div class="row">
+          <span class="count" id="seedCount">0 / 140</span>
+          <button class="btn" type="button" id="seedGo">Plant it</button>
+        </div>
+      </div>
+      <ul class="seeds" id="seeds"></ul>
+    </div>
   </section>
 </main>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="how" aria-labelledby="hHow" aria-hidden="true">
   <button class="x" type="button" id="howX">Close</button>
-  <h3 id="hHow">How the labyrinth works</h3>
-  <p>Everything here is plain arithmetic on the digits 0 to 9. Learn it once and you can walk it on paper.</p>
+  <h3 id="hHow">How it works</h3>
+  <p>It's all adding and taking away with the digits <span class="m">0</span> to <span class="m">9</span>. Do it once with him and you can do it on the back of an envelope. While this is open, the clock shows every line.</p>
 
-  <h4>1 · Ten zones</h4>
-  <p>The labyrinth has ten zones, one for each digit. On his dial they run up the left side from <span class="m">0</span> to <span class="m">4</span> and down the right from <span class="m">5</span> to <span class="m">9</span>, so every zone faces its twin across the dial.</p>
-  <table id="tZones"></table>
+  <h4>1. The ten-hour clock</h4>
+  <p>Ten zones, one for each digit. They run clockwise from the eye at the top: <span class="m">0 1 2 3 4</span> down the right, then <span class="m">5 6 7 8 9</span> back up the left. Any two numbers level with each other add up to nine.</p>
+  <div class="tw"><table id="tZones"></table></div>
 
-  <h4>2 · Words into digits</h4>
-  <p>The old alphanumeric count: the digits keep their own values and the letters carry on from ten, <span class="m">A = 10</span>, <span class="m">B = 11</span> … <span class="m">Z = 35</span>. It's counting in base 36, where every symbol is a number. Accents are dropped; spaces and marks don't count.</p>
-  <p>A number bigger than 9 is reduced by its <b>digit sum</b>: add its digits, again if needed, until one digit is left. <span class="m">29 → 2 + 9 = 11 → 1 + 1 = 2</span>. So <span class="m">T</span> lives in zone 2.</p>
-  <p>Each character goes to its zone, in order: that's the planchette's trail. Then all the values are added and reduced: that's your <b>root</b>.</p>
+  <h4>2. Words into digits</h4>
+  <p>The old alphanumeric count: digits keep their own value and the letters carry on from ten, <span class="m">A = 10</span>, <span class="m">B = 11</span>, up to <span class="m">Z = 35</span>. Accents are dropped. Spaces and punctuation don't count.</p>
+  <p>Anything bigger than <span class="m">9</span> is cut down by adding its digits, again if needed. <span class="m">T = 29 → 2 + 9 = 11 → 1 + 1 = 2</span>, so T lives in zone <span class="m">2</span>.</p>
+  <p>The planchette visits each letter's zone in order. Then all the values are added together and cut down to one digit, and that digit is your <b>root</b>.</p>
 
-  <h4>3 · Syzygies: the five rungs</h4>
-  <p>A syzygy is a pair of zones that add up to nine. There are exactly five: <span class="m">0::9</span>, <span class="m">1::8</span>, <span class="m">2::7</span>, <span class="m">3::6</span>, <span class="m">4::5</span>. On the dial each pair is joined by a straight rung, so the labyrinth has a ladder through its middle. Moving from a zone to its twin is <b>crossing the syzygy</b>.</p>
+  <h4>3. Syzygies, the five rungs</h4>
+  <p>A syzygy is a pair that adds up to nine. There are five: <span class="m">0::9</span>, <span class="m">1::8</span>, <span class="m">2::7</span>, <span class="m">3::6</span>, <span class="m">4::5</span>. Each pair is joined straight across the clock, behind him. Going from a number to its twin is called crossing.</p>
 
-  <h4>4 · Currents</h4>
-  <p>Every syzygy carries a current: the difference of its pair. <span class="m">9 − 0 = 9</span>, <span class="m">8 − 1 = 7</span>, <span class="m">7 − 2 = 5</span>, <span class="m">6 − 3 = 3</span>, <span class="m">5 − 4 = 1</span>. The five currents are the five odd digits, and on the dial they stack in order, 1 at the top rung to 9 at the bottom. Each current flows out of the middle of its rung into the zone with its number: that's <b>riding the current</b>.</p>
+  <h4>4. Currents</h4>
+  <p>Take the smaller of the pair from the bigger one and you get its current: <span class="m">9 − 0 = 9</span>, <span class="m">8 − 1 = 7</span>, <span class="m">7 − 2 = 5</span>, <span class="m">6 − 3 = 3</span>, <span class="m">5 − 4 = 1</span>. The current starts in the middle of the rung and runs to the zone with that number. Going down the clock the middles are the big eye, the top of his head, his third eye, the hookah bowl and the brass globe.</p>
 
-  <h4>5 · Gates</h4>
-  <p>Each zone has a gate. Add every digit from 0 up to the zone (its triangular number), then reduce. Zone 4: <span class="m">0 + 1 + 2 + 3 + 4 = 10 → 1</span>, so gate 4 drops to zone 1. Gates are drawn outside the ring; three zones (0, 1 and 9) gate into themselves.</p>
-  <table id="tGates"></table>
+  <h4>5. Gates</h4>
+  <p>Add up every digit from <span class="m">0</span> to the zone you're in, then cut it down. Zone <span class="m">4</span>: <span class="m">0 + 1 + 2 + 3 + 4 = 10 → 1</span>, so gate <span class="m">4</span> drops you in zone <span class="m">1</span>. Gates run round the outside. Three of them (<span class="m">0</span>, <span class="m">1</span> and <span class="m">9</span>) lead straight back to themselves.</p>
+  <div class="tw"><table id="tGates"></table></div>
 
-  <h4>6 · The 45 paths</h4>
-  <p>Any two different zones are joined by a path: 45 in all (10 × 9 ÷ 2). We number them by the same triangle the gates use: the path between a higher zone <span class="m">a</span> and a lower zone <span class="m">b</span> is number <span class="m">a(a − 1) ÷ 2 + b + 1</span>. Path 1 joins 1 and 0; path 45 joins 9 and 8. On his trail, a step that isn't a crossing, a current or a gate is a path, and you see its number.</p>
+  <h4>6. The 45 paths</h4>
+  <p>Every pair of zones has a path, 45 in all, and each has a number: for a higher zone <span class="m">a</span> and a lower zone <span class="m">b</span> it's <span class="m">a(a − 1) ÷ 2 + b + 1</span>. Path <span class="m">1</span> joins <span class="m">1::0</span>. Path <span class="m">45</span> joins <span class="m">9::8</span>. When a step isn't a crossing, a current or a gate, the list gives you its path number.</p>
 
-  <h4>7 · The descent</h4>
-  <p>When the trail is done, the planchette gathers to your root and makes the descent: it <b>crosses</b> the root's syzygy, <b>rides</b> that syzygy's current, and <b>drops</b> through the gate where the current lands. Work it through and you'll find something the labyrinth keeps to itself: every descent ends in zone 1, 6 or 9.</p>
-  <table id="tDesc"></table>
+  <h4>7. The descent</h4>
+  <p>After the last letter the planchette goes to your root, crosses to its twin, rides that pair's current and drops through the gate at the end. Try all ten roots and you'll only ever land on <span class="m">1</span>, <span class="m">6</span> or <span class="m">9</span>.</p>
+  <div class="tw"><table id="tDesc"></table></div>
 
-  <h4>8 · Hyperstition</h4>
-  <p>A hyperstition is a fiction that makes itself real by being passed around: told, retold, believed a little more each time, until the world starts arranging itself to match. Seeding an omen here is the small version. Write it in the present tense, as if it's already true; plant it; then leave it alone. It's counted into a zone like any word, and it comes back on its own: once a day when you visit, and whenever your walk passes through its zone. Nine returns and it's loose.</p>
+  <h4>8. Hyperstition</h4>
+  <p>A hyperstition is a made-up thing that comes true because people keep repeating it. Rumours do it, and so do bank runs. An omen is a small one: write it in the past or present tense, plant it, and leave it alone. It comes back once a day when you visit, and any time your walk crosses its number.</p>
 
-  <h4>9 · The sound</h4>
-  <p>Each zone hums its own drone, tuned in F♯ minor in pure ratios from a low F♯: crossing a rung rings both twins, a current sweeps, a gate drops a low beat. The volume slider in the bar sets it, and Sound turns it off.</p>
+  <h4>9. The sound</h4>
+  <p>Each zone hums its own note, in F♯ minor. Crossing rings both twins, a current sweeps, a gate thumps. The cat with the yarn is the volume, and Sound turns the hum off.</p>
 </aside>
 
-<div class="foot" id="foot">Nothing leaves your browser: your words and your seeded omens stay on this device. The labyrinth is base 36 counting (A = 10 … Z = 35), digit sums, pairs that make nine, their differences and triangular gates.</div>
+<div class="foot" id="foot">Your words, your card and your omens stay in this browser. Nothing is sent anywhere.</div>
 
 <script>
 (() => {
@@ -1056,217 +1080,96 @@ html:not(.motion-full) .drawer {
     return { text, rows, total, root, t, c, g, steps };
   }
 
-  /* ======================= the dial ======================= */
-  const cv = $('dial'),
-    cx2 = cv.getContext('2d');
-  const G = { w: 0, cx: 0, cy: 0, R: 0, P: [], dpr: 1, stat: null };
-  const ANG = z => ((108 + z * 36) * Math.PI) / 180; // 4::5 at the top, 0::9 at the bottom; every rung level
-  const rungMid = lo => {
-    const a = G.P[lo],
-      b = G.P[9 - lo];
-    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-  };
-  // a current: from the middle of its rung, bending inward, into the zone that bears its number
-  function currentCurve(lo) {
-    const m = rungMid(lo),
-      c = current(lo),
-      p = G.P[c];
-    // bend toward the opposite side of the centre for a soft arc
-    const mx = (m.x + p.x) / 2,
-      my = (m.y + p.y) / 2;
-    const dx = p.x - m.x,
-      dy = p.y - m.y,
-      L = Math.hypot(dx, dy) || 1;
-    const side = lo % 2 ? 1 : -1;
-    const k = Math.min(0.32, 0.18 + L / G.R / 8);
-    return { a: m, c: { x: mx - (dy / L) * L * k * side, y: my + (dx / L) * L * k * side }, b: p };
-  }
-  // a gate: an arc outside the ring (or a small loop for a zone that gates into itself)
-  function gateCurve(z) {
-    const g = gate(z),
-      a = G.P[z],
-      b = G.P[g];
-    if (g === z) {
-      const t = ANG(z),
-        o = G.R * 1.2,
-        s = 0.22;
-      return {
-        a,
-        c1: { x: G.cx + Math.cos(t - s) * o * 1.08, y: G.cy + Math.sin(t - s) * o * 1.08 },
-        c2: { x: G.cx + Math.cos(t + s) * o * 1.08, y: G.cy + Math.sin(t + s) * o * 1.08 },
-        b,
-        loop: true,
-      };
-    }
-    let t1 = ANG(z),
-      t2 = ANG(g);
-    let d = t2 - t1;
-    while (d > Math.PI) d -= 2 * Math.PI;
-    while (d < -Math.PI) d += 2 * Math.PI;
-    const tm = t1 + d / 2,
-      r = G.R * (1.16 + 0.42 * (Math.abs(d) / Math.PI));
-    return { a, c: { x: G.cx + Math.cos(tm) * r, y: G.cy + Math.sin(tm) * r }, b };
-  }
+  /* ======================= the clock =======================
+     Everything is drawn in the picture's own units, 2000 x 1120. Two canvases: `back` lies between the clock face and the
+     cut-out of him (numogram-front.webp), so the lines run behind him; `top` is over everything. */
+  const IW = 2000,
+    IH = 1120,
+    CC = { x: 997, y: 522 }; // the middle of the clock
+  // where the ten numbers are painted (NUMS in tools/numogram-board/clock.py)
+  const P = [
+    [1131, 96],
+    [1291, 172],
+    [1368, 312],
+    [1425, 522],
+    [1368, 737],
+    [618, 741],
+    [557, 522],
+    [620, 312],
+    [697, 172],
+    [863, 96],
+  ].map(([x, y]) => ({ x, y }));
+  // the middle of each rung, top to bottom: the big eye, the top of his head, his third eye, the bowl, the globe
+  const MID = [
+    [995, 125],
+    [997, 226],
+    [997, 300],
+    [996, 538],
+    [996, 770],
+  ].map(([x, y]) => ({ x, y }));
+  const NR = 52; // a number's reach
+  const cvB = $('back'),
+    cvT = $('top'),
+    xb = cvB.getContext('2d'),
+    xt = cvT.getContext('2d');
+  const front = $('front'),
+    lids = new Image();
+  lids.src = 'numogram-lids.webp'; // his eyelids: box 850,260 to 1140,400
   const quad = (q, t) => ({
     x: (1 - t) * (1 - t) * q.a.x + 2 * (1 - t) * t * q.c.x + t * t * q.b.x,
     y: (1 - t) * (1 - t) * q.a.y + 2 * (1 - t) * t * q.c.y + t * t * q.b.y,
   });
-  const cubic = (q, t) => {
-    const u = 1 - t;
-    return {
-      x: u * u * u * q.a.x + 3 * u * u * t * q.c1.x + 3 * u * t * t * q.c2.x + t * t * t * q.b.x,
-      y: u * u * u * q.a.y + 3 * u * u * t * q.c1.y + 3 * u * t * t * q.c2.y + t * t * t * q.b.y,
-    };
-  };
-  const onGate = (q, t) => (q.loop ? cubic(q, t) : quad(q, t));
-  const strokeGate = (ctx, q) => {
-    ctx.beginPath();
-    ctx.moveTo(q.a.x, q.a.y);
-    if (q.loop) ctx.bezierCurveTo(q.c1.x, q.c1.y, q.c2.x, q.c2.y, q.b.x, q.b.y);
-    else ctx.quadraticCurveTo(q.c.x, q.c.y, q.b.x, q.b.y);
-    ctx.stroke();
-  };
-
-  function layout() {
-    const r = cv.getBoundingClientRect();
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    const w = Math.max(240, Math.round(r.width));
-    G.w = w;
-    G.dpr = dpr;
-    cv.width = Math.round(w * dpr);
-    cv.height = Math.round(w * dpr);
-    G.cx = w / 2;
-    G.cy = w / 2 + w * 0.01;
-    G.R = w * 0.315;
-    G.P = [...Array(10)].map((_, z) => ({ x: G.cx + Math.cos(ANG(z)) * G.R, y: G.cy + Math.sin(ANG(z)) * G.R }));
-    G.stat = drawStatic();
+  const line = (f, n = 28) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+  // a rung: level, sagging just enough to pass through its middle
+  const RUNG = MID.map((m, lo) => {
+    const a = P[lo],
+      b = P[9 - lo];
+    return { a, b, c: { x: 2 * m.x - (a.x + b.x) / 2, y: 2 * m.y - (a.y + b.y) / 2 } };
+  });
+  const onRung = (a, d, k) => quad(RUNG[Math.min(a, d)], a < d ? k : 1 - k);
+  // a current: out of the middle of its rung, into the zone that has its number
+  const CUR = MID.map((m, lo) => {
+    const b = P[current(lo)],
+      dx = b.x - m.x,
+      dy = b.y - m.y,
+      s = b.x > m.x ? -0.22 : 0.22;
+    return { a: m, b, c: { x: (m.x + b.x) / 2 - dy * s, y: (m.y + b.y) / 2 + dx * s } };
+  });
+  // a gate: round the outside of the clock, in the painted track; a zone that gates to itself gets a small loop
+  const angle = p => Math.atan2(p.y - CC.y, p.x - CC.x);
+  const TURN = Math.PI * 2;
+  const TRACK = { 2: 484, 3: 508, 4: 500, 5: 484, 6: 498, 7: 512, 8: 490 };
+  function onGate(z, k) {
+    const g = gate(z),
+      a = P[z],
+      b = P[g];
+    if (g === z) {
+      const t = k * TURN - Math.PI / 2;
+      return { x: a.x + Math.cos(t) * NR, y: a.y + Math.sin(t) * NR };
+    }
+    const a0 = angle(a);
+    let d = angle(b) - a0;
+    while (d > Math.PI) d -= TURN;
+    while (d < -Math.PI) d += TURN;
+    if (z === 3) d = Math.abs(d); // 3 goes to 6 under him, 6 comes back to 3 over his head
+    if (z === 6) d = Math.abs(d);
+    const ra = Math.hypot(a.x - CC.x, a.y - CC.y),
+      rb = Math.hypot(b.x - CC.x, b.y - CC.y),
+      out = Math.min(1, k / 0.14, (1 - k) / 0.14),
+      s = out * out * (3 - 2 * out),
+      r = (k < 0.5 ? ra : rb) * (1 - s) + TRACK[z] * s,
+      t = a0 + d * k;
+    return { x: CC.x + Math.cos(t) * r, y: CC.y + Math.sin(t) * r };
   }
 
-  function drawStatic() {
-    const c = document.createElement('canvas');
-    c.width = cv.width;
-    c.height = cv.height;
-    const x = c.getContext('2d');
-    x.scale(G.dpr, G.dpr);
-    const { cx, cy, R, w } = G;
-    // engraved rings and ticks on the enamel
-    x.save();
-    const glow = x.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.6);
-    glow.addColorStop(0, 'rgba(90,160,230,0.16)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = glow;
-    x.fillRect(0, 0, w, w);
-    x.strokeStyle = 'rgba(240,214,143,0.5)';
-    x.lineWidth = 1.4;
-    x.beginPath();
-    x.arc(cx, cy, R * 1.47, 0, Math.PI * 2);
-    x.stroke();
-    x.strokeStyle = 'rgba(240,214,143,0.22)';
-    x.lineWidth = 1;
-    x.beginPath();
-    x.arc(cx, cy, R * 1.43, 0, Math.PI * 2);
-    x.stroke();
-    // 45 ticks round the rim, one per path; every zone's own tick is longer
-    for (let i = 0; i < 90; i++) {
-      const t = ((108 + i * 4) * Math.PI) / 180,
-        long = i % 9 === 0;
-      const r1 = R * 1.43,
-        r2 = R * (long ? 1.36 : 1.4);
-      x.strokeStyle = long ? 'rgba(240,214,143,0.6)' : 'rgba(240,214,143,0.18)';
-      x.beginPath();
-      x.moveTo(cx + Math.cos(t) * r1, cy + Math.sin(t) * r1);
-      x.lineTo(cx + Math.cos(t) * r2, cy + Math.sin(t) * r2);
-      x.stroke();
+  function layout() {
+    const r = $('board').getBoundingClientRect(),
+      dpr = Math.min(2, devicePixelRatio || 1),
+      w = Math.min(2400, Math.max(300, Math.round(r.width * dpr)));
+    for (const c of [cvB, cvT]) {
+      c.width = w;
+      c.height = Math.round((w * IH) / IW);
     }
-    x.strokeStyle = 'rgba(159,227,255,0.18)';
-    x.setLineDash([2, 5]);
-    x.beginPath();
-    x.arc(cx, cy, R, 0, Math.PI * 2);
-    x.stroke();
-    x.setLineDash([]);
-    // the web of 45 paths, faint
-    x.strokeStyle = 'rgba(200,220,255,0.055)';
-    x.lineWidth = 1;
-    for (let a = 1; a < 10; a++)
-      for (let b = 0; b < a; b++) {
-        x.beginPath();
-        x.moveTo(G.P[a].x, G.P[a].y);
-        x.lineTo(G.P[b].x, G.P[b].y);
-        x.stroke();
-      }
-    // the five rungs
-    for (let lo = 0; lo < 5; lo++) {
-      const a = G.P[lo],
-        b = G.P[9 - lo];
-      x.strokeStyle = 'rgba(240,214,143,0.55)';
-      x.lineWidth = 2.2;
-      x.beginPath();
-      x.moveTo(a.x, a.y);
-      x.lineTo(b.x, b.y);
-      x.stroke();
-    }
-    // the currents (inside), faint guides; their flow is drawn live
-    x.lineWidth = 1.2;
-    for (let lo = 0; lo < 5; lo++) {
-      const q = currentCurve(lo);
-      x.strokeStyle = 'rgba(159,227,255,0.22)';
-      x.beginPath();
-      x.moveTo(q.a.x, q.a.y);
-      x.quadraticCurveTo(q.c.x, q.c.y, q.b.x, q.b.y);
-      x.stroke();
-    }
-    // the gates (outside), dashed copper
-    x.lineWidth = 1.3;
-    x.setLineDash([5, 5]);
-    for (let z = 0; z < 10; z++) {
-      x.strokeStyle = 'rgba(233,162,126,0.42)';
-      strokeGate(x, gateCurve(z));
-    }
-    x.setLineDash([]);
-    // current numbers on the axis
-    const fs = Math.max(10, w * 0.024);
-    x.font = `${fs}px "IBM Plex Mono", monospace`;
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    for (let lo = 0; lo < 5; lo++) {
-      const m = rungMid(lo);
-      x.fillStyle = 'rgba(6,20,40,0.9)';
-      x.beginPath();
-      x.arc(m.x, m.y, fs * 0.95, 0, Math.PI * 2);
-      x.fill();
-      x.strokeStyle = 'rgba(159,227,255,0.55)';
-      x.lineWidth = 1;
-      x.stroke();
-      x.fillStyle = 'rgba(159,227,255,0.95)';
-      x.fillText(String(current(lo)), m.x, m.y + 0.5);
-    }
-    // zone names, outside the ring
-    x.font = `italic ${Math.max(10, w * 0.022)}px "IM Fell English", Georgia, serif`;
-    for (let z = 0; z < 10; z++) {
-      const t = ANG(z),
-        rr = R * 1.25;
-      const px = G.cx + Math.cos(t) * rr,
-        py = G.cy + Math.sin(t) * rr;
-      const name = NAMES[z].replace('the ', ''),
-        tw = x.measureText(name).width;
-      let ax = Math.cos(t) > 0.3 ? 'left' : Math.cos(t) < -0.3 ? 'right' : 'center',
-        nx = px,
-        ny = py;
-      if ((ax === 'right' && px - tw < 4) || (ax === 'left' && px + tw > w - 4)) {
-        // no room at the side (a narrow screen): the name sits above the stud instead
-        ax = 'center';
-        nx = G.P[z].x;
-        ny = G.P[z].y - Math.max(13, w * 0.04) * 1.75;
-      }
-      x.textAlign = ax;
-      x.fillStyle = 'rgba(238,228,203,0.55)';
-      x.shadowColor = '#000';
-      x.shadowBlur = 4;
-      x.fillText(name, nx, ny);
-      x.shadowBlur = 0;
-    }
-    x.restore();
-    return c;
   }
 
   /* ---- live state ---- */
@@ -1275,214 +1178,577 @@ html:not(.motion-full) .drawer {
     i: -1, // current step
     t0: 0, // when the current step began
     dur: 800,
-    pos: null, // planchette position
-    zoneAt: null,
+    pos: { x: 995, y: 117 }, // the planchette: it waits on the big eye
+    zoneAt: -1,
     lit: new Array(10).fill(0), // arrival glow per zone (0..1), decays smoothly
     trail: [], // segments already walked [{kind, pts}]
-    active: null, // {kind, from, to}
     seeded: new Set(),
     seedFlare: new Array(10).fill(0),
+    lines: 0, // how far the full diagram has faded in
+    linesOn: false,
+    third: 1, // his third eye's lid: 1 shut. It opens when he works
+    awake: 0, // until when it stays open
+    spin: 0, // the hookah's wheel
+    smoke: [],
+    puffAt: 0,
     raf: 0,
+    seen: true,
   };
 
   function stepPoint(st, k) {
-    const A = G.P[st.from],
-      B = G.P[st.to];
+    const A = P[st.from],
+      B = P[st.to];
+    if (st.kind === 'cross') return onRung(st.from, st.to, k);
     if (st.kind === 'ride') {
       const lo = Math.min(st.from, 9 - st.from);
-      const m = rungMid(lo),
-        q = currentCurve(lo);
-      if (k < 0.4) {
-        const u = k / 0.4;
-        return { x: A.x + (m.x - A.x) * u, y: A.y + (m.y - A.y) * u };
-      }
-      return quad(q, (k - 0.4) / 0.6);
+      return k < 0.4 ? onRung(st.from, 9 - st.from, k * 1.25) : quad(CUR[lo], (k - 0.4) / 0.6);
     }
-    if (st.kind === 'drop' && gate(st.from) === st.to) return onGate(gateCurve(st.from), k);
+    if (st.kind === 'drop' && gate(st.from) === st.to) return onGate(st.from, k);
     if (st.kind === 'hold' || st.kind === 'start') {
-      const a = k * Math.PI * 2,
-        r = G.R * 0.05 * Math.sin(k * Math.PI);
+      const a = k * TURN,
+        r = 26 * Math.sin(k * Math.PI);
       return { x: A.x + Math.cos(a) * r, y: A.y + Math.sin(a) * r };
     }
-    return { x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k };
+    // a path bows toward the middle a little, so it never runs under a number on the way
+    return quad({ a: A, b: B, c: { x: (A.x + B.x) * 0.36 + CC.x * 0.28, y: (A.y + B.y) * 0.36 + CC.y * 0.28 } }, k);
   }
   const ease = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
   const COL = {
-    cross: '240,214,143',
-    ride: '159,227,255',
-    drop: '233,162,126',
-    path: '238,228,203',
-    gather: '180,156,255',
-    hold: '238,228,203',
-    start: '238,228,203',
+    cross: '255,214,110',
+    ride: '130,240,255',
+    drop: '255,120,96',
+    path: '255,226,214',
+    gather: '214,170,255',
+    hold: '255,226,214',
+    start: '255,226,214',
   };
+  const trace = (x, pts) => {
+    x.beginPath();
+    pts.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)));
+    x.stroke();
+  };
+  // a glowing tube: a wide soft pass, then the bright line
+  const tube = (x, pts, col, a, w) => {
+    x.lineCap = x.lineJoin = 'round';
+    x.strokeStyle = `rgba(${col},${a * 0.28})`;
+    x.lineWidth = w * 4.5;
+    trace(x, pts);
+    x.strokeStyle = `rgba(${col},${a})`;
+    x.lineWidth = w;
+    trace(x, pts);
+  };
+
+  /* ---- his smoke: soft puffs, and the digits come up in it ---- */
+  const puffArt = document.createElement('canvas');
+  puffArt.width = puffArt.height = 128;
+  {
+    const x = puffArt.getContext('2d'),
+      g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+    g.addColorStop(0, 'rgba(255,240,236,.2)');
+    g.addColorStop(0.5, 'rgba(255,220,214,.09)');
+    g.addColorStop(1, 'rgba(255,210,205,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 128, 128);
+  }
+  const digitArt = {};
+  function smokeDigit(d) {
+    if (digitArt[d]) return digitArt[d];
+    const c = document.createElement('canvas');
+    c.width = c.height = 220;
+    const x = c.getContext('2d');
+    x.font = '120px Ultra, Rockwell, serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    // drawn off the edge, so only its blurred shadow lands: a number made of smoke
+    x.shadowColor = 'rgba(255,240,234,.95)';
+    x.shadowOffsetX = 1000;
+    for (const b of [16, 5, 1.5]) {
+      x.shadowBlur = b;
+      x.fillText(d, 110 - 1000, 114);
+    }
+    if (fontsReady) digitArt[d] = c;
+    return c;
+  }
+  let fontsReady = false,
+    side = 1;
+  function puff(n, digit) {
+    if (calm()) return;
+    side = -side;
+    for (let i = 0; i < n; i++) {
+      const s = i % 2 ? side : -side;
+      S.smoke.push({
+        x: 997 + s * (16 + Math.random() * 16),
+        y: 494 + Math.random() * 10,
+        vx: s * (60 + Math.random() * 90),
+        vy: 4 - Math.random() * 26,
+        r: 12 + Math.random() * 14,
+        life: 0,
+        max: 3.4 + Math.random() * 2.4,
+        ph: Math.random() * 6,
+      });
+    }
+    if (digit != null)
+      S.smoke.push({ x: 997 + side * 34, y: 486, vx: side * 104, vy: -2, r: 30, life: 0, max: 4.6, ph: 0, d: digit });
+    if (S.smoke.length > 110) S.smoke.splice(0, S.smoke.length - 110);
+  }
+  function drawSmoke(x, dt) {
+    S.smoke = S.smoke.filter(p => (p.life += dt) < p.max);
+    for (const p of S.smoke) {
+      const k = p.life / p.max;
+      p.vx *= 1 - dt * 0.32;
+      p.vy -= dt * (p.d == null ? 16 : 7); // it rises faster as it clears his face
+      p.x += (p.vx + Math.sin(p.life * 1.7 + p.ph) * 14) * dt;
+      p.y += p.vy * dt;
+      p.r += dt * (p.d == null ? 30 : 9);
+      const a = Math.min(1, k * 7) * (1 - k) * (p.d == null ? 0.8 : 1.5);
+      x.globalAlpha = Math.min(1, a);
+      x.drawImage(p.d == null ? puffArt : smokeDigit(p.d), p.x - p.r * 1.5, p.y - p.r * 1.5, p.r * 3, p.r * 3);
+    }
+    x.globalAlpha = 1;
+  }
 
   let last = performance.now();
   function frame(now) {
     S.raf = 0;
-    const dt = Math.min(0.1, (now - last) / 1000);
+    if (now - last < 30) return kick(); // thirty pictures a second is plenty
+    const dt = Math.min(0.1, (now - last) / 1000),
+      quiet = calm();
     last = now;
-    const x = cx2,
-      { w } = G;
-    x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
-    x.clearRect(0, 0, w, w);
-    if (G.stat) x.drawImage(G.stat, 0, 0, w, w);
-
-    // the currents flow: small beads drift from each rung's middle into their zones
-    if (!calm()) {
-      for (let lo = 0; lo < 5; lo++) {
-        const q = currentCurve(lo);
-        for (let j = 0; j < 4; j++) {
-          const k = (now / 4200 + j / 4 + lo * 0.13) % 1;
-          const p = quad(q, k);
-          x.fillStyle = `rgba(159,227,255,${0.55 * Math.sin(k * Math.PI)})`;
-          x.beginPath();
-          x.arc(p.x, p.y, Math.max(1.2, w * 0.0032), 0, Math.PI * 2);
-          x.fill();
-        }
-      }
+    const k0 = cvB.width / IW;
+    for (const [c, x] of [
+      [cvB, xb],
+      [cvT, xt],
+    ]) {
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.clearRect(0, 0, c.width, c.height);
+      x.setTransform(k0, 0, 0, k0, 0, 0);
     }
+    const x = xb;
 
-    // the walked trail
-    for (const seg of S.trail) {
-      x.strokeStyle = `rgba(${COL[seg.kind] || COL.path},${seg.desc ? 0.75 : 0.42})`;
-      x.lineWidth = seg.desc ? 2.4 : 1.6;
-      x.beginPath();
-      seg.pts.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)));
-      x.stroke();
-    }
+    // the rungs always show faintly across the face, behind him
+    RUNG.forEach(q =>
+      tube(
+        x,
+        line(t => quad(q, t)),
+        COL.cross,
+        0.2,
+        2
+      )
+    );
 
-    // advance the walk
-    if (S.walk && S.i >= 0) {
-      const st = S.walk.steps[S.i];
-      let k = Math.min(1, (now - S.t0) / S.dur);
-      if (calm()) k = k < 0.5 ? 0 : 1;
-      const e = ease(k);
-      S.pos = stepPoint(st, e);
-      // the live segment
-      x.strokeStyle = `rgba(${COL[st.kind] || COL.path},0.95)`;
-      x.lineWidth = st.desc ? 2.6 : 2;
-      x.shadowColor = `rgba(${COL[st.kind] || COL.path},0.8)`;
-      x.shadowBlur = 10;
-      x.beginPath();
-      for (let j = 0; j <= 24; j++) {
-        const p = stepPoint(st, (j / 24) * e);
-        j ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y);
-      }
-      x.stroke();
-      x.shadowBlur = 0;
-      if (k >= 1) arrive();
-    }
-
-    // the zones
-    const nr = Math.max(13, w * 0.04);
+    // the numbers glow as he passes; a number with an omen on it wears a ring
     for (let z = 0; z < 10; z++) {
-      S.lit[z] = Math.max(0, S.lit[z] - dt * 1.1); // a glow takes ~0.9 s to fade: never a flash
+      S.lit[z] = Math.max(0, S.lit[z] - dt * 0.9); // a glow takes about a second to fade: never a flash
       S.seedFlare[z] = Math.max(0, S.seedFlare[z] - dt * 0.35);
-      const p = G.P[z],
-        L = S.lit[z],
-        here = S.zoneAt === z;
-      if (L > 0 || here) {
-        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, nr * 2.8);
-        g.addColorStop(0, `rgba(255,190,90,${0.12 + 0.45 * L})`);
-        g.addColorStop(1, 'rgba(255,190,90,0)');
+      const p = P[z],
+        L = Math.max(S.lit[z], S.zoneAt === z ? 0.45 : 0);
+      if (L > 0) {
+        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, 105);
+        g.addColorStop(0, `rgba(255,190,96,${0.75 * L})`);
+        g.addColorStop(0.45, `rgba(255,130,70,${0.4 * L})`);
+        g.addColorStop(1, 'rgba(255,90,60,0)');
         x.fillStyle = g;
-        x.beginPath();
-        x.arc(p.x, p.y, nr * 2.8, 0, Math.PI * 2);
-        x.fill();
+        x.fillRect(p.x - 105, p.y - 105, 210, 210);
       }
       if (S.seeded.has(z)) {
         const f = S.seedFlare[z];
-        x.strokeStyle = `rgba(180,156,255,${0.45 + 0.5 * f})`;
-        x.lineWidth = 1.5 + 2 * f;
-        x.setLineDash([3, 3]);
+        x.strokeStyle = `rgba(214,170,255,${0.6 + 0.4 * f})`;
+        x.lineWidth = 3 + 4 * f;
+        x.setLineDash([3, 10]);
+        x.lineCap = 'round';
+        x.lineDashOffset = quiet ? 0 : -now / 160;
         x.beginPath();
-        x.arc(p.x, p.y, nr * (1.35 + 0.25 * f), 0, Math.PI * 2);
+        x.arc(p.x, p.y, NR + 14 + 8 * f, 0, TURN);
         x.stroke();
         x.setLineDash([]);
       }
-      // the stud: brass bezel, enamel face
-      const bez = x.createLinearGradient(p.x - nr, p.y - nr, p.x + nr, p.y + nr);
-      bez.addColorStop(0, '#fff0c0');
-      bez.addColorStop(0.5, '#b98a34');
-      bez.addColorStop(1, '#4a3311');
-      x.fillStyle = bez;
-      x.beginPath();
-      x.arc(p.x, p.y, nr, 0, Math.PI * 2);
-      x.fill();
-      x.fillStyle = here || L > 0.05 ? '#2a1606' : '#071a33';
-      x.beginPath();
-      x.arc(p.x, p.y, nr * 0.8, 0, Math.PI * 2);
-      x.fill();
-      x.fillStyle = here || L > 0.05 ? `rgba(255,${190 + 40 * L},${110 + 60 * L},1)` : 'rgba(240,214,143,0.92)';
-      x.font = `${nr * 1.35}px VT323, "IBM Plex Mono", monospace`;
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      x.fillText(String(z), p.x, p.y + nr * 0.06);
     }
 
-    // the planchette: a heart of brass with his third eye in the glass
-    if (S.pos) drawPlanchette(x, S.pos, nr, now);
+    // where he's been: bright behind him, and a ghost of it through him so the shape can still be followed
+    for (const seg of S.trail) {
+      const c = COL[seg.kind] || COL.path;
+      tube(x, seg.pts, c, seg.desc ? 1 : 0.7, seg.desc ? 6 : 3.5);
+      tube(xt, seg.pts, c, seg.desc ? 0.5 : 0.2, seg.desc ? 4 : 2.5);
+    }
 
-    // keep moving only while something moves
-    if (!document.hidden && (S.walk || !calm() || S.lit.some(v => v > 0) || S.seedFlare.some(v => v > 0)))
-      S.raf = requestAnimationFrame(frame);
+    // the wheel on the hookah turns while he works
+    const t = xt;
+    if (S.walk && !quiet) S.spin += dt * 0.7;
+    if (S.spin && front.complete && front.naturalWidth) {
+      const f = front.naturalWidth / 1160;
+      t.save();
+      t.beginPath();
+      t.arc(1000, 917, 62, 0, TURN);
+      t.clip();
+      t.translate(1000, 917);
+      t.rotate(S.spin);
+      t.drawImage(front, (1000 - 64 - 420) * f, (917 - 64 - 30) * f, 128 * f, 128 * f, -64, -64, 128, 128);
+      t.restore();
+    }
+
+    // eyelids: the lower two blink; the third stays shut until there's work
+    const want = S.walk || now < S.awake ? 0 : 1;
+    S.third += (want - S.third) * (quiet ? 1 : Math.min(1, dt * 4));
+    if (lids.complete && lids.naturalWidth) {
+      const c = now % 6400,
+        b = quiet ? 0 : c < 260 ? Math.sin((c / 260) * Math.PI) : 0;
+      if (S.third > 0.02) {
+        t.globalAlpha = Math.min(1, S.third);
+        t.drawImage(lids, 60, 0, 170, 70, 910, 260, 170, 70);
+      }
+      if (b > 0.02) {
+        t.globalAlpha = Math.min(1, b * 1.5);
+        t.drawImage(lids, 0, 70, 290, 70, 850, 330, 290, 70);
+      }
+      t.globalAlpha = 1;
+    }
+
+    // smoke: a lazy puff now and then, a digit for each letter while he walks
+    if (!quiet) {
+      if (now > S.puffAt) {
+        S.puffAt = now + (S.walk ? 1500 : 3800 + Math.random() * 2600);
+        puff(S.walk ? 3 : 9);
+      }
+      drawSmoke(t, dt);
+    }
+
+    // the whole diagram, for learning it
+    const goal = S.linesOn ? 1 : 0;
+    S.lines += (goal - S.lines) * (quiet ? 1 : Math.min(1, dt * 5));
+    if (Math.abs(goal - S.lines) < 0.01) S.lines = goal;
+    if (S.lines > 0) drawLines(t, S.lines, now, quiet);
+
+    // the step he's on
+    if (S.walk && S.i >= 0) {
+      const st = S.walk.steps[S.i],
+        c = COL[st.kind] || COL.path;
+      let k = Math.min(1, (now - S.t0) / S.dur);
+      const e = quiet ? (k < 0.5 ? 0 : 1) : ease(k);
+      S.pos = stepPoint(st, e);
+      const pts = line(j => stepPoint(st, j * e), 24);
+      tube(x, pts, c, 1, st.desc ? 6 : 4);
+      tube(t, pts, c, 0.55, st.desc ? 4 : 3);
+      drawPlanchette(t, S.pos, now);
+      if (k >= 1) arrive();
+    } else if (S.lines < 0.5) drawPlanchette(t, S.pos, now);
+
+    if (
+      S.seen &&
+      !document.hidden &&
+      (S.walk || !quiet || S.lines !== goal || S.lit.some(v => v > 0) || S.seedFlare.some(v => v > 0))
+    )
+      kick();
   }
-  function drawPlanchette(x, p, nr, now) {
-    const s = nr * 1.05;
+
+  function drawLines(x, a, now, quiet) {
+    x.globalAlpha = a;
+    x.fillStyle = 'rgba(6,10,20,.74)';
+    x.fillRect(0, 0, IW, IH);
+    x.strokeStyle = 'rgba(255,226,214,.1)';
+    x.lineWidth = 1.5;
+    for (let i = 1; i < 10; i++)
+      for (let j = 0; j < i; j++) {
+        x.beginPath();
+        x.moveTo(P[i].x, P[i].y);
+        x.lineTo(P[j].x, P[j].y);
+        x.stroke();
+      }
+    x.setLineDash([14, 12]);
+    x.lineCap = 'butt';
+    for (let z = 0; z < 10; z++) {
+      const pts = line(k => onGate(z, k), 48);
+      x.strokeStyle = 'rgba(255,120,96,.85)';
+      x.lineWidth = 3;
+      trace(x, pts);
+      if (gate(z) !== z) {
+        // an arrowhead halfway, so you can see which way it drops
+        const p = onGate(z, 0.5),
+          q = onGate(z, 0.52),
+          d = Math.atan2(q.y - p.y, q.x - p.x);
+        x.setLineDash([]);
+        x.fillStyle = 'rgb(255,120,96)';
+        x.beginPath();
+        x.moveTo(p.x + Math.cos(d) * 14, p.y + Math.sin(d) * 14);
+        x.lineTo(p.x + Math.cos(d + 2.5) * 13, p.y + Math.sin(d + 2.5) * 13);
+        x.lineTo(p.x + Math.cos(d - 2.5) * 13, p.y + Math.sin(d - 2.5) * 13);
+        x.fill();
+        x.setLineDash([14, 12]);
+      }
+    }
+    x.setLineDash([]);
+    RUNG.forEach(q =>
+      tube(
+        x,
+        line(k => quad(q, k)),
+        COL.cross,
+        0.95,
+        4
+      )
+    );
+    CUR.forEach((q, lo) => {
+      tube(
+        x,
+        line(k => quad(q, k)),
+        COL.ride,
+        0.75,
+        3
+      );
+      for (let j = 0; j < 4; j++) {
+        const p = quad(q, quiet ? (j + 1) / 5 : (now / 4200 + j / 4 + lo * 0.13) % 1);
+        x.fillStyle = 'rgb(210,250,255)';
+        x.beginPath();
+        x.arc(p.x, p.y, 6, 0, TURN);
+        x.fill();
+      }
+    });
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    MID.forEach((m, lo) => {
+      x.fillStyle = '#0a2b36';
+      x.strokeStyle = `rgb(${COL.ride})`;
+      x.lineWidth = 3;
+      x.beginPath();
+      x.arc(m.x, m.y, 25, 0, TURN);
+      x.fill();
+      x.stroke();
+      x.fillStyle = `rgb(${COL.ride})`;
+      x.font = '27px Ultra, Rockwell, serif';
+      x.fillText(current(lo), m.x, m.y + 2);
+    });
+    P.forEach((p, z) => {
+      x.fillStyle = '#7199b3';
+      x.strokeStyle = '#1a1016';
+      x.lineWidth = 4;
+      x.beginPath();
+      x.arc(p.x, p.y, 42, 0, TURN);
+      x.fill();
+      x.stroke();
+      x.fillStyle = '#ffd9cf';
+      x.font = '48px Ultra, Rockwell, serif';
+      x.fillText(z, p.x, p.y + 3);
+    });
+    x.globalAlpha = 1;
+  }
+
+  function drawPlanchette(x, p, now) {
+    const s = 44;
     x.save();
-    x.translate(p.x, p.y - s * 0.35);
-    x.shadowColor = 'rgba(0,0,0,0.6)';
-    x.shadowBlur = 10;
-    x.shadowOffsetY = 4;
+    x.translate(p.x, p.y + 6);
+    x.shadowColor = 'rgba(0,0,0,.65)';
+    x.shadowBlur = 18;
+    x.shadowOffsetY = 8;
     x.beginPath();
     x.moveTo(0, s * 1.55);
     x.bezierCurveTo(-s * 1.9, s * 0.2, -s * 1.2, -s * 1.5, 0, -s * 0.75);
     x.bezierCurveTo(s * 1.2, -s * 1.5, s * 1.9, s * 0.2, 0, s * 1.55);
     const g = x.createLinearGradient(-s, -s, s, s);
-    g.addColorStop(0, 'rgba(255,236,180,0.95)');
-    g.addColorStop(0.55, 'rgba(190,140,55,0.95)');
-    g.addColorStop(1, 'rgba(90,60,20,0.95)');
+    g.addColorStop(0, '#fff0c0');
+    g.addColorStop(0.35, '#d9a94c');
+    g.addColorStop(0.7, '#8f6424');
+    g.addColorStop(1, '#4a3010');
     x.fillStyle = g;
     x.fill();
-    x.shadowBlur = 0;
-    x.shadowOffsetY = 0;
-    // the glass
+    x.shadowColor = 'transparent';
+    x.strokeStyle = 'rgba(40,24,6,.9)';
+    x.lineWidth = 2;
+    x.stroke();
+    // the glass, with an eye in it the colour of his third one
     x.beginPath();
-    x.arc(0, s * 0.2, s * 0.58, 0, Math.PI * 2);
-    x.fillStyle = 'rgba(8,10,14,0.92)';
+    x.arc(0, s * 0.12, s * 0.62, 0, TURN);
+    x.fillStyle = '#0a0a10';
     x.fill();
-    // his third eye in it (opens and closes slowly)
-    const open = calm() ? 1 : 0.65 + 0.35 * Math.sin(now / 1800);
+    x.strokeStyle = '#ffe9b0';
+    x.lineWidth = 3;
+    x.stroke();
+    const open = calm() ? 1 : 0.8 + 0.2 * Math.sin(now / 1800);
     x.save();
     x.beginPath();
-    x.ellipse(0, s * 0.2, s * 0.42, s * 0.24 * open + 0.5, 0, 0, Math.PI * 2);
+    x.moveTo(-s * 0.54, s * 0.12);
+    x.quadraticCurveTo(0, s * (0.12 - 0.66 * open), s * 0.54, s * 0.12);
+    x.quadraticCurveTo(0, s * (0.12 + 0.62 * open), -s * 0.54, s * 0.12);
     x.clip();
-    const ir = x.createRadialGradient(0, s * 0.2, 0, 0, s * 0.2, s * 0.42);
-    ir.addColorStop(0, '#e9ff8a');
-    ir.addColorStop(0.6, '#86b51f');
-    ir.addColorStop(1, '#2d4208');
-    x.fillStyle = ir;
+    x.fillStyle = '#ffd9cf';
     x.fillRect(-s, -s, 2 * s, 2 * s);
+    const ir = x.createRadialGradient(0, s * 0.12, 0, 0, s * 0.12, s * 0.3);
+    ir.addColorStop(0, '#ff9a90');
+    ir.addColorStop(0.7, '#f2574f');
+    ir.addColorStop(1, '#6d1420');
+    x.fillStyle = ir;
+    x.beginPath();
+    x.arc(0, s * 0.12, s * 0.3, 0, TURN);
+    x.fill();
     x.fillStyle = '#050505';
     x.beginPath();
-    x.ellipse(0, s * 0.2, s * 0.06, s * 0.22, 0, 0, Math.PI * 2);
+    x.ellipse(0, s * 0.12, s * 0.07, s * 0.24, 0, 0, TURN);
     x.fill();
     x.restore();
-    x.strokeStyle = 'rgba(255,236,180,0.8)';
-    x.lineWidth = 1.2;
+    x.fillStyle = 'rgba(255,255,255,.75)';
     x.beginPath();
-    x.arc(0, s * 0.2, s * 0.58, 0, Math.PI * 2);
-    x.stroke();
+    x.ellipse(-s * 0.24, -s * 0.18, s * 0.13, s * 0.07, -0.7, 0, TURN);
+    x.fill();
     x.restore();
   }
   const kick = () => {
-    if (!S.raf) {
-      last = performance.now();
-      S.raf = requestAnimationFrame(frame);
-    }
+    if (!S.raf && S.seen) S.raf = requestAnimationFrame(frame);
   };
+  new IntersectionObserver(e => {
+    S.seen = e[e.length - 1].isIntersecting;
+    kick();
+  }).observe($('stage'));
+
+  /* ======================= the card: her tarot card, with your numbers painted in ======================= */
+  const card = $('card'),
+    xc = card.getContext('2d'),
+    cardArt = new Image(),
+    cardFront = new Image(); // the wands and mushroom caps that cross the corners: box 0,160 to 2000,480
+  cardArt.src = 'numogram-card.webp';
+  cardFront.src = 'numogram-card-front.webp';
+  const CARD = { l: '10', r: '10', top: 'XIII' }; // as she drew it, until there's a reading
+  const roman = n => {
+    let s = '';
+    for (const [v, r] of [
+      [1000, 'M'],
+      [900, 'CM'],
+      [500, 'D'],
+      [400, 'CD'],
+      [100, 'C'],
+      [90, 'XC'],
+      [50, 'L'],
+      [40, 'XL'],
+      [10, 'X'],
+      [9, 'IX'],
+      [5, 'V'],
+      [4, 'IV'],
+      [1, 'I'],
+    ])
+      for (; n >= v; n -= v) s += r;
+    return s || '0';
+  };
+  const four = (x, cx, cy, r) => {
+    // the little four-point star her numbers have
+    x.beginPath();
+    x.moveTo(cx, cy - r);
+    x.quadraticCurveTo(cx + r * 0.16, cy - r * 0.16, cx + r, cy);
+    x.quadraticCurveTo(cx + r * 0.16, cy + r * 0.16, cx, cy + r);
+    x.quadraticCurveTo(cx - r * 0.16, cy + r * 0.16, cx - r, cy);
+    x.quadraticCurveTo(cx - r * 0.16, cy - r * 0.16, cx, cy - r);
+    x.fill();
+  };
+  function bigNumber(text, cx, cy, wMax, h, fill, ink, star, seed) {
+    const c = document.createElement('canvas');
+    c.width = 420;
+    c.height = 380;
+    const x = c.getContext('2d');
+    x.font = '300px Ultra, Rockwell, serif';
+    x.textBaseline = 'alphabetic';
+    const m = x.measureText(text),
+      gw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
+      gh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
+      sy = h / gh,
+      sx = Math.min(sy, wMax / gw);
+    x.translate(
+      210 - (sx * (m.actualBoundingBoxRight - m.actualBoundingBoxLeft)) / 2,
+      190 + (sy * (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent)) / 2
+    );
+    x.scale(sx, sy);
+    x.lineJoin = 'round';
+    x.strokeStyle = ink;
+    x.lineWidth = 5 / sy;
+    x.strokeText(text, 0, 0);
+    x.fillStyle = fill;
+    x.fillText(text, 0, 0);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    let n = seed * 7919 + 17;
+    const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 70; i++) {
+      x.fillStyle = star[i % star.length];
+      x.globalAlpha = 0.25 + rnd() * 0.45;
+      x.beginPath();
+      x.ellipse(rnd() * 420, rnd() * 380, 1 + rnd() * 3.4, 0.8 + rnd() * 1.8, rnd() * 3, 0, TURN);
+      x.fill();
+    }
+    x.globalAlpha = 1;
+    x.fillStyle = star[0];
+    four(x, 210, 190, 22);
+    four(x, 210 - (gw * sx) / 2 + 26, 190, 13);
+    four(x, 210 + (gw * sx) / 2 - 26, 190, 13);
+    xc.drawImage(c, cx - 210, cy - 190);
+  }
+  function drawCard() {
+    if (!cardArt.complete || !cardArt.naturalWidth) return;
+    xc.drawImage(cardArt, 0, 0, IW, IH);
+    xc.fillStyle = '#ef5f58';
+    xc.textAlign = 'center';
+    xc.textBaseline = 'middle';
+    xc.font = '38px Ultra, Rockwell, serif';
+    xc.fillText(CARD.top, 994, 38, 700);
+    bigNumber(CARD.l, 250, 238, 268, 288, '#fb4a44', '#3b1a1c', ['#4a1618', '#ff8f86', '#c4302f'], +CARD.l + 1);
+    bigNumber(CARD.r, 1712, 236, 316, 300, '#0c0b0d', '#0c0b0d', ['#f0605a', '#3f6f78', '#7a5a4a'], +CARD.r + 3);
+    if (cardFront.complete && cardFront.naturalWidth) xc.drawImage(cardFront, 0, 160, IW, 320);
+  }
+  cardArt.onload = cardFront.onload = drawCard;
+  let dealT = [];
+  function dealCard(p) {
+    dealT.forEach(clearTimeout);
+    dealT = [];
+    const set = () => {
+      CARD.l = String(p.root);
+      CARD.r = String(p.g);
+      CARD.top = roman(p.total);
+      drawCard();
+    };
+    card.setAttribute(
+      'aria-label',
+      `Your card: ${p.root} on the left, ${p.g} on the right, ${roman(p.total)} at the top`
+    );
+    const w = $('cardw');
+    w.classList.remove('deal');
+    if (calm()) return set();
+    void w.offsetWidth;
+    w.classList.add('deal');
+    dealT.push(setTimeout(set, 500));
+  }
+  // the card with his words under it, as a picture
+  function keepCard(p, words) {
+    const c = document.createElement('canvas'),
+      x = c.getContext('2d');
+    c.width = IW;
+    c.height = 1470;
+    x.fillStyle = '#050505';
+    x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(card, 0, 0);
+    x.fillStyle = '#f9aaa1';
+    x.beginPath();
+    x.roundRect(38, 1138, 1924, 296, 54);
+    x.fill();
+    x.fillStyle = '#c23a3a';
+    x.textAlign = 'center';
+    x.font = '34px Ultra, Rockwell, serif';
+    x.fillText(p.text.trim(), 1000, 1200, 1780);
+    x.fillStyle = '#2a0d14';
+    let size = 54,
+      rows;
+    do {
+      x.font = `${size}px "IM Fell English", Georgia, serif`;
+      rows = [''];
+      for (const w of words.split(' ')) {
+        const t = rows[rows.length - 1] ? rows[rows.length - 1] + ' ' + w : w;
+        if (x.measureText(t).width > 1760) rows.push(w);
+        else rows[rows.length - 1] = t;
+      }
+      size -= 4;
+    } while (rows.length > 3);
+    rows.forEach((r, i) => x.fillText(r, 1000, 1330 + (i - (rows.length - 1) / 2) * 60));
+    c.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'numogram-card.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+  }
 
   /* ======================= the LED screen ======================= */
   const led = $('led'),
@@ -1692,66 +1958,72 @@ html:not(.motion-full) .drawer {
 
   /* ======================= his voice ======================= */
   const say = window.VS && VS.sayer ? VS.sayer($('say'), { ms: 6000 }) : t => ($('say').textContent = t);
+  const WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']; // the old typeface's 1 looks like an I
+  const cap = w => w[0].toUpperCase() + w.slice(1);
   const ROOT = [
     [
-      'Zero. You added up to nothing, which in here means unwritten.',
-      'Zero. Blank plate. The labyrinth hasn’t made its mind up about you.',
-    ],
-    ['One. Straight line, no detours. Very you. Very tiring.', 'One. You came in alone and you’d like that noted.'],
-    [
-      'Two. You brought someone into this question. Don’t pretend you didn’t.',
-      'Two. You want a second opinion, and it’s me. Bad luck.',
-    ],
-    ['Three. My number. Don’t get comfortable.', 'Three. The eye. You saw this coming and asked anyway.'],
-    [
-      'Four. You built a box around the question before you asked it.',
-      'Four. Locked. You have the key, you just like the drama.',
+      'Zero. You typed all that and it cancelled out.',
+      'Zero. You haven’t decided anything yet and you’re calling it a plan.',
     ],
     [
-      'Five. Restless. You’d change the question now if I let you.',
-      'Five. The hinge. Something’s about to swing and you’re standing in the doorway.',
-    ],
-    ['Six. You want it nice. The labyrinth doesn’t do nice.', 'Six. Coiled. You’ve been winding this up for weeks.'],
-    [
-      'Seven. Everyone’s lucky number. How original.',
-      'Seven. A lantern. You can see one step ahead and you’re acting like it’s ten.',
+      'One. You’d rather get lost than ask for directions.',
+      'One. You did the whole group project and you’re still telling people.',
     ],
     [
-      'Eight. Round and round. You’ve asked this before, in other words.',
-      'Eight. The wheel. You keep coming back to it, so here it is again.',
+      'Two. There’s another person in this and you left their name out.',
+      'Two. You already asked a friend and didn’t like the answer.',
+    ],
+    ['Three. You knew before you typed it. You wanted a witness.', 'Three. That’s my number, so sit up straight.'],
+    [
+      'Four. You’ve made a list about this. Possibly a spreadsheet.',
+      'Four. You could leave. You’re waiting to be asked to stay.',
     ],
     [
-      'Nine. Straight to the deep end, and you call it curiosity.',
-      'Nine. The well. You dropped something down there and now you want it back.',
+      'Five. You’ve changed your mind twice since you hit Walk.',
+      'Five. You’ve got a bag half packed for this, don’t you.',
+    ],
+    [
+      'Six. You want it to go nicely and you want everyone to thank you.',
+      'Six. You’ve been cleaning the kitchen instead of dealing with it.',
+    ],
+    [
+      'Seven. You were hoping for a seven. Don’t look so pleased.',
+      'Seven. You looked this up at three in the morning.',
+    ],
+    [
+      'Eight. You’ve asked this before with different words.',
+      'Eight. It’s about money, or somebody who owes you some.',
+    ],
+    [
+      'Nine. You should have dropped this months ago and you kept the receipts.',
+      'Nine. You’re nearly done with it. Stop texting them.',
     ],
   ];
   const LAND = {
-    1: [
-      'The gate drops you back at One. Start again, less clueless.',
-      'Through the gate to One. Same door. Use it properly this time.',
-    ],
+    1: ['You land on One, so start it again, properly, on a Monday.', 'You land on One. Go first for once.'],
     6: [
-      'The gate drops you in the Coil. Go round once more; it gives on the next turn.',
-      'Six at the bottom. It’s winding up. Let it.',
+      'You land on Six. Sort out the thing at home before you touch anything else.',
+      'You land on Six. Somebody’s waiting for you to ring them.',
     ],
     9: [
-      'Down to Nine, the well. Things come back up from there. Yours will.',
-      'The gate opens onto Nine and stays open. Look down. Politely.',
+      'You land on Nine. Finish it and throw the box out.',
+      'You land on Nine. Let that one go, and no, you can’t keep the hoodie.',
     ],
   };
   function jab(p, seedHit) {
-    if (seedHit) return 'And your seeded omen walked right past. It’s getting bolder.';
+    if (seedHit) return 'You walked past one of your own omens on the way. It’s put on weight.';
     const n = new Array(10).fill(0);
     p.rows.forEach(r => n[r.z]++);
     const most = n.indexOf(Math.max(...n));
     const trail = p.steps.filter(s => !s.desc && !s.gather);
     const crosses = trail.filter(s => s.kind === 'cross').length;
     const holds = trail.filter(s => s.kind === 'hold').length;
-    if (p.rows.length === 1) return 'One character. Efficient, or lazy.';
+    if (p.rows.length === 1) return 'One character. You could’ve made an effort.';
     if (n[most] >= 3 && n[most] >= p.rows.length / 3)
-      return `You kept going back to ${most}. Something there wants a word.`;
-    if (crosses >= 2) return `You crossed the rungs ${crosses} times. Can’t pick a side, can you.`;
-    if (holds >= 1) return `You stalled on the same zone twice running. Typical.`;
+      return `You went to ${WORD[most]} ${WORD[n[most]] || 'far too many'} times, so you know what you’re avoiding.`;
+    if (crosses >= 2)
+      return `You crossed the clock ${crosses === 2 ? 'twice' : (WORD[crosses] || 'ten') + ' times'}. Pick a side.`;
+    if (holds >= 1) return 'You sat on the same number twice. I had time for a smoke.';
     return '';
   }
   function reading(p, seedHit) {
@@ -1832,7 +2104,8 @@ html:not(.motion-full) .drawer {
   }
 
   /* ======================= the walk ======================= */
-  let seedHit = false;
+  let seedHit = false,
+    lastWalk = null;
   function startWalk(text) {
     const p = plan(text);
     if (!p) {
@@ -1841,21 +2114,22 @@ html:not(.motion-full) .drawer {
     }
     stopWalk(true);
     ac(); // sound must start inside the click
+    S.walkStarted = Date.now();
     S.walk = p;
     S.trail = [];
     S.i = -1;
     seedHit = false;
     S.visited = new Set();
+    if (S.linesOn && !$('how').classList.contains('open')) setLines(false);
     showMaths(p);
     const ol = $('steps');
     ol.textContent = '';
-    p.steps.forEach(st => {
-      const li = el('li', st.desc ? 'desc' : '', stepLine(st));
-      ol.append(li);
-    });
-    $('read').textContent = '…';
-    $('read').className = 'wait';
-    $('walkbar').hidden = false;
+    p.steps.forEach(st => ol.append(el('li', st.desc ? 'desc' : '', stepLine(st))));
+    $('walkLbl').hidden = false;
+    $('read').textContent = '';
+    $('try').hidden = true;
+    $('keep').hidden = true;
+    $('skip').hidden = false;
     S.dur = Math.max(600, Math.min(1000, 11000 / p.steps.length));
     drawLED(
       `${p.rows
@@ -1863,10 +2137,10 @@ html:not(.motion-full) .drawer {
         .join('')
         .slice(0, 12)} = ${p.total} > ${p.root}`
     );
-    say(
-      VS && VS.pick ? VS.pick(['Hands off. I’ve got it.', 'Watch the glass, not me.', 'Down we go.']) : 'Down we go.',
-      2600
-    );
+    say(VS.pick(['Hold on, I’m inhaling.', 'Hands off. I’ve got it.', 'Watch the heart, it’s quick.']), 2600);
+    const r = $('stage').getBoundingClientRect();
+    if (r.bottom < innerHeight * 0.45)
+      $('stage').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
     next();
     kick();
   }
@@ -1876,68 +2150,61 @@ html:not(.motion-full) .drawer {
     if (!p || S.i >= p.steps.length) return finish();
     const st = p.steps[S.i];
     S.t0 = performance.now();
-    S.active = st;
     const lis = $('steps').children;
     for (let j = 0; j < lis.length; j++) lis[j].classList.toggle('now', j === S.i);
     const li = lis[S.i],
       ol = $('steps');
     if (li) ol.scrollTop = Math.max(0, li.offsetTop - ol.clientHeight / 2); // the list scrolls, never the page
-    if (st.desc) {
-      const lbl = { cross: `CROSS ${st.from}::${st.to}`, ride: `CURRENT ${st.to}`, drop: `GATE ${st.from} > ${st.to}` }[
-        st.kind
-      ];
-      drawLED(lbl);
-    } else if (st.ch) drawLED(`${st.ch} = ${valueOf(st.ch)} > ${st.to}`);
+    if (st.desc)
+      drawLED(
+        { cross: `CROSS ${st.from}::${st.to}`, ride: `CURRENT ${st.to}`, drop: `GATE ${st.from} > ${st.to}` }[st.kind]
+      );
+    else if (st.ch) drawLED(`${st.ch} = ${valueOf(st.ch)} > ${st.to}`);
     else drawLED(`ROOT ${st.to}`);
+    puff(2, st.to);
     soundFor(st);
   }
   function arrive() {
     const st = S.walk.steps[S.i];
-    const pts = [];
-    for (let j = 0; j <= 24; j++) pts.push(stepPoint(st, j / 24));
-    if (st.kind !== 'start' && st.kind !== 'hold') S.trail.push({ kind: st.kind, desc: st.desc, pts });
+    if (st.kind !== 'start' && st.kind !== 'hold')
+      S.trail.push({ kind: st.kind, desc: st.desc, pts: line(j => stepPoint(st, j)) });
     S.zoneAt = st.to;
     S.lit[st.to] = 1;
     S.visited.add(st.to);
     if (S.seeded.has(st.to)) S.seedFlare[st.to] = 1;
     const li = $('steps').children[S.i];
-    if (li) {
-      li.classList.remove('now');
-      li.classList.add('done');
-    }
+    if (li) li.classList.replace('now', 'done') || li.classList.add('done');
     next();
   }
   function finish() {
     const p = S.walk;
     if (!p) return;
-    // the planchette rests on the landing zone
-    S.pos = { ...G.P[p.g] };
-    S.zoneAt = p.g;
-    const lis = $('steps').children;
-    for (let j = 0; j < lis.length; j++) {
-      lis[j].classList.remove('now');
-      lis[j].classList.add('done');
-    }
     const skipped = S.i < p.steps.length;
-    {
-      S.trail = [];
-      p.steps.forEach(st => {
-        if (st.kind === 'start' || st.kind === 'hold') return;
-        const pts = [];
-        for (let j = 0; j <= 24; j++) pts.push(stepPoint(st, j / 24));
-        S.trail.push({ kind: st.kind, desc: st.desc, pts });
-      });
-      p.steps.forEach(st => S.visited.add(st.to));
-    }
+    S.pos = { ...P[p.g] };
+    S.zoneAt = p.g;
+    for (const li of $('steps').children) li.className = li.className.replace('now', '') + ' done';
+    S.trail = p.steps
+      .filter(st => st.kind !== 'start' && st.kind !== 'hold')
+      .map(st => ({ kind: st.kind, desc: st.desc, pts: line(j => stepPoint(st, j)) }));
+    p.steps.forEach(st => S.visited.add(st.to));
     if (skipped) drone(p.g);
     seedHit = touchSeeds(S.visited);
     const r = reading(p, seedHit);
+    lastWalk = { p, r };
     $('read').textContent = r;
-    $('read').className = '';
+    $('cardNote').textContent =
+      `${cap(WORD[p.root])} is your root, ${p.g === p.root ? 'and he walked you right back to it' : `and he left you on ${WORD[p.g]}`}. The numerals are the whole thing added up.`;
+    $('keep').hidden = false;
+    dealCard(p);
+    // bring the whole read onto the screen
+    if (scrollY < innerHeight / 2)
+      document.querySelector('.sign').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' });
     drawLED(`ROOT ${p.root}  LANDS ${p.g}`);
-    $('walkbar').hidden = true;
+    $('skip').hidden = true;
     S.walk = null;
     S.i = -1;
+    S.awake = performance.now() + 7000;
+    puff(12);
     hushLater(9000);
     kick();
   }
@@ -1945,13 +2212,41 @@ html:not(.motion-full) .drawer {
     if (S.walk && !silent) finish();
     S.walk = null;
     S.i = -1;
-    $('walkbar').hidden = true;
+    $('skip').hidden = true;
   }
 
-  /* ======================= hyperstition: seeded omens ======================= */
+  /* ======================= hyperstition: seeded omens =======================
+     One eye on his back opens for each. EYES are the eyes in numogram-omens.webp (same list in tools/numogram-board/eyes.py);
+     STARS are stars already in the picture: one lights for every time the omen has come back. */
   const KEY = 'vs-numogram-seeds',
-    MAXSEEDS = 9,
     LOOSE = 9;
+  const EYES = [
+    [1270, 533],
+    [1371, 563],
+    [1109, 574],
+    [1451, 534],
+    [1030, 649],
+    [1562, 637],
+    [975, 651],
+    [1592, 580],
+    [1471, 593],
+    [1375, 477],
+    [1668, 634],
+    [1038, 548],
+    [1651, 584],
+  ];
+  const STARS = [
+    [833, 330],
+    [1193, 333],
+    [1595, 385],
+    [1708, 443],
+    [1525, 115],
+    [800, 542],
+    [515, 150],
+    [432, 75],
+    [280, 606],
+  ];
+  const MAXSEEDS = EYES.length;
   const loadTime = Date.now();
   const today = () => new Date().toISOString().slice(0, 10);
   let seeds = [];
@@ -1963,14 +2258,22 @@ html:not(.motion-full) .drawer {
       .slice(0, MAXSEEDS)
       .map(s => ({
         t: s.t.slice(0, 140),
-        z: +s.z || 0,
+        z: Math.max(0, Math.min(9, Math.floor(+s.z) || 0)),
         at: +s.at || 0,
-        n: Math.min(LOOSE, +s.n || 0),
-        seen: s.seen || '',
+        n: Math.max(0, Math.min(LOOSE, Math.floor(+s.n) || 0)),
+        seen: String(s.seen || '').slice(0, 10),
+        e: Number.isInteger(s.e) && EYES[s.e] ? s.e : -1,
       }));
   } catch (e) {
     seeds = [];
   }
+  const freeEye = () => EYES.findIndex((_, i) => !seeds.some(s => s.e === i));
+  seeds.forEach((s, i) => {
+    if (s.e < 0 || seeds.findIndex(o => o.e === s.e) !== i) {
+      s.e = -1;
+      s.e = freeEye();
+    }
+  });
   const saveSeeds = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(seeds));
@@ -1981,114 +2284,251 @@ html:not(.motion-full) .drawer {
     return p ? p.root : 0;
   };
   const when = at => new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+
+  /* ---- the picture: eyes open and shut, the big pupil widens for the omen you touch, its stars light ---- */
+  const ocv = $('omcv'),
+    xo = ocv.getContext('2d'),
+    eyeArt = new Image(), // the open eyes: box 930,440 to 1720,720
+    O = {
+      open: EYES.map(() => 0),
+      star: STARS.map(() => 0),
+      wide: 0,
+      pick: null,
+      raf: 0,
+      last: 0,
+      seen: false,
+      blink: 0,
+      who: 0,
+    };
+  eyeArt.src = 'numogram-omens-eyes.webp';
+  eyeArt.onload = () => okick();
+  function oframe(now) {
+    O.raf = 0;
+    if (now - O.last < 30) return okick();
+    const dt = Math.min(0.1, (now - O.last) / 1000),
+      quiet = calm(),
+      go = (a, b, sp) => (quiet || Math.abs(b - a) < 0.004 ? b : a + (b - a) * Math.min(1, dt * sp));
+    O.last = now;
+    const w = Math.round(ocv.clientWidth * Math.min(2, devicePixelRatio || 1));
+    if (!w) return;
+    if (ocv.width !== w) {
+      ocv.width = w;
+      ocv.height = Math.round((w * IH) / IW);
+    }
+    const x = xo,
+      k = w / IW,
+      pick = O.pick;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, w, ocv.height);
+    x.setTransform(k, 0, 0, k, 0, 0);
+    if (!quiet && now > O.blink) {
+      O.blink = now + 1600 + Math.random() * 2600;
+      O.who = seeds.length ? seeds[Math.floor(Math.random() * seeds.length)].e : -1;
+      O.shut = now + 170;
+    }
+    let busy = false;
+    EYES.forEach(([ex, ey], i) => {
+      const s = seeds.find(o => o.e === i),
+        want = s && !(O.who === i && now < O.shut) ? 1 : 0;
+      O.open[i] = go(O.open[i], want, s ? 14 : 7);
+      if (O.open[i] !== (s ? 1 : 0)) busy = true;
+      const o = O.open[i];
+      if (o < 0.02 || !eyeArt.naturalWidth) return;
+      if (s && s.n >= LOOSE) {
+        // loose: it glows on its own
+        const g = x.createRadialGradient(ex, ey, 6, ex, ey, 62);
+        g.addColorStop(0, `rgba(255,214,120,${0.55 * o})`);
+        g.addColorStop(1, 'rgba(255,170,80,0)');
+        x.fillStyle = g;
+        x.fillRect(ex - 62, ey - 62, 124, 124);
+      }
+      x.save();
+      x.beginPath();
+      x.ellipse(ex, ey, 34, 2 + 25 * o, 0, 0, TURN);
+      x.clip();
+      x.drawImage(eyeArt, ex - 34 - 930, ey - 30 - 440, 68, 60, ex - 34, ey - 30, 68, 60);
+      x.restore();
+      if (s && s === pick) {
+        x.strokeStyle = '#ffe1a0';
+        x.lineWidth = 3;
+        x.beginPath();
+        x.ellipse(ex, ey, 36, 28, 0, 0, TURN);
+        x.stroke();
+      }
+    });
+    STARS.forEach(([sx, sy], i) => {
+      const want = pick && i < pick.n ? 1 : 0;
+      O.star[i] = go(O.star[i], want, 3 + i * 0.5);
+      if (O.star[i] !== want) busy = true;
+      const a = O.star[i] * (quiet ? 0.9 : 0.8 + 0.2 * Math.sin(now / 700 + i));
+      if (a < 0.02) return;
+      const g = x.createRadialGradient(sx, sy, 0, sx, sy, 74);
+      g.addColorStop(0, `rgba(255,244,214,${a})`);
+      g.addColorStop(0.2, `rgba(255,190,120,${0.55 * a})`);
+      g.addColorStop(1, 'rgba(255,120,90,0)');
+      x.fillStyle = g;
+      x.fillRect(sx - 74, sy - 74, 148, 148);
+      x.fillStyle = `rgba(255,246,224,${a})`;
+      four(x, sx, sy, 52 * O.star[i]);
+    });
+    O.wide = go(O.wide, pick ? 1 : 0, 5);
+    if (O.wide !== (pick ? 1 : 0)) busy = true;
+    if (O.wide > 0.01) {
+      x.fillStyle = '#050304';
+      x.beginPath();
+      x.ellipse(1002, 383, 7 + 25 * O.wide, 38, 0, 0, TURN);
+      x.fill();
+      x.fillStyle = `rgba(255,235,225,${0.8 * O.wide})`;
+      x.beginPath();
+      x.ellipse(990, 368, 5, 8, 0.4, 0, TURN);
+      x.fill();
+    }
+    if (O.seen && !document.hidden && (busy || (!quiet && seeds.length))) okick();
+  }
+  const okick = () => {
+    if (!O.raf) O.raf = requestAnimationFrame(oframe);
+  };
+  new IntersectionObserver(e => {
+    O.seen = e[e.length - 1].isIntersecting;
+    okick();
+  }).observe($('omens'));
+  function pickOmen(s) {
+    O.pick = s;
+    const t = $('tell');
+    t.hidden = !s;
+    if (s) {
+      const [ex, ey] = EYES[s.e];
+      t.textContent = `“${s.t}”`;
+      t.style.left = `${Math.max(18, Math.min(82, (ex / IW) * 100))}%`;
+      t.style.top = `${(ey / IH) * 100}%`;
+    }
+    [...$('seeds').children].forEach((li, i) => li.classList.toggle('on', seeds[i] === s));
+    okick();
+  }
+
   function renderSeeds() {
-    const ul = $('seeds');
+    const ul = $('seeds'),
+      box = $('omens');
     ul.textContent = '';
+    box.querySelectorAll('.eye').forEach(b => b.remove());
+    if (O.pick && !seeds.includes(O.pick)) pickOmen(null);
     S.seeded = new Set(seeds.map(s => s.z));
-    seeds.forEach((s, i) => {
-      const li = el('li', s.n >= LOOSE ? 'loose' : '');
+    seeds.forEach(s => {
+      const li = el('li', s === O.pick ? 'on' : '');
       li.append(el('span', 'zn', String(s.z)));
-      const tx = el('div', 'tx', `“${s.t}”`);
-      const meta = el('span', 'meta');
-      const meter = el('span', 'meter');
+      const tx = el('div', 'tx', `“${s.t}”`),
+        meta = el('span', 'meta'),
+        meter = el('span', 'meter');
+      meter.setAttribute('role', 'img');
       meter.setAttribute('aria-label', `${s.n} of ${LOOSE} returns`);
       for (let k = 0; k < LOOSE; k++) meter.append(el('i', k < s.n ? 'f' : ''));
       meta.append(
         meter,
         document.createTextNode(
-          `zone ${s.z} · seeded ${when(s.at)} · ${s.n >= LOOSE ? 'loose: circulating' : s.n + (s.n === 1 ? ' return' : ' returns')}`
+          `planted ${when(s.at)}, ${s.n >= LOOSE ? 'on the loose' : s.n ? (s.n === 1 ? 'back once' : `back ${s.n} times`) : 'not back yet'}`
         )
       );
       tx.append(meta);
       li.append(tx);
+      li.onpointerenter = () => pickOmen(s);
       const b = el('button', '', 'Let go');
       b.type = 'button';
-      b.title = 'Take this omen out of the labyrinth';
+      b.title = 'Shut its eye and forget it';
+      b.setAttribute('aria-label', `Let go of “${s.t}”`);
       b.onclick = () => {
-        seeds.splice(i, 1);
+        seeds.splice(seeds.indexOf(s), 1);
         saveSeeds();
         renderSeeds();
-        say('Gone. Mostly.');
+        say('Gone. Its eye’s shut.');
         kick();
+        okick();
       };
       li.append(b);
       ul.append(li);
+      const e = el('button', 'eye');
+      e.type = 'button';
+      e.style.left = `${(EYES[s.e][0] / IW) * 100}%`;
+      e.style.top = `${(EYES[s.e][1] / IH) * 100}%`;
+      e.setAttribute('aria-label', `Omen on ${s.z}: ${s.t}`);
+      e.onclick = () => pickOmen(O.pick === s ? null : s);
+      e.onpointerenter = ev => ev.pointerType === 'mouse' && pickOmen(s);
+      e.onfocus = () => e.matches(':focus-visible') && pickOmen(s);
+      box.append(e);
     });
+    okick();
   }
   function seedIt() {
     const ta = $('seedText'),
+      note = t => ($('seedCount').textContent = t),
       t = ta.value.trim().replace(/\s+/g, ' ').slice(0, 140);
     if (!t) {
-      say('Write something first. Even I need material.');
+      note('Write something first.');
       ta.focus();
       return;
     }
     if (!plan(t)) {
-      say('Give it some letters. The labyrinth only eats letters and numbers.');
+      note('It needs a letter or a number in it.');
       return;
     }
     if (seeds.length >= MAXSEEDS) {
-      say('Nine omens already. Let one go before you plant another.');
+      note('All thirteen eyes are taken. Let one go first.');
       return;
     }
-    const z = zoneOfText(t);
-    seeds.unshift({ t, z, at: Date.now(), n: 0, seen: today() });
+    const z = zoneOfText(t),
+      s = { t, z, at: Date.now(), n: 0, seen: today(), e: freeEye() };
+    seeds.unshift(s);
     saveSeeds();
     renderSeeds();
     ta.value = '';
-    $('seedCount').textContent = '0 / 140';
+    note(`Planted on ${z}. Now leave it alone.`);
     S.seedFlare[z] = 1;
     S.lit[z] = 0.8;
-    drawLED(`SEEDED > ${z}`);
+    drawLED(`PLANTED > ${z}`);
     bell(z, 2, 0.06);
-    say(`Planted in zone ${z}. Now forget it. That’s how it grows.`, 7000);
+    pickOmen(s);
     kick();
   }
   function bump(s) {
     s.n = Math.min(LOOSE, s.n + 1);
     s.seen = today();
   }
-  // once a day, an omen from an earlier visit surfaces on its own
+  // once a day, an omen from an earlier visit turns up on its own
   function surface() {
-    const d = today();
-    const old = seeds.filter(s => s.at < loadTime - 1000 && s.seen !== d);
-    if (!old.length) {
-      const any = seeds.filter(s => s.at < loadTime - 1000);
-      if (any.length) {
-        const s = any[hash(d) % any.length];
-        showOmen(s, false);
-      }
-      return;
+    const d = today(),
+      past = seeds.filter(s => s.at < loadTime - 1000),
+      due = past.filter(s => s.seen !== d && s.n < LOOSE),
+      list = due.length ? due : past;
+    if (!list.length) return;
+    const s = list[hash(d) % list.length];
+    if (due.length) {
+      bump(s);
+      saveSeeds();
+      renderSeeds();
     }
-    const s = old[hash(d) % old.length];
-    bump(s);
-    saveSeeds();
-    renderSeeds();
-    showOmen(s, true);
     S.seedFlare[s.z] = 1;
+    showOmen(s, !!due.length);
+    O.pick = s;
   }
   function showOmen(s, fresh) {
     const o = $('omen');
     o.textContent = '';
-    const head = el(
-      'b',
-      '',
-      s.n >= LOOSE ? 'Omen · loose' : fresh ? `Omen · return ${s.n} of ${LOOSE}` : 'Omen · still here'
+    o.append(
+      el(
+        'b',
+        '',
+        s.n >= LOOSE ? 'Your omen, on the loose' : fresh ? `Your omen is back, ${s.n} of ${LOOSE}` : 'Your omen'
+      ),
+      document.createTextNode(`“${s.t}”`)
     );
-    o.append(head, document.createTextNode(`“${s.t}”`));
     o.classList.add('on');
     setTimeout(() => o.classList.remove('on'), 11000);
-    const line =
+    const lineFor =
       s.n >= LOOSE
-        ? 'That one doesn’t need you any more. It’s loose.'
+        ? 'That one moved out. It sends postcards.'
         : fresh
-          ? VS.pick([
-              'It came back. Told you it would.',
-              'Your little fiction is walking around in here.',
-              'This one again. It’s getting confident.',
-            ])
-          : 'Still circling. Leave it alone and it’ll come back tomorrow.';
-    setTimeout(() => say(line, 6500), 1200);
+          ? VS.pick(['Look who’s back.', 'This one again. I’ve been feeding it.', 'It followed you in. Shut the door.'])
+          : 'You’ve seen it today already. It’ll be back tomorrow.';
+    setTimeout(() => say(lineFor, 6500), 1200);
   }
   // a walk that passes through a seeded zone feeds that omen (once per walk)
   function touchSeeds(visited) {
@@ -2146,37 +2586,48 @@ html:not(.motion-full) .drawer {
       td.append(tr);
     }
   }
+  function setLines(on) {
+    S.linesOn = on;
+    $('bLines').setAttribute('aria-pressed', String(on));
+    kick();
+  }
+  let hadLines = false;
   function drawer(open) {
     const d = $('how');
+    if (open === d.classList.contains('open')) return;
     d.classList.toggle('open', open);
     d.setAttribute('aria-hidden', String(!open));
     $('scrim').classList.toggle('on', open);
     $('bHow').setAttribute('aria-expanded', String(open));
-    if (open) setTimeout(() => $('howX').focus(), 60);
-    else $('bHow').focus();
+    if (open) {
+      hadLines = S.linesOn;
+      setLines(true);
+      setTimeout(() => $('howX').focus(), 60);
+    } else {
+      setLines(hadLines);
+      $('bHow').focus();
+    }
   }
 
   /* ======================= wiring ======================= */
   $('ask').addEventListener('submit', e => {
     e.preventDefault();
-    S.walkStarted = Date.now();
+    $('q').blur(); // a phone's keyboard would hide the clock
     startWalk($('q').value);
   });
   document.querySelectorAll('[data-ex]').forEach(b =>
     b.addEventListener('click', () => {
       $('q').value = b.dataset.ex;
-      S.walkStarted = Date.now();
       startWalk(b.dataset.ex);
     })
   );
   $('skip').onclick = () => stopWalk(false);
+  $('keep').onclick = () => lastWalk && keepCard(lastWalk.p, lastWalk.r);
   $('bHow').onclick = () => drawer(!$('how').classList.contains('open'));
+  $('bLines').onclick = () => setLines(!S.linesOn);
   $('howX').onclick = () => drawer(false);
   $('scrim').onclick = () => drawer(false);
-  $('bSeed').onclick = () => {
-    $('seedbox').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
-    setTimeout(() => $('seedText').focus({ preventScroll: true }), 400);
-  };
+  $('bSeed').onclick = () => $('seedbox').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
   const sb = $('bSound');
   const paintSound = () => {
     sb.setAttribute('aria-pressed', String(AU.on));
@@ -2199,71 +2650,600 @@ html:not(.motion-full) .drawer {
     if ($('how').classList.contains('open')) drawer(false);
     else if (S.walk) stopWalk(false);
   });
-  // a click on a zone says what it is
-  cv.addEventListener('click', e => {
-    const r = cv.getBoundingClientRect(),
-      px = e.clientX - r.left,
-      py = e.clientY - r.top;
-    const nr = Math.max(13, G.w * 0.04);
-    for (let z = 0; z < 10; z++)
-      if (Math.hypot(px - G.P[z].x, py - G.P[z].y) < nr * 1.5) {
-        S.lit[z] = 0.7;
+  // touch a number and he says what it does; touch him and he blows smoke
+  const at = e => {
+    const r = cvT.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * IW, y: ((e.clientY - r.top) / r.height) * IH };
+  };
+  const numberAt = p => P.findIndex(q => Math.hypot(p.x - q.x, p.y - q.y) < 66);
+  const onHim = p => Math.hypot((p.x - 997) / 230, (p.y - 330) / 220) < 1;
+  cvT.addEventListener('pointermove', e => {
+    const p = at(e);
+    cvT.style.cursor = numberAt(p) >= 0 || onHim(p) ? 'pointer' : '';
+  });
+  cvT.addEventListener('click', e => {
+    const p = at(e),
+      z = numberAt(p);
+    if (z >= 0) {
+      S.lit[z] = 0.8;
+      say(
+        `${cap(WORD[z])}, ${NAMES[z]}. Its twin is ${WORD[twin(z)]}, its current is ${WORD[current(z)]}, its gate goes to ${WORD[gate(z)]}.`,
+        5000
+      );
+      if (!S.walk) {
         drawLED(`${z}::${twin(z)} C${current(z)} G${gate(z)}`);
-        say(`${z}, ${NAMES[z]}. Twin ${twin(z)}, current ${current(z)}, gate to ${gate(z)}.`, 4500);
-        if (!S.walk) {
-          drone(z);
-          hushLater(5000);
-        }
-        kick();
-        return;
+        S.pos = { ...P[z] };
+        S.zoneAt = z;
+        S.trail = [];
+        drone(z);
+        hushLater(5000);
       }
+    } else if (onHim(p) && !S.walk) {
+      puff(16);
+      S.awake = performance.now() + 2600;
+      say(VS.pick(['Get your own.', 'It’s apple. Don’t start.', 'You’re letting the heat out.']), 3500);
+    }
+    kick();
   });
   let rz = 0;
   addEventListener('resize', () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
-      const wasAt = S.zoneAt;
       layout();
-      if (!S.walk && wasAt != null) S.pos = { ...G.P[wasAt] };
-      if (!S.walk) S.trail = [];
       drawLED();
       kick();
+      okick();
     }, 150);
   });
-  document.addEventListener('visibilitychange', () => !document.hidden && kick());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    kick();
+    okick();
+  });
 
   // first light
   fillDrawer();
   layout();
-  S.pos = { ...G.P[0] };
-  S.zoneAt = 0;
   renderSeeds();
   drawLED('TEN ZONES');
   kick();
-  if (document.fonts && document.fonts.ready)
-    document.fonts.ready.then(() => {
-      layout();
-      drawLED();
-      kick();
-    });
+  if (document.fonts)
+    Promise.all([document.fonts.load('40px Ultra', '0123456789XIVLCDM'), document.fonts.ready]).then(
+      () => {
+        fontsReady = true;
+        drawCard();
+        kick();
+      },
+      () => {}
+    );
   setTimeout(() => {
     if (seeds.some(s => s.at < loadTime - 1000)) surface();
     else
       say(
         VS.pick([
-          'Ten zones. Five rungs. One cat. Type something.',
-          'Give me a word. I’ll take it apart.',
-          'Your name, a date, a question. I’m not fussy.',
+          'Ten hours on this clock. I like a short day.',
+          'Type something. I’ll add it up.',
+          'A name, a date, whatever you’ve been stewing on.',
         ]),
         6000
       );
-  }, 900);
+  }, 1200);
 })();
+</script>
+<script id="vs-numogramvol">
+/* The Numogram's volume (owner, 2026-12-23): a pink fluffy cat lying down with a ball of yarn that scrambles numbers. The ball
+   is the handle. Drag it away from him and the yarn unspools with digits knotted along it, each one rolling over to a new
+   number; louder scrambles them faster, throws loose ones off the ball and opens his third eye. Silence: the ball is back under
+   his chin and he's asleep. chrome.js asks window.VS_VOLSKIN for the painter (see cupid-volume.js); marker
+   <script id="vs-numogramvol"> before vs-chrome. */
+(() => {
+  const H = 60, // everything is drawn on a strip 60 units high
+    FLOOR = 54,
+    R = 12.5, // the ball
+    CAT = 92, // how much of the strip is cat, at full size
+    THUMB = 34;
+  const css = document.createElement('style');
+  css.textContent = `
+.vs-vol .vs-roll.vs-yarn { --u: .92px; width: 232px; height: calc(${H} * var(--u)); margin: 0 0 -12px; }
+.vs-roll.vs-yarn canvas, .vs-vol.mute .vs-roll.vs-yarn canvas { filter: none; pointer-events: none; }
+.vs-vol .vs-roll.vs-yarn input { cursor: grab; }
+.vs-vol .vs-roll.vs-yarn input:active { cursor: grabbing; }
+.vs-vol .vs-roll.vs-yarn input::-webkit-slider-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+.vs-vol .vs-roll.vs-yarn input::-moz-range-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+@media (max-width: 1290px) { .vs-vol .vs-roll.vs-yarn { width: 200px; } }
+@media (max-width: 1100px) { .vs-vol .vs-roll.vs-yarn { width: 170px; } }
+@media (min-width: 761px) and (max-width: 1022px) { .bar .vs-vol { position: absolute; top: 100%; right: 8px; background: rgba(6,5,10,.85); } } /* a tablet: it hangs under the bar so every button fits */
+@media (max-width: 760px) { .vs-vol .vs-roll.vs-yarn { --u: .8px; width: 150px; margin: 0 0 -6px; } }`;
+  document.head.append(css);
+
+  const TAU = Math.PI * 2,
+    lerp = (a, b, t) => a + (b - a) * t,
+    clamp = v => Math.max(0, Math.min(1, v)),
+    calm = () => !document.documentElement.classList.contains('motion-full');
+  const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  // which number a knot shows on its nth turn: never the same one twice running
+  const digit = (i, n) => (i * 7 + n * 3 + 3) % 10;
+
+  // his coat, painted once onto its own little canvas, so the fluff never boils
+  const PINKS = ['#a8434e', '#cf6468', '#ea827f', '#f79a94', '#ffbdb4', '#ffdcd3'];
+  function fluff(x, rnd, n, cx, cy, rx, ry, len, flow) {
+    const hairs = Array.from({ length: n }, () => {
+      const a = rnd() * TAU,
+        d = Math.sqrt(rnd());
+      return { a, d, u: Math.cos(a) * d, v: Math.sin(a) * d, r: rnd(), l: rnd(), b: rnd() };
+    }).sort((p, q) => q.d - p.d); // the outside first: the middle lies on top
+    for (const h of hairs) {
+      const px = cx + h.u * rx,
+        py = cy + h.v * ry,
+        out = Math.atan2(h.v * rx, h.u * ry),
+        a = out + Math.sin(flow - out) * (0.9 - h.d * 0.5) + (h.b - 0.5) * 0.7,
+        l = len * (0.6 + h.l * 0.7),
+        light = clamp(0.62 - h.v * 0.42 + (h.r - 0.5) * 0.5);
+      x.strokeStyle = PINKS[Math.round(light * (PINKS.length - 1))];
+      x.lineWidth = 0.55 + h.r * 0.55;
+      x.beginPath();
+      x.moveTo(px, py);
+      x.quadraticCurveTo(
+        px + Math.cos(a) * l * 0.6,
+        py + Math.sin(a) * l * 0.6,
+        px + Math.cos(a) * l,
+        py + Math.sin(a) * l + 0.8
+      );
+      x.stroke();
+    }
+  }
+  const oval = (x, cx, cy, rx, ry, rot = 0) => {
+    x.beginPath();
+    x.ellipse(cx, cy, rx, ry, rot, 0, TAU);
+    x.fill();
+  };
+  const HEAD = { x: 62, y: 29.5 };
+  function sprites(k) {
+    const make = (w, h, f) => {
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(w * k);
+      c.height = Math.ceil(h * k);
+      const x = c.getContext('2d');
+      x.scale(k, k);
+      x.lineCap = x.lineJoin = 'round';
+      f(x);
+      return c;
+    };
+    const body = make(100, H, x => {
+      const rnd = seeded(11);
+      x.fillStyle = '#c55b61';
+      oval(x, 34, 41, 26, 12);
+      fluff(x, rnd, 900, 34, 40, 26, 12, 7, Math.PI * 0.8);
+      fluff(x, rnd, 300, 21, 43, 13, 9.5, 6, Math.PI * 0.75); // his haunch
+      fluff(x, rnd, 260, 55, 41, 11, 10, 6.5, Math.PI * 0.5); // the ruff
+    });
+    const head = make(48, 48, x => {
+      const rnd = seeded(29),
+        cx = 24,
+        cy = 27;
+      for (const s of [-1, 1]) {
+        // big bald ears, fluffy at the root
+        x.fillStyle = '#e67c7b';
+        x.beginPath();
+        x.moveTo(cx + s * 3, cy - 8);
+        x.quadraticCurveTo(cx + s * 8, cy - 22, cx + s * 15, cy - 23);
+        x.quadraticCurveTo(cx + s * 17, cy - 12, cx + s * 12, cy - 2);
+        x.fill();
+        x.fillStyle = '#b8505a';
+        x.beginPath();
+        x.moveTo(cx + s * 6, cy - 9);
+        x.quadraticCurveTo(cx + s * 9, cy - 18, cx + s * 13.6, cy - 20);
+        x.quadraticCurveTo(cx + s * 14.6, cy - 12, cx + s * 11, cy - 5);
+        x.fill();
+      }
+      x.fillStyle = '#ea827f';
+      oval(x, cx, cy, 13, 11);
+      fluff(x, rnd, 420, cx, cy + 1, 12.5, 10.5, 5.2, Math.PI / 2);
+      // the smooth face
+      const g = x.createRadialGradient(cx, cy - 3, 1, cx, cy, 11);
+      g.addColorStop(0, '#ffc9c0');
+      g.addColorStop(0.75, '#f59a94');
+      g.addColorStop(1, 'rgba(240,140,136,0)');
+      x.fillStyle = g;
+      oval(x, cx, cy, 11, 9.5);
+      x.fillStyle = '#ffd6cd';
+      oval(x, cx - 2.4, cy + 5, 3.3, 2.5);
+      oval(x, cx + 2.4, cy + 5, 3.3, 2.5);
+      x.fillStyle = '#c23a4c';
+      x.beginPath();
+      x.moveTo(cx - 1.8, cy + 2);
+      x.lineTo(cx + 1.8, cy + 2);
+      x.lineTo(cx, cy + 4);
+      x.fill();
+      x.strokeStyle = '#7a2434';
+      x.lineWidth = 0.7;
+      x.beginPath();
+      x.moveTo(cx, cy + 4);
+      x.lineTo(cx, cy + 5);
+      x.quadraticCurveTo(cx - 1.4, cy + 6.8, cx - 3.4, cy + 6);
+      x.moveTo(cx, cy + 5);
+      x.quadraticCurveTo(cx + 1.4, cy + 6.8, cx + 3.4, cy + 6);
+      x.stroke();
+      x.strokeStyle = 'rgba(255,240,232,.8)';
+      x.lineWidth = 0.4;
+      for (const s of [-1, 1])
+        for (let i = 0; i < 3; i++) {
+          x.beginPath();
+          x.moveTo(cx + s * 4, cy + 4.6 + i * 0.8);
+          x.quadraticCurveTo(cx + s * 11, cy + 3 + i * 2, cx + s * 18, cy + 3.4 + i * 3);
+          x.stroke();
+        }
+    });
+    return { body, head };
+  }
+
+  window.VS_VOLSKIN = (label, cv, inp) => {
+    cv.parentNode.classList.add('vs-yarn');
+    const x = cv.getContext('2d'),
+      want = () => inp.value / 100,
+      loose = []; // digits thrown off the ball
+    let near = want(), // where the ball is: a breath behind the slider
+      awake = near > 0 ? 1 : 0,
+      clock = 0,
+      turns = 0, // how far the numbers have scrambled
+      art = null,
+      artK = 0,
+      size = '',
+      raf = 0,
+      timer = 0,
+      prev = 0,
+      thrown = 0;
+
+    // an eye: a slit that watches the ball
+    const eye = (ex, ey, r, open, look) => {
+      x.save();
+      x.translate(ex, ey);
+      if (open < 0.12) {
+        x.strokeStyle = '#7a2434';
+        x.lineWidth = 0.9;
+        x.beginPath();
+        x.moveTo(-r, 0);
+        x.quadraticCurveTo(0, r * 0.8, r, 0);
+        x.stroke();
+      } else {
+        x.beginPath();
+        x.moveTo(-r * 1.15, 0.3);
+        x.quadraticCurveTo(0, -r * 1.7 * open, r * 1.15, -0.3);
+        x.quadraticCurveTo(0, r * 1.6 * open, -r * 1.15, 0.3);
+        x.fillStyle = '#fff2ec';
+        x.fill();
+        x.strokeStyle = '#5b1826';
+        x.lineWidth = 0.7;
+        x.stroke();
+        x.clip();
+        x.fillStyle = '#4f9cc4';
+        oval(x, look, 0, r * 0.78, r * 0.78);
+        x.fillStyle = '#07060c';
+        oval(x, look, 0, r * (0.22 + 0.25 * near), r * 0.7);
+        x.fillStyle = '#fff';
+        oval(x, look - r * 0.3, -r * 0.35, r * 0.2, r * 0.2);
+      }
+      x.restore();
+    };
+    // one number, rolling over to the next like a counter wheel
+    const wheel = (i, px, py, s, col) => {
+      const t = turns + i * 0.37,
+        n = Math.floor(t),
+        f = clamp((t - n - 0.6) / 0.4),
+        put = (d, off, sq) => {
+          if (sq < 0.05) return;
+          x.save();
+          x.translate(px, py + off * s * 0.5);
+          x.scale(1, sq);
+          x.strokeText(d, 0, 0);
+          x.fillText(d, 0, 0);
+          x.restore();
+        };
+      x.font = `${s}px Ultra, Rockwell, Georgia, serif`;
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.strokeStyle = '#1a0b12';
+      x.lineWidth = s * 0.2;
+      x.fillStyle = col;
+      put(digit(i, n), -f, Math.cos((f * Math.PI) / 2));
+      put(digit(i, n + 1), 1 - f, Math.sin((f * Math.PI) / 2));
+    };
+
+    const draw = () => {
+      const cw = cv.clientWidth || 232,
+        ch = cv.clientHeight || H,
+        d = Math.min(3, window.devicePixelRatio || 1),
+        bw = Math.round(cw * d),
+        bh = Math.round(ch * d);
+      if (cv.width !== bw || cv.height !== bh) {
+        cv.width = bw;
+        cv.height = bh;
+      }
+      const k = bh / H,
+        w = bw / k,
+        s = Math.max(0.78, Math.min(1, w / 235)), // a small bar gets a smaller cat
+        x0 = CAT * s + R * 0.6,
+        x1 = w - R - 3,
+        by = FLOOR - R,
+        bx = lerp(x0, x1, near),
+        moving = calm() ? 0 : 1;
+      if (artK !== k * s) art = sprites((artK = k * s));
+      // the real slider lies exactly where the ball runs
+      const u = ch / H,
+        key = `${cw}x${ch}`;
+      if (key !== size) {
+        size = key;
+        inp.style.inset = `0 auto 0 ${(x0 - THUMB / 2) * u}px`;
+        inp.style.width = `${(x1 - x0 + THUMB) * u}px`;
+      }
+      x.setTransform(k, 0, 0, k, 0, 0);
+      x.clearRect(0, 0, w, H);
+      x.lineCap = x.lineJoin = 'round';
+
+      /* ---- him ---- */
+      const breath = Math.sin(clock * 1.3) * 0.5 * moving,
+        nod = near * Math.sin(clock * 2.6) * 1.2 * moving,
+        sleepy = (1 - awake) * 7;
+      x.save();
+      x.translate(0, FLOOR * (1 - s));
+      x.scale(s, s);
+      // his tail, sweeping
+      const sw = Math.sin(clock * (0.9 + near)) * (2 + 5 * near) * moving;
+      x.lineWidth = 1;
+      const tail = t => [
+        lerp(lerp(16, 6, t), lerp(6, 11 + sw, t), t),
+        lerp(lerp(48, 40, t), lerp(40, 15 - near * 5, t), t),
+      ];
+      const tr = seeded(5);
+      for (let i = 0; i < 300; i++) {
+        const t = i / 300,
+          [tx, ty] = tail(t),
+          a = tr() * TAU,
+          l = (3.4 + 2.6 * Math.sin(t * 2.4 + 0.5)) * (0.55 + tr() * 0.5);
+        x.strokeStyle = PINKS[Math.min(5, 1 + Math.floor(tr() * 3 + (Math.sin(a) < 0 ? 1.6 : 0)))];
+        x.lineWidth = 0.8;
+        x.beginPath();
+        x.moveTo(tx, ty);
+        x.lineTo(tx + Math.cos(a) * l, ty + Math.sin(a) * l + 1);
+        x.stroke();
+      }
+      x.save();
+      x.translate(0, FLOOR);
+      x.scale(1, 1 + breath * 0.02);
+      x.drawImage(art.body, 0, -FLOOR, 100, H);
+      x.restore();
+      // front paws, stretched out; the near one bats when it's loud
+      const bat = moving * awake * Math.max(0, Math.sin(clock * 3.1)) * near * 9;
+      const paw = (ax, ay, px, py, col, sd) => {
+        const rnd = seeded(sd),
+          cy = Math.max(ay, py) + 1;
+        x.strokeStyle = col;
+        x.lineWidth = 6.4;
+        x.beginPath();
+        x.moveTo(ax, ay);
+        x.quadraticCurveTo((ax + px) / 2, cy, px, py);
+        x.stroke();
+        // furry sleeve, laid back toward the elbow
+        for (let i = 0; i < 130; i++) {
+          const t = rnd() * 0.86,
+            q = 1 - t,
+            fx = q * q * ax + q * t * (ax + px) + t * t * px,
+            fy = q * q * ay + 2 * q * t * cy + t * t * py,
+            v = rnd() * 2 - 1,
+            l = 2.6 + rnd() * 2.6;
+          x.strokeStyle = PINKS[Math.round(clamp(0.6 - v * 0.45 + (rnd() - 0.5) * 0.4) * 5)];
+          x.lineWidth = 0.7;
+          x.beginPath();
+          x.moveTo(fx, fy + v * 2.8);
+          x.lineTo(fx - l * (0.5 + rnd() * 0.4), fy + v * 2.8 + v * l * 0.75);
+          x.stroke();
+        }
+        x.fillStyle = col;
+        oval(x, px + 1, py, 5, 4.3);
+        x.fillStyle = 'rgba(255,224,215,.75)';
+        oval(x, px + 1, py - 1.6, 3.4, 1.8);
+        x.strokeStyle = '#a8434e';
+        x.lineWidth = 0.7;
+        for (const o of [-1.3, 1.3]) {
+          x.beginPath();
+          x.moveTo(px + 3, py + o);
+          x.lineTo(px + 5.6, py + o * 1.2);
+          x.stroke();
+        }
+      };
+      paw(54, 46, 74, 47, '#e67c7b', 3);
+      const hx = HEAD.x,
+        hy = HEAD.y + sleepy + nod;
+      x.save();
+      x.translate(hx, hy);
+      x.rotate(0.05 + 0.12 * (1 - awake) - bat * 0.008);
+      x.scale(1.14, 1.14);
+      x.drawImage(art.head, -24, -27, 48, 48);
+      const c = clock % 5.3,
+        blink = moving && c < 0.24 ? Math.abs((c - 0.12) / 0.12) : 1,
+        o = awake * blink,
+        look = 0.5 + near * 0.5;
+      eye(-4.9, -1.2, 3.5, o, look);
+      eye(4.9, -1.2, 3.5, o, look);
+      eye(0, -7, 2.5, awake * clamp((near - 0.45) * 5), look * 0.7); // the third one, once it's loud
+      x.restore();
+      paw(57, 48, 79 + bat * 0.2, 49.5 - bat, '#f79a94', 8);
+      x.restore();
+
+      /* ---- the yarn, with numbers knotted along it ---- */
+      const sx = 82 * s,
+        sy = FLOOR - 2 - bat * s,
+        len = Math.max(0, bx - sx),
+        along = t => {
+          const slack = Math.sin(t * Math.PI),
+            wave = Math.sin(t * len * 0.16 + clock * (1 + 2 * near)) * (1.2 + 3.4 * near) * slack * (moving || 0.6);
+          return [lerp(sx, bx, t), lerp(sy, FLOOR - 1, t) - slack * (3 + 5 * near) + wave];
+        };
+      const strand = (col, lw) => {
+        x.strokeStyle = col;
+        x.lineWidth = lw;
+        x.beginPath();
+        for (let i = 0; i <= 30; i++) x.lineTo(...along(i / 30));
+        x.stroke();
+      };
+      strand('#5b0f1c', 2.6);
+      strand('#ff5a50', 1.5);
+      const room = bx - R - sx - 6,
+        knots = Math.max(0, Math.floor(room / 13));
+      for (let i = 0; i < knots; i++) {
+        const [kx, ky] = along((9 + i * 13) / len);
+        wheel(i, kx, ky - 1, 13 + near * 2, i % 2 ? '#ffe3d8' : '#ffd36b');
+      }
+
+      /* ---- the ball ---- */
+      x.save();
+      x.translate(bx, by);
+      const g = x.createRadialGradient(-4, -5, 1, 0, 0, R);
+      g.addColorStop(0, '#ff9c8f');
+      g.addColorStop(0.55, '#ee4a44');
+      g.addColorStop(1, '#861a26');
+      x.fillStyle = g;
+      oval(x, 0, 0, R, R);
+      x.save();
+      x.beginPath();
+      x.arc(0, 0, R, 0, TAU);
+      x.clip();
+      x.rotate((near * (x1 - x0)) / R); // it really rolls
+      for (let b = 0; b < 3; b++) {
+        x.save();
+        x.rotate(b * 1.08 + 0.3);
+        for (let i = -3; i <= 3; i++) {
+          x.beginPath();
+          x.ellipse(i * 2.7, 0, 2.2 + (3 - Math.abs(i)) * 0.7, R * 1.05, 0, b % 2 ? -1.35 : 1.8, b % 2 ? 1.35 : 4.5);
+          x.strokeStyle = 'rgba(92,12,26,.55)';
+          x.lineWidth = 1.5;
+          x.stroke();
+          x.strokeStyle = i % 2 ? '#ff857b' : '#ffab9f';
+          x.lineWidth = 0.75;
+          x.stroke();
+        }
+        x.restore();
+      }
+      x.restore();
+      x.strokeStyle = '#5b0f1c';
+      x.lineWidth = 0.9;
+      x.beginPath();
+      x.arc(0, 0, R, 0, TAU);
+      x.stroke();
+      x.restore();
+      wheel(5, bx, by + 0.5, 15, '#fff3e6'); // the number it's on
+
+      // loose ones
+      for (const p of loose) {
+        x.save();
+        x.globalAlpha = Math.min(1, (p.max - p.life) * 2.5);
+        x.translate(p.x, p.y);
+        x.rotate(p.a);
+        wheel(p.i, 0, 0, 10, p.i % 2 ? '#8fd6e6' : '#ffd36b');
+        x.restore();
+      }
+    };
+
+    const step = dt => {
+      // each number rolls over about once every three seconds when quiet, twice a second flat out
+      if (near > 0) turns += dt * (0.3 + 1.7 * near);
+      if (near > 0.35 && clock > thrown && awake > 0.8) {
+        thrown = clock + 1.5 - near;
+        const w = cv.width / (cv.height / H),
+          s = Math.max(0.78, Math.min(1, w / 235));
+        loose.push({
+          x: lerp(CAT * s + R * 0.6, w - R - 3, near) - 2,
+          y: FLOOR - R * 1.8,
+          vx: -14 - Math.random() * 34,
+          vy: -34 - Math.random() * 16,
+          a: 0,
+          va: (Math.random() - 0.5) * 6,
+          i: Math.floor(Math.random() * 10),
+          life: 0,
+          max: 1.5,
+        });
+      }
+      for (const p of loose) {
+        p.life += dt;
+        p.vy += dt * 78;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.a += p.va * dt;
+        if (p.y > FLOOR - 4) {
+          p.y = FLOOR - 4;
+          p.vy *= -0.45;
+        }
+      }
+      while (loose.length && loose[0].life >= loose[0].max) loose.shift();
+    };
+
+    const still = () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      raf = timer = 0;
+      near = want();
+      awake = near > 0 ? 1 : 0;
+      loose.length = 0;
+      turns = near * 9; // held still, but dragging it still scrambles them
+      draw();
+    };
+    const wait = () => {
+      raf = 0;
+      timer = setTimeout(() => {
+        timer = 0;
+        go();
+      }, 600);
+    };
+    const frame = now => {
+      if (calm()) return still();
+      // nobody can see the bar during a sitting, in Quiet or with the power off: look again later
+      const b = document.body.classList;
+      if (b.contains('sitting') || b.contains('vs-quiet') || b.contains('vs-off')) return wait();
+      raf = requestAnimationFrame(frame);
+      if (now - prev < 30) return; // about 30 pictures a second is plenty at this size
+      const dt = Math.min(0.1, (now - prev) / 1000),
+        p = want(),
+        goal = p > 0 ? 1 : 0;
+      prev = now;
+      near += (p - near) * (1 - Math.exp(-dt * 14));
+      if (Math.abs(p - near) < 0.002) near = p;
+      awake += (goal - awake) * (1 - Math.exp(-dt * 6));
+      if (Math.abs(goal - awake) < 0.01) awake = goal;
+      clock += dt;
+      step(dt);
+      draw();
+      if (p === 0 && near === 0 && awake === 0 && !loose.length) {
+        cancelAnimationFrame(raf); // silence: he's asleep, and nothing runs
+        raf = 0;
+      }
+    };
+    const go = () => {
+      if (raf || timer) return;
+      prev = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    const paint = () => {
+      if (calm() || !cv.isConnected) return still();
+      if (want() > 0 || near > 0 || awake > 0) go();
+      else draw();
+    };
+    if (document.fonts) document.fonts.ready.then(draw);
+    new ResizeObserver(() => {
+      draw();
+      paint();
+    }).observe(cv);
+    label.title = 'Volume (every room): drag the yarn';
+    return paint;
+  };
+})();
+
 </script>
 <script id="vs-chrome">
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's
    sound obeys (window.VS_VOLUME, event 'vs-volume', remembered), gold sparks that follow the cursor and burst on a
    click, and a dissolve between rooms. Costs nothing when idle: the spark canvas only draws while sparks are alive.
+   A page can stand alone, <body data-solo="cupid.html"> (the room it is; tools/build-home.py makes dist/home/snake/ that
+   way): no Rooms tabs or menu, no doors to other rooms, its own name in the bar, and on a phone a Menu of its own buttons.
    Its API is documented in one place, the VS namespace at the bottom of this file (VS.lore, VS.purr, VS.pet, VS.say ...);
    web/shared/kit.js starts that namespace with the helpers rooms need before chrome.js loads (VS.sayer, VS.LED_FONT). */
 (function () {
@@ -2432,14 +3412,14 @@ html:not(.motion-full) .drawer {
     ['arcade.html', 'Cauldron', '⚗︎', 'His falling-pair game. Banish the imps.'],
     ['fortune.html', 'Fortune Booth', '⚅︎', 'Tea leaves, wax, dice, the wheel, the pendulum.'],
     ['paw.html', 'Monkey’s Paw', '☜︎', 'Three wishes. All of them wrong.'],
-    ['snake/', 'Game of the Snake', '➳︎', 'Race the cat round a snake for all the gold. From about 1810.'],
     ['library.html', 'Library', '❦', 'Rare old books, whole. The Voynich first.'],
     ['mind.html', 'Mind to Mind', '⚭', 'Two minds, one sealed card. The ganzfeld.'],
     ['eyes.html', 'Eyes', '⦿', 'Every eye colour, the readings, the lore.'],
     ['numogram.html', 'Numogram', '⌬', 'The decimal labyrinth. Ten zones, one planchette.'],
   ];
   window.VS_ROOMS = ROOMS; // the Templum's floating doors read this, so a new room shows up there too
-  const page = (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
+  const solo = (document.body && document.body.dataset.solo) || ''; // a page on its own, outside the house
+  const page = solo || (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
   const here =
     {
       'pairs.html': 'tarot.html',
@@ -2525,7 +3505,7 @@ html:not(.motion-full) .drawer {
         'library.html',
       ],
     ],
-    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'snake/']],
+    ['Games', ['fortune.html', 'arcade.html', 'paw.html']],
   ];
 
   /* ---------- styles (added last, so they win) ---------- */
@@ -2632,6 +3612,9 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-going i { font-style: normal; font-size: 30px; color: #f0c76a; text-shadow: 0 0 18px rgba(240,190,90,.7); animation: vsGo 1.6s ease-in-out infinite; }
 .vs-going.on { opacity: 1; }
 @keyframes vsGo { 50% { opacity: .45; transform: scale(.92); } }
+body[data-solo] .bar .vs-vol { margin-left: auto; }
+@media (min-width: 761px) and (max-width: 843px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
+@media (min-width: 1000px) { body[data-solo] .bar h1 { display: block !important; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 @media (max-width: 760px) { .bar .vs-rooms { display: none !important; } .bar .vs-menu { display: inline-flex; } .bar .vs-menu .vs-here span { display: none; } .bar .vs-vol { margin-left: auto; } }
 /* power: every room switches off and on from the bar */
 .bar .vs-pow { display: inline-flex !important; align-items: center; gap: 7px; flex: none; font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase; color: rgba(238,228,203,.7) !important; background: none !important; border: 0 !important; padding: 6px 6px !important; cursor: pointer; white-space: nowrap; }
@@ -2764,6 +3747,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         const h = a.getAttribute('href') || '';
         if (ROOMS.some(([r]) => r === h || (r === './' && (h === './' || h === 'index.html')))) a.remove();
       });
+    }
+    if (bar && !solo) {
       const nav = document.createElement('nav');
       nav.className = 'vs-rooms';
       nav.setAttribute('aria-label', 'Rooms');
@@ -2782,7 +3767,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!document.body.dataset.novol) {
       const l = document.createElement('label');
       l.className = 'vs-vol' + (bar ? '' : ' float');
-      l.title = 'Volume (every room)';
+      l.title = solo ? 'Volume' : 'Volume (every room)';
       l.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="vs-roll"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" step="1" aria-label="Volume"></span>`;
       const inp = l.querySelector('input'),
         cv = l.querySelector('canvas'),
@@ -3038,7 +4023,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
     // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
     try {
-      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
@@ -3063,7 +4048,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7.05 6.05a7.5 7.5 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const veil = document.createElement('div');
     veil.className = 'vs-offveil';
-    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the room.</button>`;
+    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the ${solo ? 'game' : 'room'}.</button>`;
     document.body.append(veil);
     let btn = null;
     if (bar) {
@@ -3071,7 +4056,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       btn.type = 'button';
       btn.className = 'vs-pow';
       btn.innerHTML = '<i aria-hidden="true"></i>Power';
-      btn.title = 'Switch this room off and on';
+      btn.title = `Switch this ${solo ? 'game' : 'room'} off and on`;
       btn.setAttribute('aria-pressed', 'true');
       const v = bar.querySelector('.vs-vol');
       v ? v.before(btn) : bar.append(btn);
@@ -3082,7 +4067,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       document.body.classList.toggle('vs-off', !on);
       if (btn) {
         btn.setAttribute('aria-pressed', String(on));
-        btn.title = on ? 'Switch this room off' : 'Switch this room on';
+        btn.title = `Switch this ${solo ? 'game' : 'room'} ${on ? 'off' : 'on'}`;
       }
       dispatchEvent(new CustomEvent('vs-power', { detail: { on } }));
       if (!on) {
@@ -3380,6 +4365,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   }
 
   /* ---------- the phone menu ---------- */
+  // (a page on its own has no rooms to list: there it is a Menu button on phones only, holding just the page's own buttons)
   function menu(bar) {
     const cur = ROOMS.find(([h]) => h === here) || ROOMS[0];
     const btn = document.createElement('button');
@@ -3387,16 +4373,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     btn.className = 'vs-menu';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`;
-    btn.title = 'All the rooms';
-    btn.setAttribute('aria-label', `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
+    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${solo ? 'Menu' : `Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`}`;
+    btn.title = solo ? 'Menu' : 'All the rooms';
+    btn.setAttribute('aria-label', solo ? 'Menu' : `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
     bar.prepend(btn);
     const sh = document.createElement('div');
     sh.className = 'vs-sheet';
     sh.hidden = true;
     sh.setAttribute('role', 'dialog');
     sh.setAttribute('aria-modal', 'true');
-    sh.setAttribute('aria-label', 'Rooms');
+    sh.setAttribute('aria-label', solo ? 'Menu' : 'Rooms');
     // the rooms in families (a room not listed yet lands in More, so a new page always shows up)
     const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Templum's wings read them too)
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
@@ -3405,8 +4391,11 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const tile = ([h, n, g, d]) =>
       `<a class="vs-room" href="${h}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
     const byHref = Object.fromEntries(ROOMS.map(r => [r[0], r]));
-    sh.innerHTML =
-      `<div class="vs-sh-top"><h2>Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small></h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>` +
+    const top = h =>
+        `<div class="vs-sh-top"><h2>${h}</h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>`,
+      own = '<div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>';
+    const all = () =>
+      top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
       `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
       FAMS.map(([name, hs]) => {
         const rs = hs.map(h => byHref[h]).filter(Boolean);
@@ -3414,12 +4403,13 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
           ? `<section><h3>${name}</h3><div class="vs-sh-rooms">${rs.map(tile).join('')}</div></section>`
           : '';
       }).join('') +
-      `</div></nav><h2 class="vs-sh-th">This room</h2><div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>`;
+      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
+    sh.innerHTML = solo ? top(`Menu<small>${cur[1]}</small>`) + own : all();
     document.body.append(sh);
     const tools = sh.querySelector('.vs-sh-tools');
     // the tools heading hides itself when the room has no buttons of its own
     const syncHead = () => {
-      sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
+      if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
     };
     const phone = matchMedia('(max-width: 760px)');
     const open = () => {
@@ -3489,7 +4479,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       },
       true
     );
-    tools.addEventListener('click', () => setTimeout(close, 0)); // a tool does its job, then the sheet gets out of the way
+    // a tool does its job, then the sheet gets out of the way (on the way down: Music keeps its click to itself)
+    tools.addEventListener('click', () => setTimeout(close, 0), true);
     addEventListener(
       'keydown',
       e => {
@@ -3526,6 +4517,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // the room names show in the bar when they all fit; when they don't, the ROOMS button takes their place
     const nav = bar.querySelector('.vs-rooms');
     const fit = () => {
+      if (solo) return;
       if (phone.matches || !nav) {
         bar.classList.add('vs-tight');
         return;
@@ -3572,7 +4564,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     };
     let seen = true;
     try {
-      seen = !!localStorage.getItem('vs-rooms-hint');
+      seen = !!solo || !!localStorage.getItem('vs-rooms-hint');
     } catch (e) {}
     if (!seen)
       hint.t = setTimeout(() => {
@@ -3697,7 +4689,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!c || !lvol()) return;
     if (!LX.purrTried) {
       LX.purrTried = true;
-      for (const f of ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
+      // (a page on its own doesn't carry his recordings: there it is the synth purr)
+      for (const f of solo ? [] : ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
         try {
           const r = await fetch('cat/' + f);
           if (!r.ok) continue;
@@ -3857,7 +4850,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       if (typed.endsWith(w)) {
         typed = '';
         if (window.VS_NOPAW && window.VS_NOPAW()) return;
-        if (w === 'sator' && /systems\.html$/.test(location.pathname)) return; // there it's the rite itself
+        if (w === 'sator' && (solo || /systems\.html$/.test(location.pathname))) return; // there it's the rite itself
         if (w === 'purr') {
           window.VS_PURR(4, 0.5);
           window.VS_SAY('Fine. Since you asked nicely.', 3200);
@@ -4118,10 +5111,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
    It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting, and on any other page it fades out
    the moment something else makes sound (a room's Play, a film, his drone, the Parlour's keys) and fades back in when that
    sound stops. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
+   A page can name the songs it opens with, <body data-songs="hey-snake phi">: they play first, the rest follow in the
+   usual order, and arriving there starts its first song (a reload carries on). <body data-fxover> keeps the music
+   playing under that page's own effects; power off and films still rest it. (The Game of the Snake uses both.)
    Built onto every page after chrome.js by tools/build-home.py (inside <script id="vs-chrome">).
    The songs: web-size MP3s in web/home/songs/ (made from her WAVs with ffmpeg, 128k). To change them, edit SONGS. */
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
+  // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
     ['hey-cinematics', 'HEY (CINEMATICS)'],
@@ -4134,6 +5132,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
+    ['poison-rain', 'POISON RAIN', 'named'],
+    ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
   const MUSIC_ROOMS = [
@@ -4150,6 +5150,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   ];
   if (window.__vsMusic || !window.Audio || !SONGS.length) return;
   const page = location.pathname.split('/').pop() || 'index.html';
+  const where = location.pathname.replace(/index\.html$/, ''); // the whole path: a game in its own folder isn't the Templum
+  const flags = (document.body && document.body.dataset) || {};
+  // the play order here, as places in SONGS: the page's opening songs, then everything else as usual
+  const opening = (flags.songs || '')
+    .split(/\s+/)
+    .map(f => SONGS.findIndex(s => s[0] === f))
+    .filter(n => n >= 0);
+  const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
+  const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
+  const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
     FADE_IN = 2.4; // seconds
@@ -4167,11 +5177,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
   };
+  // a page with its own opening songs begins with them, unless this same page saved the place (a reload)
+  if (opening.length && s0.p !== where) {
+    st.i = opening[0];
+    st.t = 0;
+  }
   const save = () => {
     try {
       // the place in the song: the player's own once it has loaded and found its place, else where this page picked it up
       const t = a.readyState >= 1 && !pending ? a.currentTime : st.t;
-      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t }));
+      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where }));
     } catch (e) {}
   };
 
@@ -4204,7 +5219,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     paint();
   };
   a.addEventListener('ended', () => {
-    cue(st.i + 1);
+    cue(after(st.i));
     save();
     if (level > 0) play();
   });
@@ -4212,7 +5227,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // a missing file: step on to the next song rather than going quiet for good
     if (!a.src) return;
     setTimeout(() => {
-      cue(st.i + 1);
+      cue(after(st.i));
       if (level > 0) play();
     }, 1500);
   });
@@ -4299,7 +5314,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const TICK = 0.12;
   let pageSound = false;
   const tick = () => {
-    const live = webLevel() > 0.004; // about -48 dB: a real sound, not a denormal or a faded tail
+    // about -48 dB: a real sound, not a denormal or a faded tail
+    const live = flags.fxover == null && webLevel() > 0.004;
     loudFor = live ? loudFor + TICK : 0;
     quietFor = live ? 0 : quietFor + TICK;
     // Web Audio counts after half a second of sound (a click or a single chime doesn't send the music away),
@@ -4398,7 +5414,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const on = st.on && (!MUSIC_ROOMS.includes(page) || force);
     pp.textContent = on ? '❚❚ Pause' : '▶ Play';
     pp.setAttribute('aria-label', on ? 'Pause the music' : 'Play the music');
-    pop.querySelectorAll('li button').forEach((b, n) => b.setAttribute('aria-current', String(n === st.i)));
+    pop.querySelectorAll('li button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.n === st.i)));
   }
   function mount() {
     if (btn) return;
@@ -4427,7 +5443,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<div class="row"><button type="button" class="pp" aria-label="Play the music"></button><button type="button" class="nx" aria-label="Next song">⏭</button>' +
       '<input type="range" min="0" max="100" step="1" aria-label="Music volume"></div>' +
       '<ol>' +
-      SONGS.map(([, t], n) => `<li><button type="button" data-n="${n}">${t}</button></li>`).join('') +
+      ORDER.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
       '</ol>';
     document.body.append(pop);
     const vol = pop.querySelector('input');
@@ -4467,7 +5483,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       save();
       go();
     };
-    pop.querySelector('.nx').addEventListener('click', () => pick(st.i + 1));
+    pop.querySelector('.nx').addEventListener('click', () => pick(after(st.i)));
     pop.querySelectorAll('li button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n)));
     const place = () => {
       const r = btn.getBoundingClientRect();
@@ -4475,7 +5491,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.right - w)) + 'px';
       if (r.top > innerHeight / 2) {
         pop.style.top = '';
-        pop.style.bottom = innerHeight - r.top + 8 + 'px';
+        // (on a phone the button can sit below the fold of the Rooms list: the panel still opens on the screen)
+        pop.style.bottom = Math.max(10, innerHeight - r.top + 8) + 'px';
       } else {
         pop.style.bottom = '';
         pop.style.top = r.bottom + 8 + 'px';
