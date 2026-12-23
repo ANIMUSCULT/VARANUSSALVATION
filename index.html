@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0QfqBzBcjPb/JLpzjthfliPaLJLgGx55nOqscJPil30=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-4YDpJpc9geCgKMxGBJ7hvL0/apNRELk6xlOuUbf7aWA=' 'sha256-6JarYlU/TaMxZvNZPpyQgu94mGWBMrirxob/TRRk16M=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HdkZini2PzV5tnB+3iuNhrq3SSTXwMe0R46Up9Dp51E=' 'sha256-IuVnPZM4sQkCGp9fiNexSDvaT03Ez3maCHTOl0kchRs=' 'sha256-fnN8jRV8DrHQWVWucqZXjTiRZ38S02MfuOqb5caSL+0=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jID+UXL17U69GTf/mzrwpl3uhpDmeH184Okk7NXur2A=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-oXskGkDtLc5rgCuiBDcu6BD2/aNe7lar6lhWSQk6zfo=' 'sha256-x7DsyxDaLT6gpHRhrwENBv3FVz/eWvxnm9uYMSICN90=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0QfqBzBcjPb/JLpzjthfliPaLJLgGx55nOqscJPil30=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-4YDpJpc9geCgKMxGBJ7hvL0/apNRELk6xlOuUbf7aWA=' 'sha256-6JarYlU/TaMxZvNZPpyQgu94mGWBMrirxob/TRRk16M=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HdkZini2PzV5tnB+3iuNhrq3SSTXwMe0R46Up9Dp51E=' 'sha256-IuVnPZM4sQkCGp9fiNexSDvaT03Ez3maCHTOl0kchRs=' 'sha256-fnN8jRV8DrHQWVWucqZXjTiRZ38S02MfuOqb5caSL+0=' 'sha256-44cPSnWLQvFlqPqaKa5nKvQfs8h+CLDIo/jLTfmmC3Q=' 'sha256-jID+UXL17U69GTf/mzrwpl3uhpDmeH184Okk7NXur2A=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-oXskGkDtLc5rgCuiBDcu6BD2/aNe7lar6lhWSQk6zfo=' 'sha256-x7DsyxDaLT6gpHRhrwENBv3FVz/eWvxnm9uYMSICN90=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -4848,7 +4848,7 @@ body:has(#mirror:not([hidden])) .xp-toast {
   const VIBE_CARDS = Object.fromEntries(
     Object.entries(VIBES).map(([id, [n, rar, x]]) => [id, R(`vibe-${id}`, n, 'Your vibe', rar, x)])
   );
-  // the games rooms (arcade.html, fortune.html): earned by skill or by trying a booth once, never by time played or late hours
+  // the games rooms (arcade.html, fortune.html, engine.html): earned by skill or by trying a booth once, never by time played or late hours
   const GAMES = {
     'cauldron-first': ['First Brew', 'The Cauldron', 'common', 'One cauldron cleared. Don’t frame it.'],
     'cauldron-5': ['Imp Catcher', 'The Cauldron', 'uncommon', 'Five pots, no imps left. They talk about you now.'],
@@ -4950,6 +4950,47 @@ body:has(#mirror:not([hidden])) .xp-toast {
       'The Fortune Booth',
       'common',
       'It swung and it answered. Your hand was steadier than you are.',
+    ],
+    'engine-lodger': ['The Lodger', 'The Engine', 'common', 'You held it for a whole sentence. It still hasn’t paid.'],
+    'engine-operator': [
+      'The Night Operator',
+      'The Engine',
+      'common',
+      'She put you through. She also stayed on the line.',
+    ],
+    'engine-large': [
+      'Something Large',
+      'The Engine',
+      'uncommon',
+      'It didn’t fit in the dome. It doesn’t fit on this card either.',
+    ],
+    'engine-twins': [
+      'The Misses Ashdown',
+      'The Engine',
+      'uncommon',
+      'You kept up with both of them. Neither thanked you.',
+    ],
+    'engine-moth': ['The Moth', 'The Engine', 'uncommon', 'You sat still for once. Check your coats.'],
+    'engine-diver': ['The Diver', 'The Engine', 'uncommon', 'You found him. You did not pull the rope. Typical.'],
+    'engine-elsewhere': [
+      'Mr. Elsewhere',
+      'The Engine',
+      'rare',
+      'He was here. The card is the only proof and it keeps moving.',
+    ],
+    'engine-shy': ['Someone Shy', 'The Engine', 'rare', 'It let you look at it. Don’t make it weird.'],
+    'engine-othercat': ['The Other Cat', 'The Engine', 'legendary', 'I don’t know him. Put this one at the back.'],
+    'engine-perfect': [
+      'Every Letter',
+      'The Engine',
+      'rare',
+      'Nothing dropped. I looked for a mistake. I looked twice.',
+    ],
+    'engine-all': [
+      'Full House',
+      'The Engine',
+      'mythic',
+      'All nine, held. The dome is very crowded and it’s your fault.',
     ],
   };
   const GAME_CARDS = Object.fromEntries(
