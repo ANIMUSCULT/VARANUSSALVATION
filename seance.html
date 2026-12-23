@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-S95GYCu8MKM23JXhb9uwgOfNS8SJfKHUujRwo89ilNY=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-trAg75Vt7XUXNVneMFeNBzUATQ8ghQjnkLpcbIxgGDE=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-QhkCthG/E8F3VwY9yGAKowlqRhIvAFqQWi5l9ZzioLg=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-trAg75Vt7XUXNVneMFeNBzUATQ8ghQjnkLpcbIxgGDE=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -3569,6 +3569,7 @@ setTimeout(() => {
     ['arcade.html', 'Cauldron', '⚗︎', 'His falling-pair game. Banish the imps.'],
     ['fortune.html', 'Fortune Booth', '⚅︎', 'Tea leaves, wax, dice, the wheel, the pendulum.'],
     ['paw.html', 'Monkey’s Paw', '☜︎', 'Three wishes. All of them wrong.'],
+    ['snake/', 'Game of the Snake', '➳︎', 'Race the cat round a snake for all the gold. From about 1810.'],
     ['library.html', 'Library', '❦', 'Rare old books, whole. The Voynich first.'],
     ['mind.html', 'Mind to Mind', '⚭', 'Two minds, one sealed card. The ganzfeld.'],
     ['eyes.html', 'Eyes', '⦿', 'Every eye colour, the readings, the lore.'],
@@ -3661,7 +3662,7 @@ setTimeout(() => {
         'library.html',
       ],
     ],
-    ['Games', ['fortune.html', 'arcade.html', 'paw.html']],
+    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'snake/']],
   ];
 
   /* ---------- styles (added last, so they win) ---------- */
