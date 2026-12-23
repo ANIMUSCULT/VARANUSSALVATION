@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-BxrDWHpqnMGsi8OaCGbzgO+T2gpmCGB/Rj54vQstxGg=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yrNsdH2xGqFtg5Kz6QX3xlTTGx8dpgwEYvMl4xfYZ/4=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-vHnIzBrFfv4EMxzhvkB1+gco1M8UB05U2DZfZ5ydWbo=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -713,22 +713,33 @@ figcaption {
   overscroll-behavior: contain;
 }
 #title {
-  background:
-    radial-gradient(circle at 34% 42%, #ffe3ee, #ee79a8 48%, #6b1743 100%) center / 100% 100% no-repeat,
-    #1a0210 url(cupid-cat.webp) 30% 50% / cover no-repeat;
-  background-blend-mode: multiply, normal;
+  background: #1a0210 url(cupid-cat.webp) 30% 50% / cover no-repeat;
   display: grid;
   justify-items: end;
   align-items: start;
   padding: clamp(14px, 4vh, 44px) clamp(14px, 4vw, 64px);
 }
-#title video {
+/* her films, over the still picture of him (which stays while they load, and in calm motion) */
+#films {
+  position: fixed;
+  inset: 0; /* behind the bar too: it fades away when nobody touches it */
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+#films video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% 50%;
+  object-position: var(--at);
+  filter: brightness(var(--lit, 1));
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+#films video.on {
+  opacity: 1;
 }
 #title .box {
   position: relative;
@@ -1022,19 +1033,18 @@ select {
     background-position: -40px 0;
   }
   #title {
-    background-position:
-      0 0,
-      22% 0;
-    background-size:
-      100% 48vh,
-      auto 48vh;
+    background-position: 22% 0;
+    background-size: auto 48vh;
     align-items: end;
     justify-items: center;
     background-color: #1a0210;
   }
-  #title video {
-    height: 48vh;
-    object-position: 22% 0;
+  #films {
+    height: calc(48vh + var(--bar));
+    bottom: auto;
+  }
+  #films video {
+    object-position: var(--phone);
   }
   #title .box {
     margin-top: 36vh;
@@ -1100,8 +1110,8 @@ select {
 }
 </style>
 </head>
-<!-- her three songs open this game, the music plays on under the dice, and the volume's snake is pink -->
-<body data-solo="cupid.html" data-nopaw="1" data-songs="hey-snake omg-im-so-obsessed obsession-magic" data-fxover data-snake="pink">
+<!-- her five songs open this game, the music plays on under the dice, and the volume's snake is pink -->
+<body data-solo="cupid.html" data-nopaw="1" data-songs="hey-snake omg-im-so-obsessed obsession-magic poison-rain poison-reign-soundscape" data-fxover data-snake="pink">
 <header class="bar"><h1>The Game of the Snake</h1>
   <button type="button" id="bBook">How to play</button>
   <button type="button" id="bSkin" aria-pressed="false" title="Swap between the garden and the old paper board">Paper board</button>
@@ -1329,8 +1339,13 @@ select {
     NS = 'http://www.w3.org/2000/svg',
     CALM = !document.documentElement.classList.contains('motion-full'),
     esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  // the film of him at the board: put its file name here when it is made (first and last frame = cupid-cat.webp)
-  const CAT_FILM = '';
+  // the opening's films, in turn, each melting into the next. To swap one, make a web copy with tools/cupid-board/film.sh
+  // and put its name here. at / phone: which part to keep when the window crops it; lit: how bright.
+  // The board is a placeholder (its numbers are wrong), so it stays dim behind the title card.
+  const FILMS = [
+    { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
+    { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
+  ];
 
   /* ---------- the board: where every space sits in the picture (the same list as tools/cupid-board/clean.py) ---------- */
   const NODES = [
@@ -2954,16 +2969,53 @@ select {
     fit();
     faces();
   });
-  if (CAT_FILM && !CALM) {
-    const v = Object.assign(document.createElement('video'), {
-      src: CAT_FILM,
-      poster: 'cupid-cat.webp',
-      muted: true,
-      loop: true,
-      autoplay: true,
-      playsInline: true,
+  /* the opening's films: two players take turns, silent, and rest once the game begins */
+  if (FILMS.length && !CALM) {
+    const MELT = 1.4,
+      box = Object.assign(document.createElement('div'), { id: 'films', ariaHidden: 'true' }),
+      two = [0, 1].map(() =>
+        Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto' })
+      );
+    let i = -1,
+      bad = 0;
+    const load = (v, f) => {
+      if (v.getAttribute('src') !== f.src) v.src = f.src;
+      v.style.cssText = `--at:${f.at};--phone:${f.phone};--lit:${f.lit || 1}`;
+    };
+    const next = () => {
+      const v = two[++i % 2],
+        old = two[(i + 1) % 2],
+        turn = i;
+      load(v, FILMS[i % FILMS.length]);
+      v.currentTime = 0;
+      v.onplaying = () => {
+        v.onplaying = null;
+        bad = 0;
+        v.style.zIndex = 1;
+        old.style.zIndex = 0;
+        v.classList.add('on');
+        setTimeout(() => {
+          if (turn !== i) return;
+          old.classList.remove('on');
+          old.pause();
+          load(old, FILMS[(i + 1) % FILMS.length]);
+        }, MELT * 1000);
+      };
+      v.play().catch(() => {});
+    };
+    two.forEach((v, k) => {
+      const mine = () => i % 2 === k;
+      v.addEventListener('timeupdate', () => mine() && v.currentTime > v.duration - MELT - 0.3 && next());
+      v.addEventListener('ended', () => mine() && next());
+      v.addEventListener('error', () => mine() && ++bad < FILMS.length && next()); // a missing film: on to the other
     });
-    $('title').prepend(v);
+    box.append(...two);
+    $('title').prepend(box);
+    new MutationObserver(() => {
+      if ($('title').hidden) two.forEach(v => v.pause());
+      else two[i % 2].play().catch(() => {});
+    }).observe($('title'), { attributes: true, attributeFilter: ['hidden'] });
+    next();
   }
   sounds = pref('sounds') !== 'off';
   $('bSnd').setAttribute('aria-pressed', sounds);
@@ -5374,6 +5426,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
    The songs: web-size MP3s in web/home/songs/ (made from her WAVs with ffmpeg, 128k). To change them, edit SONGS. */
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
+  // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
     ['hey-cinematics', 'HEY (CINEMATICS)'],
@@ -5386,6 +5440,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
+    ['poison-rain', 'POISON RAIN', 'named'],
+    ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
   const MUSIC_ROOMS = [
@@ -5409,7 +5465,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     .split(/\s+/)
     .map(f => SONGS.findIndex(s => s[0] === f))
     .filter(n => n >= 0);
-  const ORDER = [...new Set([...opening, ...SONGS.keys()])];
+  const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
+  const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
   const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
