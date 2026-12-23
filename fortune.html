@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-fwZDwHHV2Oeo9mJXUmQ0CzdVmfIAYInnL9EeDGCsbis=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-44cPSnWLQvFlqPqaKa5nKvQfs8h+CLDIo/jLTfmmC3Q=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-frANKhyIWp6dSzjSWJ7iH+tvUt408Vi0R533UA6UaZ0=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -189,6 +189,14 @@ body {
   opacity: 0;
 }
 .window .play:focus-visible {
+  opacity: 1;
+}
+.window .hear {
+  left: 12px;
+  right: auto;
+}
+.window.playing .hear,
+.window .hear {
   opacity: 1;
 }
 .window + .marquee {
@@ -602,7 +610,114 @@ details .in p {
   outline: 2px solid #f0d68f;
   outline-offset: 2px;
 }
+/* her six cats, framed on the wall under the booths; a click opens one big */
+.wall {
+  max-width: 1180px;
+  margin: 0 auto 90px;
+  padding: 0 16px;
+}
+.wall h2 {
+  margin: 0 0 2px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: 0.06em;
+  color: var(--gold-pale);
+}
+.wall > p {
+  margin: 0 0 14px;
+  font-style: italic;
+  font-size: 17.5px;
+  color: rgba(243, 226, 200, 0.85);
+}
+.wall .hang {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 18px;
+}
+.wall button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wall button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid #b8913e;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 4px #2a170b,
+    0 0 0 5px #b8913e,
+    0 12px 28px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s;
+}
+.wall button:hover img,
+.wall button:focus-visible img {
+  transform: translateY(-3px);
+}
+.wall button:focus-visible {
+  outline: 2px solid #f0d68f;
+  outline-offset: 8px;
+}
+.wall button b {
+  display: block;
+  margin-top: 13px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18px;
+  color: #ffe6a8;
+}
+.wall button span {
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+#big {
+  max-width: none;
+  max-height: none;
+  width: min(96vw, 160vh);
+  padding: 0;
+  border: 2px solid #b8913e;
+  border-radius: 8px;
+  color: var(--cream);
+  background: #120806;
+  box-shadow: 0 30px 90px #000;
+}
+#big::backdrop {
+  background: rgba(5, 2, 4, 0.86);
+}
+#big img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#big .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+#big p {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+}
 /* the automaton's card */
+.fcard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 12px;
+  border: 1px solid #8a3a1a;
+}
 .fcard {
   width: min(360px, 92%);
   margin: 14px auto 0;
@@ -719,6 +834,22 @@ details .in p {
   .window {
     aspect-ratio: 1;
   }
+  .wall .hang {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+  }
+  .wall button b {
+    font-size: 16px;
+  }
+  .wall button span {
+    font-size: 14px;
+  }
+  #big .row {
+    flex-wrap: wrap;
+  }
+  #big p {
+    flex-basis: 100%;
+  }
   .doors {
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
@@ -755,7 +886,9 @@ details .in p {
 <div class="front" id="front">
   <div class="window" id="window">
     <img src="fortune-film.webp" width="1920" height="1080" fetchpriority="high" alt="Ouija Cat at his fortune table: three eyes, spotted paws round a crystal ball, rainbows crossing behind him">
-    <video id="film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <video id="film" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <video id="filmBall" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <button type="button" class="play hear" id="hearBtn" title="Him, the ball and the galaxy, from the start, with its music">♪ With music</button>
     <button type="button" class="play" id="filmBtn">▶ Play</button>
   </div>
   <div class="marquee"><div class="bulbs" id="bulbs" aria-hidden="true"></div><h2>The Fortune Booth</h2><p>Tea, wax, tin, charms, dice, coins, a wheel, a pendulum, and me in a glass box. Pick a door.</p></div>
@@ -867,7 +1000,7 @@ details .in p {
 <section class="booth" id="b-automaton" hidden>
   <h2>The Cat Sees All</h2>
   <p class="lead">The penny machine at the end of the pier. Me, in a glass box. Feed me a penny.</p>
-  <div class="stagew"><canvas id="cAuto" role="img" aria-label="A tall fortune machine with Ouija Cat in a glass case, a crystal ball under his paws and a coin slot"></canvas></div>
+  <div class="stagew"><canvas id="cAuto" role="img" aria-label="Ouija Cat in a brass-trimmed glass case, four eyes open, both hands on a crystal ball; the plate under him reads The Cat Sees All"></canvas></div>
   <div class="ctrl"><button type="button" class="btn go" id="aPenny">Drop a penny</button><button type="button" class="btn" id="aKeep" disabled>Keep the card</button><span style="font-style:italic;opacity:.7">The pennies are pretend. The fortunes aren’t.</span></div>
   <div id="aCard" aria-live="polite"></div>
   <details><summary>The lore of the machine</summary><div class="in">
@@ -903,7 +1036,14 @@ details .in p {
 </section>
 
 </main>
-<div class="foot" id="foot">Nothing you type leaves this page. Every sound is made here.</div>
+
+<section class="wall" id="wall" aria-labelledby="wallH">
+  <h2 id="wallH">The staff</h2>
+  <p>Six of me, on a rota. You get whoever’s on. No swaps.</p>
+  <div class="hang" id="hang"></div>
+</section>
+<dialog id="big" aria-label="The picture, big"><img id="bigImg" alt=""><div class="row"><p id="bigCap"></p><button type="button" class="btn" id="bigPrev">Previous</button><button type="button" class="btn" id="bigNext">Next</button><button type="button" class="btn go" id="bigX">Close</button></div></dialog>
+<div class="foot" id="foot">Nothing you type leaves this page.</div>
 
 <div class="tellw" id="tellw" hidden><div class="tell" role="dialog" aria-modal="true" aria-labelledby="tellH"><button type="button" class="x" aria-label="Close" id="tellX">✕</button><h3 id="tellH"></h3><div id="tellBody"></div></div></div>
 
@@ -1259,7 +1399,7 @@ details .in p {
   const VIBE_CARDS = Object.fromEntries(
     Object.entries(VIBES).map(([id, [n, rar, x]]) => [id, R(`vibe-${id}`, n, 'Your vibe', rar, x)])
   );
-  // the games rooms (arcade.html, fortune.html): earned by skill or by trying a booth once, never by time played or late hours
+  // the games rooms (arcade.html, fortune.html, engine.html): earned by skill or by trying a booth once, never by time played or late hours
   const GAMES = {
     'cauldron-first': ['First Brew', 'The Cauldron', 'common', 'One cauldron cleared. Don’t frame it.'],
     'cauldron-5': ['Imp Catcher', 'The Cauldron', 'uncommon', 'Five pots, no imps left. They talk about you now.'],
@@ -1361,6 +1501,47 @@ details .in p {
       'The Fortune Booth',
       'common',
       'It swung and it answered. Your hand was steadier than you are.',
+    ],
+    'engine-lodger': ['The Lodger', 'The Engine', 'common', 'You held it for a whole sentence. It still hasn’t paid.'],
+    'engine-operator': [
+      'The Night Operator',
+      'The Engine',
+      'common',
+      'She put you through. She also stayed on the line.',
+    ],
+    'engine-large': [
+      'Something Large',
+      'The Engine',
+      'uncommon',
+      'It didn’t fit in the dome. It doesn’t fit on this card either.',
+    ],
+    'engine-twins': [
+      'The Misses Ashdown',
+      'The Engine',
+      'uncommon',
+      'You kept up with both of them. Neither thanked you.',
+    ],
+    'engine-moth': ['The Moth', 'The Engine', 'uncommon', 'You sat still for once. Check your coats.'],
+    'engine-diver': ['The Diver', 'The Engine', 'uncommon', 'You found him. You did not pull the rope. Typical.'],
+    'engine-elsewhere': [
+      'Mr. Elsewhere',
+      'The Engine',
+      'rare',
+      'He was here. The card is the only proof and it keeps moving.',
+    ],
+    'engine-shy': ['Someone Shy', 'The Engine', 'rare', 'It let you look at it. Don’t make it weird.'],
+    'engine-othercat': ['The Other Cat', 'The Engine', 'legendary', 'I don’t know him. Put this one at the back.'],
+    'engine-perfect': [
+      'Every Letter',
+      'The Engine',
+      'rare',
+      'Nothing dropped. I looked for a mistake. I looked twice.',
+    ],
+    'engine-all': [
+      'Full House',
+      'The Engine',
+      'mythic',
+      'All nine, held. The dome is very crowded and it’s your fault.',
     ],
   };
   const GAME_CARDS = Object.fromEntries(
@@ -4221,15 +4402,26 @@ const COLOURS = [
   'violet',
   'sea green',
 ];
+// her six pictures: the wall at the foot of the page, and one on every card the machine prints
+const CATS = [
+  ['machine', 'The machine', 'Lives in the box. Works for pennies.', 'A black and white hairless cat with four eyes in a glass case, holding a crystal ball full of crystals, rainbows either side'],
+  ['window', 'The front window', 'That’s me in the film. I do my own stunts.', 'A black spotted cat with a third eye behind a crystal ball, rainbows crossing over his table of candles and cups'],
+  ['manager', 'The manager', 'He isn’t angry. He’s heard your question before.', 'A leopard-spotted cat with a third eye and a gold halo throwing rainbow spikes'],
+  ['nights', 'Nights', 'The hand is staff too. Ask about the nails.', 'A pale glittering cat with three eyes leaning out of the booth, a hand with painted eyes for nails on the crystal ball beside him'],
+  ['weekends', 'Weekends', 'Brings his own sign.', 'A black cat with white spots and a white blaze, paws folded round a crystal ball, over a sign that reads Fortune Cat'],
+  ['new', 'The new one', 'First week. Has already touched the ball.', 'A white spotted cat in a coral necklace looking up, both paws on a crystal ball, a spiral of light behind him'],
+];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 B.automaton = (() => {
   const c = $('cAuto'),
-    S = { phase: 'idle', t: 0, eyes: 0, third: 0, glow: 0, paw: 0, coinY: -1, card: null };
+    S = { phase: 'idle', t: 0, eyes: 0, third: 0, glow: 0.42, coinY: -1, card: null };
   function penny() {
     if (S.phase !== 'idle' && S.phase !== 'done') return;
     wake();
     const r = seeded('automaton');
-    S.card = { line: pickR(r, AUTO_LINES), num: 1 + Math.floor(r() * 99), col: pickR(r, COLOURS), day: pickR(r, DAYS) };
+    S.card = { line: pickR(r, AUTO_LINES), num: 1 + Math.floor(r() * 99), col: pickR(r, COLOURS), day: pickR(r, DAYS), cat: pickR(r, CATS) };
+    S.card.img = new Image(); // loading while he looks
+    S.card.img.src = `fortune-cat-${S.card.cat[0]}-sm.webp`;
     S.phase = 'coin';
     S.t = 0;
     S.coinY = 0;
@@ -4263,7 +4455,7 @@ B.automaton = (() => {
   function showCard() {
     const k = S.card;
     $('aCard').innerHTML =
-      `<div class="fcard"><h4>THE CAT SEES ALL</h4><div class="orn">✦ ✦ ✦</div><p>${esc(k.line)}</p><div class="luck"><span>Number<b>${k.num}</b></span><span>Colour<b style="font-size:17px;line-height:24px">${esc(k.col)}</b></span><span>Day<b style="font-size:17px;line-height:24px">${esc(k.day)}</b></span></div></div>`;
+      `<div class="fcard"><img src="fortune-cat-${k.cat[0]}-sm.webp" alt="${esc(k.cat[3])}"><h4>THE CAT SEES ALL</h4><div class="orn">✦ ✦ ✦</div><p>${esc(k.line)}</p><div class="luck"><span>Number<b>${k.num}</b></span><span>Colour<b style="font-size:17px;line-height:24px">${esc(k.col)}</b></span><span>Day<b style="font-size:17px;line-height:24px">${esc(k.day)}</b></span></div></div>`;
     SND.card();
   }
   function keep() {
@@ -4271,7 +4463,7 @@ B.automaton = (() => {
     const k = S.card;
     if (!k) return;
     const w = 720,
-      h = 980,
+      h = 1180,
       cv = document.createElement('canvas');
     cv.width = w;
     cv.height = h;
@@ -4286,6 +4478,16 @@ B.automaton = (() => {
     g.textAlign = 'center';
     g.fillStyle = '#8a1a10';
     g.font = '52px "IM Fell English SC", Georgia, serif';
+    const im = k.img;
+    if (im.naturalWidth) {
+      const iw = w - 88,
+        ih = (iw * 9) / 16,
+        sh = Math.min(im.naturalHeight, (im.naturalWidth * 9) / 16),
+        sw = (sh * 16) / 9;
+      g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 44, 44, iw, ih);
+      g.strokeRect(44, 44, iw, ih);
+    }
+    g.translate(0, 340); // the rest of the card sits under his picture
     g.fillText('THE CAT SEES ALL', w / 2, 130);
     g.font = '28px Georgia, serif';
     g.fillStyle = '#8a3a1a';
@@ -4306,12 +4508,12 @@ B.automaton = (() => {
     g.fillText(line, w / 2, y);
     g.font = '22px "IBM Plex Mono", monospace';
     g.fillStyle = '#5a2a10';
-    g.fillText(`LUCKY NUMBER ${k.num}`, w / 2, h - 240);
-    g.fillText(`COLOUR · ${k.col.toUpperCase()}`, w / 2, h - 200);
-    g.fillText(`DAY · ${k.day.toUpperCase()}`, w / 2, h - 160);
+    g.fillText(`LUCKY NUMBER ${k.num}`, w / 2, h - 340 - 240);
+    g.fillText(`COLOUR · ${k.col.toUpperCase()}`, w / 2, h - 340 - 200);
+    g.fillText(`DAY · ${k.day.toUpperCase()}`, w / 2, h - 340 - 160);
     g.font = '18px "IBM Plex Mono", monospace';
     g.fillStyle = 'rgba(90,42,16,.6)';
-    g.fillText('OUIJA CAT · THE FORTUNE BOOTH', w / 2, h - 70);
+    g.fillText('OUIJA CAT · THE FORTUNE BOOTH', w / 2, h - 340 - 70);
     cv.toBlob(b => {
       if (!b) return;
       const a = document.createElement('a');
@@ -4323,217 +4525,128 @@ B.automaton = (() => {
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     });
   }
+  // her picture of him in the box (2000x1120; every point below is in its pixels), lit and moved by the penny
+  const PIC = new Image(),
+    GAL = new Image(),
+    BALL = [1012, 812, 138],
+    SUN = [1009, 1024],
+    EYES = [
+      [917, 505, 34, '255,196,110'],
+      [1088, 503, 34, '160,235,255'],
+      [1003, 430, 30, '255,80,40'],
+      [1003, 507, 24, '255,80,40'],
+      [1612, 548, 74, '255,90,40'],
+      [363, 200, 60, '255,120,60'],
+    ];
+  function open() {
+    if (PIC.src) return;
+    PIC.src = 'fortune-cat-machine.webp';
+    GAL.src = 'fortune-galaxy.webp';
+  }
   function draw(now, dt) {
-    const { g, W, H } = fit(c, 16 / 11, 640),
-      cx = W / 2;
+    const phone = c.parentNode.clientWidth < 620,
+      { g, W, H } = fit(c, phone ? 1.12 : 2000 / 1120, 640),
+      k = Math.max(H / 1120, W / 2000),
+      ease = (to, ms, was) => was + (to - was) * Math.min(1, dt / ms);
     S.t += dt;
     const wake = S.phase === 'wake' || S.phase === 'see' || S.phase === 'print';
-    S.eyes += ((wake ? 1 : S.phase === 'done' ? 0.6 : 0.08) - S.eyes) * Math.min(1, dt / 300);
-    S.third += ((S.phase === 'see' ? 1 : S.phase === 'print' ? 0.7 : 0) - S.third) * Math.min(1, dt / 500);
-    S.glow += ((wake ? 1 : 0.25) - S.glow) * Math.min(1, dt / 600);
-    const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#1a0c10');
-    bg.addColorStop(1, '#0a0406');
-    g.fillStyle = bg;
+    S.eyes = ease(wake ? 1 : S.phase === 'done' ? 0.35 : 0, 400, S.eyes);
+    S.third = ease(S.phase === 'see' ? 1 : S.phase === 'print' ? 0.8 : 0, 700, S.third);
+    S.glow = ease(wake ? 1 : S.phase === 'done' ? 0.8 : 0.42, 700, S.glow);
+    S.sun = ease(0, 900, S.sun || 0);
+    g.fillStyle = '#0c0706';
     g.fillRect(0, 0, W, H);
-    // the cabinet: dark wood, brass, a marquee
-    const cw = Math.min(W * 0.62, H * 0.78),
-      ch = H * 0.96,
-      x0 = cx - cw / 2,
-      y0 = H * 0.03;
-    const wood = g.createLinearGradient(x0, 0, x0 + cw, 0);
-    wood.addColorStop(0, '#2a120a');
-    wood.addColorStop(0.5, '#5a2a14');
-    wood.addColorStop(1, '#2a120a');
-    g.fillStyle = wood;
-    g.beginPath();
-    g.roundRect(x0, y0 + ch * 0.08, cw, ch * 0.92, 10);
-    g.fill();
-    g.fillStyle = '#3a1a0c';
-    g.beginPath();
-    g.moveTo(x0 - 8, y0 + ch * 0.1);
-    g.quadraticCurveTo(cx, y0 - ch * 0.04, x0 + cw + 8, y0 + ch * 0.1);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = '#c89a3a';
-    g.lineWidth = 3;
-    g.stroke();
-    g.fillStyle = '#ffe6a8';
-    g.font = `${cw * 0.062}px "IM Fell English SC", Georgia, serif`;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
+    if (!PIC.naturalWidth) return;
     g.save();
-    g.shadowColor = `rgba(255,190,90,${0.4 + S.glow * 0.5})`;
-    g.shadowBlur = 12;
-    g.fillText('THE CAT SEES ALL', cx, y0 + ch * 0.1);
-    g.restore();
-    for (let i = 0; i < 11; i++) {
-      const bx = x0 + cw * (0.08 + i * 0.084),
-        k = 0.4 + 0.6 * S.glow * (0.7 + 0.3 * Math.sin(now / 700 + i));
-      g.fillStyle = `rgba(255,220,150,${k})`;
-      g.beginPath();
-      g.arc(bx, y0 + ch * 0.155, cw * 0.011, 0, TAU);
-      g.fill();
-    }
-    // the glass case and the velvet inside
-    const gx = x0 + cw * 0.1,
-      gy = y0 + ch * 0.19,
-      gw = cw * 0.8,
-      gh = ch * 0.5;
-    const vel = g.createRadialGradient(cx, gy + gh * 0.45, 10, cx, gy + gh * 0.5, gw * 0.7);
-    vel.addColorStop(0, `rgb(${110 + S.glow * 40},20,40)`);
-    vel.addColorStop(1, '#1a0408');
-    g.fillStyle = vel;
-    g.fillRect(gx, gy, gw, gh);
-    for (let i = 0; i < 12; i++) {
-      g.fillStyle = 'rgba(0,0,0,.18)';
-      g.fillRect(gx + (i * gw) / 12, gy, gw / 24, gh * 0.55);
-    }
-    // him: shoulders in a velvet cape, the head, three eyes
-    const hx = cx,
-      hy = gy + gh * 0.42,
-      hr = gw * 0.17,
-      br = Math.sin(now / 1100) * 1.5;
-    g.fillStyle = '#3a0814';
-    g.beginPath();
-    g.moveTo(hx - gw * 0.38, gy + gh);
-    g.quadraticCurveTo(hx - gw * 0.3, hy + hr * 0.9, hx, hy + hr * 0.8);
-    g.quadraticCurveTo(hx + gw * 0.3, hy + hr * 0.9, hx + gw * 0.38, gy + gh);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = '#c89a3a';
-    g.lineWidth = 2;
-    g.beginPath();
-    g.arc(hx, hy + hr * 0.78, hr * 0.55, 0.15 * Math.PI, 0.85 * Math.PI);
-    g.stroke();
-    g.fillStyle = '#141014';
-    for (const s of [-1, 1]) {
-      g.beginPath();
-      g.moveTo(hx + s * hr * 0.45, hy - hr * 0.55 + br);
-      g.quadraticCurveTo(hx + s * hr * 1.05, hy - hr * 1.7, hx + s * hr * 1.2, hy - hr * 1.35);
-      g.quadraticCurveTo(hx + s * hr * 1.15, hy - hr * 0.6, hx + s * hr * 0.95, hy - hr * 0.05);
-      g.closePath();
-      g.fill();
-    }
-    const hg = g.createRadialGradient(hx - hr * 0.25, hy - hr * 0.35, 4, hx, hy, hr * 1.1);
-    hg.addColorStop(0, '#3a3036');
-    hg.addColorStop(1, '#0e0a0e');
-    g.fillStyle = hg;
-    g.beginPath();
-    g.ellipse(hx, hy + br, hr, hr * 1.05, 0, 0, TAU);
-    g.fill();
-    const eye = (ex, ey, rx, colr, open) => {
-      g.fillStyle = '#000';
-      g.beginPath();
-      g.ellipse(ex, ey, rx + 2, rx * 0.8 * Math.max(0.06, open) + 2, 0, 0, TAU);
-      g.fill();
-      const eg = g.createRadialGradient(ex, ey, 1, ex, ey, rx);
-      eg.addColorStop(0, colr[0]);
-      eg.addColorStop(1, colr[1]);
-      g.fillStyle = eg;
-      g.beginPath();
-      g.ellipse(ex, ey, rx, rx * 0.78 * Math.max(0.04, open), 0, 0, TAU);
-      g.fill();
-      if (open > 0.2) {
-        g.fillStyle = '#050205';
-        g.beginPath();
-        g.ellipse(ex + Math.sin(now / 1700) * rx * 0.2, ey, rx * 0.16, rx * 0.7 * open, 0, 0, TAU);
-        g.fill();
-      }
+    g.translate(W / 2, H / 2);
+    g.scale(k, k);
+    g.translate(-1004, -560);
+    g.drawImage(PIC, 0, 0, 2000, 1120);
+    // the lamps are low until somebody pays
+    g.fillStyle = `rgba(6,3,4,${0.8 * (1 - S.glow)})`;
+    g.fillRect(-40, -40, 2080, 1200);
+    g.globalCompositeOperation = 'lighter';
+    const light = (x, y, r, rgb, a) => {
+      if (a < 0.01) return;
+      const q = g.createRadialGradient(x, y, 0, x, y, r);
+      q.addColorStop(0, `rgba(${rgb},${a})`);
+      q.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = q;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
     };
-    eye(hx - hr * 0.42, hy + hr * 0.05 + br, hr * 0.24, ['#ffe27a', '#b06a10'], S.eyes);
-    eye(hx + hr * 0.42, hy + hr * 0.05 + br, hr * 0.24, ['#ffe27a', '#b06a10'], S.eyes);
-    eye(hx, hy - hr * 0.5 + br, hr * 0.15, ['#d0f4ff', '#2a7ab0'], S.third);
-    g.fillStyle = '#5a3440';
-    g.beginPath();
-    g.moveTo(hx - 5, hy + hr * 0.48);
-    g.lineTo(hx + 5, hy + hr * 0.48);
-    g.lineTo(hx, hy + hr * 0.58);
-    g.closePath();
-    g.fill();
-    // the crystal ball under his paws
-    const bx = cx,
-      by = gy + gh * 0.82,
-      bR = gw * 0.12;
-    const ball = g.createRadialGradient(bx - bR * 0.3, by - bR * 0.35, 2, bx, by, bR);
-    ball.addColorStop(0, `rgba(220,240,255,${0.6 + S.third * 0.4})`);
-    ball.addColorStop(0.5, `rgba(${90 + S.third * 60},${120 + S.third * 40},200,.7)`);
-    ball.addColorStop(1, 'rgba(20,20,60,.9)');
-    g.fillStyle = ball;
-    g.beginPath();
-    g.arc(bx, by, bR, 0, TAU);
-    g.fill();
-    if (S.third > 0.1)
-      for (let i = 0; i < 3; i++) {
-        g.strokeStyle = `rgba(255,255,255,${S.third * 0.35})`;
-        g.lineWidth = 1.5;
-        g.beginPath();
-        g.ellipse(bx, by, bR * (0.3 + i * 0.2), bR * 0.15, now / 1500 + i, 0, TAU);
-        g.stroke();
-      }
-    g.fillStyle = '#8a6a2e';
-    g.fillRect(bx - bR * 0.7, by + bR * 0.85, bR * 1.4, bR * 0.3);
-    S.paw = S.phase === 'see' ? Math.sin(now / 500) : S.paw * 0.9;
-    for (const s of [-1, 1]) {
-      g.fillStyle = '#16121a';
+    const slow = 0.75 + 0.25 * Math.sin(now / 900); // a slow swell, never a flash
+    light(1002, 137, 190, '255,150,60', 0.5 * slow * S.glow);
+    light(1001, 301, 260, '255,120,40', 0.4 * S.glow * slow);
+    for (const [x, y, r, rgb] of EYES) light(x, y, r * 1.9, rgb, 0.75 * S.eyes * slow);
+    // what he sees: her galaxy, turning in the ball
+    if (S.third > 0.01 && GAL.naturalWidth) {
+      const [x, y, r] = BALL;
+      light(x, y, r * 2.3, '190,140,255', 0.45 * S.third * slow);
+      g.save();
+      g.globalCompositeOperation = 'source-over'; // added as light it would burn out to white
       g.beginPath();
-      g.ellipse(
-        bx + s * bR * (1.05 + S.paw * s * 0.25),
-        by - bR * 0.3 - Math.abs(S.paw) * bR * 0.3,
-        bR * 0.32,
-        bR * 0.22,
-        0,
-        0,
-        TAU
-      );
-      g.fill();
+      g.arc(x, y, r, 0, TAU);
+      g.clip();
+      g.translate(x, y);
+      g.rotate(now / 2600);
+      g.globalAlpha = 0.92 * S.third;
+      const z = r * (1.05 + 0.25 * S.third);
+      g.drawImage(GAL, -z, -z, z * 2, z * 2);
+      g.restore();
     }
-    // glass sheen
-    g.fillStyle = 'rgba(255,255,255,.05)';
-    g.beginPath();
-    g.moveTo(gx, gy);
-    g.lineTo(gx + gw * 0.25, gy);
-    g.lineTo(gx + gw * 0.1, gy + gh);
-    g.lineTo(gx, gy + gh);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = '#c89a3a';
-    g.lineWidth = 4;
-    g.strokeRect(gx, gy, gw, gh);
-    // the coin slot, the card slot
-    const sx = cx,
-      sy = gy + gh + ch * 0.07;
-    g.fillStyle = '#c89a3a';
-    g.beginPath();
-    g.roundRect(sx - cw * 0.12, sy - ch * 0.03, cw * 0.24, ch * 0.06, 6);
-    g.fill();
-    g.fillStyle = '#0a0406';
-    g.fillRect(sx - 3, sy - ch * 0.02, 6, ch * 0.04);
-    g.fillStyle = '#e8d090';
-    g.font = `${cw * 0.028}px "IBM Plex Mono", monospace`;
-    g.fillText('ONE PENNY', sx, sy + ch * 0.05);
+    light(...SUN, 90, '255,150,70', 0.9 * S.sun);
+    g.globalCompositeOperation = 'source-over';
+    // the penny drops past the ball and goes in at the red sun
     if (S.phase === 'coin') {
-      S.coinY += dt / 800;
-      const cyy = sy - ch * 0.1 + Math.min(1, S.coinY) * ch * 0.08;
-      g.fillStyle = '#c87a3a';
-      g.beginPath();
-      g.ellipse(sx, cyy, cw * 0.025, cw * 0.025 * (1 - Math.min(1, S.coinY) * 0.8), 0, 0, TAU);
-      g.fill();
+      S.coinY += dt / 760;
+      const p = Math.min(1, S.coinY),
+        y = 700 + (SUN[1] - 700) * p * p,
+        turn = Math.abs(Math.cos(p * 5)) * 0.85 + 0.15;
+      if (p >= 1) S.sun = 1;
+      else {
+        g.save();
+        g.translate(SUN[0], y);
+        g.scale(turn, 1);
+        const m = g.createLinearGradient(-42, -42, 42, 42);
+        m.addColorStop(0, '#ffd9a8');
+        m.addColorStop(0.5, '#c87a3a');
+        m.addColorStop(1, '#6a3412');
+        g.fillStyle = m;
+        g.beginPath();
+        g.arc(0, 0, 46, 0, TAU);
+        g.fill();
+        g.strokeStyle = '#5a2a0c';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(0, 0, 37, 0, TAU);
+        g.stroke();
+        g.restore();
+      }
     }
-    const cy2 = sy + ch * 0.15;
-    g.fillStyle = '#c89a3a';
-    g.fillRect(sx - cw * 0.2, cy2, cw * 0.4, ch * 0.025);
-    g.fillStyle = '#0a0406';
-    g.fillRect(sx - cw * 0.17, cy2 + ch * 0.007, cw * 0.34, ch * 0.011);
+    // the card comes up from behind the plate
     if (S.phase === 'print') {
       S.printT = (S.printT || 0) + dt;
+      const up = 190 * Math.min(1, S.printT / 1100);
+      g.save();
+      g.beginPath();
+      g.rect(0, 0, 2000, 968);
+      g.clip();
+      g.shadowColor = 'rgba(0,0,0,.7)';
+      g.shadowBlur = 24;
       g.fillStyle = '#f3e6c4';
-      g.fillRect(sx - cw * 0.14, cy2 + ch * 0.018, cw * 0.28, ch * 0.06 * Math.min(1, S.printT / 1200));
+      g.fillRect(849, 968 - up, 320, 240);
+      g.shadowBlur = 0;
+      g.strokeStyle = '#8a3a1a';
+      g.lineWidth = 3;
+      g.strokeRect(859, 978 - up, 300, 240);
+      if (S.card.img.naturalWidth) g.drawImage(S.card.img, 869, 988 - up, 280, 158);
+      g.restore();
     } else S.printT = 0;
+    g.restore();
   }
   $('aPenny').onclick = penny;
   $('aKeep').onclick = keep;
-  return { draw, S, penny };
+  return { draw, S, penny, open };
 })();
 
 /* ---------- the trumps remembered (memory with the 1909 deck) ---------- */
@@ -5262,43 +5375,126 @@ $('bSound').onclick = () => {
   wake();
   vol();
 };
-// her film in the window (owner, 2026-12-23; cut by tools/fortune-film.sh): plays by itself while it's on screen, a click plays or
-// pauses it, calm motion keeps the still until then
+// her two films in the window, turn about (owner, 2026-12-23; cut by tools/fortune-film.sh): him at his table, then him waving a galaxy
+// into the ball; we fall in, and come out at the table. They play by themselves while on screen, silent; With music plays the ball from
+// the start with its sound. A click plays or pauses; calm motion keeps the still until then
 (() => {
-  const film = $('film'),
+  const films = [$('film'), $('filmBall')],
+    NAMES = [
+      ['fortune-film.mp4', 'fortune-film-lite.mp4'],
+      ['fortune-film-ball.mp4', 'fortune-film-ball-lite.mp4'],
+    ],
     win = $('window'),
-    btn = $('filmBtn');
-  let want = !CALM;
+    btn = $('filmBtn'),
+    hear = $('hearBtn');
+  let want = !CALM,
+    at = 0, // whose turn
+    loud = false;
+  const c = navigator.connection || {},
+    lite = matchMedia('(max-width: 760px)').matches || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
+  const load = i => films[i].src || (films[i].src = NAMES[i][+!!lite]);
   const seen = () => {
     const r = win.getBoundingClientRect();
     return r.bottom > 0 && r.top < innerHeight;
   };
+  const vols = () => {
+    films[1].muted = !loud || !OPT.sound;
+    films[1].volume = window.VS_VOLUME == null ? 0.8 : window.VS_VOLUME;
+    hear.textContent = loud ? '♪ Music off' : '♪ With music';
+  };
   const sync = () => {
-    if (!want || !seen() || document.hidden || document.body.classList.contains('vs-off')) return film.pause();
-    if (!film.src) {
-      const c = navigator.connection || {},
-        lite = matchMedia('(max-width: 760px)').matches || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
-      film.muted = true;
-      film.src = lite ? 'fortune-film-lite.mp4' : 'fortune-film.mp4';
-    }
-    film.play().catch(() => {}); // a browser that refuses keeps the still; the next touch tries again
+    const f = films[at];
+    if (!want || !seen() || document.hidden || document.body.classList.contains('vs-off')) return films.forEach(x => x.pause());
+    load(at);
+    vols();
+    f.play().catch(() => {}); // a browser that refuses keeps the still; the next touch tries again
   };
   const show = () => {
-    win.classList.toggle('playing', !film.paused);
-    btn.textContent = film.paused ? '▶ Play' : '❙❙ Pause';
+    const on = !films[at].paused;
+    win.classList.toggle('playing', on);
+    btn.textContent = on ? '❙❙ Pause' : '▶ Play';
   };
-  film.addEventListener('playing', () => film.classList.add('on'));
-  film.addEventListener('play', show);
-  film.addEventListener('pause', show);
+  const turn = i => {
+    at = i;
+    if (i === 0) loud = false; // the music belongs to the ball film; the table is silent
+    load(i);
+    films[i].currentTime = 0;
+    sync();
+  };
+  films.forEach((f, i) => {
+    f.addEventListener('playing', () => {
+      if (at !== i) return;
+      f.classList.add('on'); // the new one fades in over the old, which then stops
+      setTimeout(() => {
+        if (at !== i) return;
+        films[1 - i].classList.remove('on');
+        films[1 - i].pause();
+      }, 700);
+    });
+    f.addEventListener('timeupdate', () => {
+      if (at !== i || !f.duration) return;
+      if (f.currentTime > f.duration / 2) {
+        load(1 - i);
+        films[1 - i].preload = 'auto';
+      }
+      if (f.duration - f.currentTime < 0.75 && films[1 - i].readyState > 2) turn(1 - i);
+    });
+    f.addEventListener('ended', () => at === i && turn(films[1 - i].readyState > 2 ? 1 - i : i)); // the other isn't here yet: go again
+    f.addEventListener('play', show);
+    f.addEventListener('pause', show);
+  });
+  hear.addEventListener('click', e => {
+    e.stopPropagation();
+    loud = !loud;
+    want = true;
+    if (loud && !OPT.sound) $('bSound').click(); // asking for the music turns the booth's sound back on
+    if (loud) window.__vsMusic?.pause?.(); // the site's music player steps aside
+    if (loud) turn(1);
+    else sync();
+  });
+  addEventListener('load', () => window.__vsMusic?.addEventListener?.('play', () => ((loud = false), vols()))); // and the film for it
   win.addEventListener('click', () => {
-    want = film.paused;
+    want = films[at].paused;
     sync();
   });
   new IntersectionObserver(sync).observe(win);
   document.addEventListener('visibilitychange', sync);
   addEventListener('vs-power', sync);
+  addEventListener('vs-volume', vols);
+  $('bSound').addEventListener('click', vols);
   addEventListener('pointerdown', e => win.contains(e.target) || sync(), { once: true });
   if (!location.hash) sync();
+  if (/[?&]debug\b/.test(location.search)) window.__films = { films, turn, state: () => ({ at, loud, want }) };
+})();
+// the staff wall: six frames, a click opens one big
+(() => {
+  const big = $('big');
+  let i = 0;
+  const show = n => {
+    i = (n + CATS.length) % CATS.length;
+    const [id, name, line, alt] = CATS[i];
+    $('bigImg').src = `fortune-cat-${id}.webp`;
+    $('bigImg').alt = alt;
+    $('bigCap').textContent = `${name}. ${line}`;
+  };
+  CATS.forEach(([id, name, line, alt], n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<img src="fortune-cat-${id}-sm.webp" loading="lazy" width="1300" height="728" style="object-position:${{ nights: 57, new: 46 }[id] || 50}% 50%" alt="${esc(alt)}"><b>${esc(name)}</b><span>${esc(line)}</span>`;
+    b.onclick = () => {
+      show(n);
+      big.showModal();
+    };
+    $('hang').append(b);
+  });
+  $('bigPrev').onclick = () => show(i - 1);
+  $('bigNext').onclick = () => show(i + 1);
+  $('bigX').onclick = () => big.close();
+  big.addEventListener('click', e => e.target === big && big.close());
+  big.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
 })();
 const linked = !!location.hash; // a link straight to a booth lands on it, below the marquee and doors
 openBooth((location.hash || '#tea').slice(1), false);
