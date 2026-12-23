@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-/i6qFgTzvWe7DjbLzlanRZiDbFsu1Ls32hUJctLI4+g=' 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-S95GYCu8MKM23JXhb9uwgOfNS8SJfKHUujRwo89ilNY=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-4n8lvGeyyCcvDUFeCrHgzg3u8LEt90+1Bo7CDD7YD5w=' 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yaaMPDMVwXBwaUrmjKKvicIU4Yfe1QUIC3Vv3fYN7JA=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -393,29 +393,24 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.8s ease;
-  background:
-    radial-gradient(ellipse 30% 46% at 26% 46%, rgba(255, 190, 110, 0.1), transparent 70%),
-    linear-gradient(
-      90deg,
-      rgba(4, 4, 14, 0.9) 0%,
-      rgba(4, 4, 14, 0.86) 44%,
-      rgba(4, 4, 14, 0.55) 50%,
-      rgba(4, 4, 14, 0) 54%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(4, 4, 14, 0.74) 0%,
+    rgba(4, 4, 14, 0.7) 44%,
+    rgba(4, 4, 14, 0.4) 50%,
+    rgba(4, 4, 14, 0) 54%
+  );
+  /* he stays lit behind the hologram */
+  -webkit-mask-image: radial-gradient(ellipse 230px 330px at 740px 400px, rgba(0, 0, 0, 0.5) 40%, #000 100%);
+  mask-image: radial-gradient(ellipse 230px 330px at 740px 400px, rgba(0, 0, 0, 0.5) 40%, #000 100%);
 }
 .board.proj .veil {
   opacity: 1;
 }
-.board.sealed .veil {
-  background:
-    radial-gradient(ellipse 32% 50% at 26% 60%, rgba(255, 205, 130, 0.2), transparent 70%),
-    linear-gradient(
-      90deg,
-      rgba(4, 4, 14, 0.82) 0%,
-      rgba(4, 4, 14, 0.76) 44%,
-      rgba(4, 4, 14, 0.45) 50%,
-      rgba(4, 4, 14, 0) 54%
-    );
+/* the mirror has taken the word: the whole picture comes back */
+.board.taken .veil,
+.board.taken .halo {
+  opacity: 0;
 }
 
 .halo {
@@ -460,7 +455,8 @@ body {
 }
 .halo .dot.lit {
   fill: var(--ember);
-  filter: drop-shadow(0 0 4px rgba(255, 207, 122, 0.9));
+  stroke: rgba(255, 207, 122, 0.3);
+  stroke-width: 7;
 }
 .halo .sign {
   font-family: var(--display);
@@ -475,7 +471,17 @@ body {
   stroke-width: 1.2;
 }
 
-/* the triangle, thrown out of the OUIJA CAT V1 screen like a hologram */
+/* the two light layers are drawn smaller than the board and stretched over it: soft light needs no more */
+#holo {
+  width: 1300px;
+  height: 1120px;
+}
+#fx {
+  width: 2000px;
+  height: 1120px;
+}
+
+/* the triangle: these letters keep the state (lit, next); the #holo canvas draws them as a cone of light */
 .tri {
   position: absolute;
   left: 102px;
@@ -483,136 +489,10 @@ body {
   width: 836px;
   height: 858px;
   opacity: 0;
-  transform: translate(780px, -40px) scale(0.22);
-  transform-origin: 50% 20%;
-  filter: blur(6px);
-  transition:
-    opacity 1.2s ease,
-    transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 1.6s;
   pointer-events: none;
-}
-.board.proj .tri {
-  opacity: 1;
-  transform: none;
-  filter: none;
 }
 .cell {
   position: absolute;
-  width: 76px;
-  height: 78px;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 52px;
-  line-height: 1;
-  color: rgba(239, 230, 208, 0.17);
-  transition:
-    color 0.5s,
-    text-shadow 0.5s;
-  user-select: none;
-}
-.tri.noguide .cell:not(.lit) {
-  color: transparent;
-}
-.tri.noguide .cell:not(.lit)::before {
-  content: '';
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(239, 230, 208, 0.2);
-}
-.cell.lit {
-  color: var(--gold-pale);
-  text-shadow:
-    0 0 9px rgba(255, 207, 122, 0.95),
-    0 0 34px rgba(255, 170, 80, 0.55);
-  animation: ink 0.7s ease-out;
-}
-@keyframes ink {
-  0% {
-    transform: scale(1.5);
-    color: #fff;
-    filter: blur(2px);
-  }
-  60% {
-    filter: blur(0);
-  }
-  100% {
-    transform: none;
-  }
-}
-.cell.now::after {
-  content: '';
-  position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: 8%;
-  height: 3px;
-  background: var(--ember);
-  box-shadow: 0 0 10px var(--ember);
-  border-radius: 2px;
-  animation: caret 1.6s ease-in-out infinite;
-}
-@keyframes caret {
-  50% {
-    opacity: 0.25;
-  }
-}
-.cell.miss {
-  animation: miss 0.42s ease-in-out;
-}
-@keyframes miss {
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
-}
-.row-done .cell.lit {
-  animation: rowglow 1.6s ease-out;
-}
-@keyframes rowglow {
-  0% {
-    text-shadow:
-      0 0 8px #fff,
-      0 0 70px rgba(255, 207, 122, 1);
-    color: #fff;
-  }
-}
-.tri svg.edge {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.tri svg.edge path {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 8px rgba(255, 190, 100, 0.8));
-  transition: stroke-dashoffset 4.5s cubic-bezier(0.6, 0, 0.2, 1);
-}
-.board.sealed .tri svg.edge path {
-  stroke-dashoffset: 0;
-}
-.board.sealed .cell.lit {
-  color: rgba(247, 227, 168, 0.5);
-  text-shadow: 0 0 24px rgba(255, 170, 80, 0.35);
-  transition:
-    color 3s,
-    text-shadow 3s;
-}
-.board.sealed .cell.apex {
-  color: #fff;
-  text-shadow:
-    0 0 12px #fff,
-    0 0 90px rgba(255, 214, 140, 1);
 }
 
 .burden {
@@ -1197,6 +1077,7 @@ body {
   <button type="button" id="sysBtn" aria-pressed="false" title="Switch between System I and System II">System II</button>
   <button type="button" id="loreBtn" aria-pressed="false" aria-controls="drawer">The word’s story</button>
   <button type="button" id="guideBtn" aria-pressed="true" title="Show the next letters faintly (the triangle, or the glow on the pink keys); turn off to write from memory">Guide letters</button>
+  <button type="button" id="micBtn" aria-pressed="false" title="Say each line out loud and it writes itself. Nothing is recorded or sent">Say it aloud</button>
   <button type="button" id="keepBtn" title="Download the finished triangle as an amulet to print">Keep the amulet</button>
 </header>
 
@@ -1211,8 +1092,9 @@ body {
       <div class="halo" id="halo" aria-hidden="true"></div>
       <div class="burden" id="burdenShow" aria-hidden="true"></div>
       <div class="tri" id="tri" role="img" aria-label="The Abracadabra triangle"></div>
+      <canvas id="holo" width="975" height="840" aria-hidden="true"></canvas>
       <div class="spoken" id="spoken" aria-hidden="true"><b id="spokenWord"></b><small id="spokenHint"></small></div>
-      <canvas id="fx" width="2000" height="1120" aria-hidden="true"></canvas>
+      <canvas id="fx" width="1200" height="672" aria-hidden="true"></canvas>
     </div>
     <!-- System II: the owner's pink console (2000x1114), the Sator square -->
     <div class="scene2" id="scene2" hidden>
@@ -1241,6 +1123,8 @@ body {
         <input type="text" id="burden" maxlength="60" placeholder="what should wane" autocomplete="off">
         <p class="fine">It stays on this screen. Nothing is saved or sent.</p>
         <div class="acts"><button type="button" class="main-act" id="beginBtn">Begin the triangle</button></div>
+        <div class="acts"><button type="button" id="micBtn2" aria-pressed="false">Say it instead of typing</button></div>
+        <p class="fine">With the microphone on, each line writes itself while your voice is going. It hears how loud you are, not the word. Nothing is recorded or sent.</p>
       </li>
       <li data-s="write">
         <h3>Write</h3>
@@ -1250,7 +1134,7 @@ body {
       </li>
       <li data-s="seal">
         <h3>Seal</h3>
-        <p>At the point one letter is left, and then nothing. What you named went down with the word. The triangle closes and its light goes up.</p>
+        <p>At the point one letter is left, and then nothing. What you named went down with the word. The cone falls into its own point, and the cat’s mirror takes it.</p>
       </li>
       <li data-s="close">
         <h3>Close &amp; return</h3>
@@ -1397,6 +1281,8 @@ body {
   const NOTE = { A: 1, B: 9 / 8, R: 5 / 4, C: 3 / 2, D: 5 / 3 }; // D E F# A B: the major pentatonic, pure ratios
   const BASE = 293.66; // D4
   const AU = { c: null };
+  AU.duck = 1;
+  const level = () => vol() * 0.9 * AU.duck;
   const vol = () => (typeof window.VS_VOLUME === 'number' ? window.VS_VOLUME : 0.8);
   function audio() {
     if (AU.c) {
@@ -1405,7 +1291,7 @@ body {
     }
     const c = (AU.c = new (window.AudioContext || window.webkitAudioContext)());
     AU.master = c.createGain();
-    AU.master.gain.value = vol() * 0.9;
+    AU.master.gain.value = level();
     const comp = c.createDynamicsCompressor();
     comp.threshold.value = -16;
     comp.ratio.value = 3;
@@ -1453,7 +1339,7 @@ body {
     AU.dry = c.createGain();
     AU.dry.gain.value = 0.55;
     AU.dry.connect(AU.master);
-    addEventListener('vs-volume', () => AU.master.gain.setTargetAtTime(vol() * 0.9, c.currentTime, 0.05));
+    addEventListener('vs-volume', () => AU.master.gain.setTargetAtTime(level(), c.currentTime, 0.05));
     return c;
   }
   const out = (node, dry = 1, wet = 1, echo = 0) => {
@@ -1538,6 +1424,7 @@ body {
   function drone(on) {
     const c = audio(),
       t = c.currentTime;
+    if (!on) dropLayers();
     if (on && !AU.drone) {
       const g = c.createGain();
       g.gain.setValueAtTime(0, t);
@@ -1587,7 +1474,7 @@ body {
       n.connect(bp).connect(ng).connect(air);
       out(air, 0.3, 1);
       n.start(t);
-      AU.drone = { g, air, os: [...os, n, lfo] };
+      AU.drone = { g, air, lp, os: [...os, n, lfo] };
     } else if (!on && AU.drone) {
       const d = AU.drone;
       AU.drone = null;
@@ -1605,6 +1492,94 @@ body {
         9000
       );
     }
+  }
+  // the build: every closed line leaves one more voice sounding, each higher than the last, and the drone opens up
+  const LAYER = [1 / 2, 3 / 4, 1, 5 / 4, 3 / 2, 15 / 8, 2, 9 / 4, 5 / 2, 3];
+  function layer(r) {
+    if (!S.droneOn || !AU.drone || r >= LAYER.length) return;
+    const c = audio(),
+      t = c.currentTime,
+      f = BASE * LAYER[r],
+      g = c.createGain(),
+      os = [];
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.017 / Math.sqrt(LAYER[r] + 0.5), t + 3);
+    for (const [type, det, a] of [
+      ['sine', -3, 1],
+      ['sine', 4, 0.8],
+      ['triangle', 0, 0.25],
+    ]) {
+      const o = c.createOscillator(),
+        og = c.createGain();
+      o.type = type;
+      o.frequency.value = f;
+      o.detune.value = det;
+      og.gain.value = a;
+      o.connect(og).connect(g);
+      o.start(t);
+      os.push(o);
+    }
+    out(g, 0.5, 1.1);
+    (AU.layers ||= []).push({ g, os });
+    AU.drone.lp.frequency.setTargetAtTime(700 + r * 150, t, 2);
+  }
+  function dropLayers(tc = 1.2) {
+    if (!AU.layers) return;
+    const t = AU.c.currentTime;
+    for (const l of AU.layers) {
+      l.g.gain.cancelScheduledValues(t);
+      l.g.gain.setTargetAtTime(0, t, tc);
+      l.os.forEach(o => o.stop(t + tc * 7));
+    }
+    AU.layers = [];
+  }
+  // the fall into the point: air and one low voice climbing; cut off clean when the mirror takes it
+  function riser(sec) {
+    const c = audio(),
+      t = c.currentTime,
+      g = c.createGain(),
+      n = c.createBufferSource(),
+      b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
+      d = b.getChannelData(0),
+      bp = c.createBiquadFilter(),
+      o = c.createOscillator(),
+      og = c.createGain();
+    for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+    n.buffer = b;
+    n.loop = true;
+    bp.type = 'bandpass';
+    bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(260, t);
+    bp.frequency.exponentialRampToValueAtTime(4200, t + sec);
+    o.frequency.setValueAtTime(BASE / 4, t);
+    o.frequency.exponentialRampToValueAtTime(BASE * 2, t + sec);
+    og.gain.value = 0.5;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.1, t + sec);
+    g.gain.setTargetAtTime(0, t + sec, 0.04);
+    n.connect(bp).connect(g);
+    o.connect(og).connect(g);
+    out(g, 0.6, 0.9);
+    for (const x of [n, o]) {
+      x.start(t);
+      x.stop(t + sec + 0.5);
+    }
+    AU.riser = g;
+  }
+  function boom() {
+    const c = audio(),
+      t = c.currentTime,
+      o = c.createOscillator(),
+      g = c.createGain();
+    o.frequency.setValueAtTime(BASE / 2, t);
+    o.frequency.exponentialRampToValueAtTime(BASE / 8, t + 0.45);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.55, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+    o.connect(g);
+    out(g, 1, 0.25);
+    o.start(t);
+    o.stop(t + 4.1);
   }
   const lift = r => Math.pow(2, r / N); // line r sounds 2^(r/11) higher: the apex is an octave above the top line
   const letterF = (ch, r) => BASE * NOTE[ch] * lift(r);
@@ -1656,25 +1631,253 @@ body {
       const e = document.createElement('span');
       e.className = 'cell';
       e.textContent = ch;
-      e.style.left = (i + r / 2) * TRI.cs + 'px';
-      e.style.top = r * TRI.rh + 'px';
       tri.append(e);
       return e;
     });
   });
   cells[N - 1][0].classList.add('apex');
-  {
-    const tw = N * TRI.cs,
-      th = N * TRI.rh,
-      p = 34,
-      edge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    edge.classList.add('edge');
-    edge.setAttribute('width', tw);
-    edge.setAttribute('height', th);
-    edge.innerHTML = `<path pathLength="1" d="M${-p} ${-p * 0.8} L${tw + p} ${-p * 0.8} L${tw / 2} ${th + p * 1.4} Z"/>`;
-    tri.append(edge);
-  }
-  const cellXY = (r, i) => [TRI.x0 + (i + r / 2) * TRI.cs + TRI.cs / 2, TRI.y0 + r * TRI.rh + TRI.rh / 2]; // board pixels
+  /* ================= THE HOLOGRAM: a cone of light in real depth. Each line lies on the front of its own ring; the rings
+   narrow to the point; closed lines run on round the back, behind his head. The spans in #tri keep the state, this draws it.
+   At the seal the rings fall into the point, the point flies into the cat's mirror and the mirror takes it ================= */
+  const CAT = {
+    eyes: [
+      [681, 478, 21, 13],
+      [798, 478, 21, 13],
+    ],
+    third: [741, 419, 25, 14],
+    glass: { cx: 740, cy: 322, rx: 146, ry: 256 },
+    to: [740, 330],
+  };
+  const FALL = calm ? 900 : 2600, // the rings fall into the point
+    FLY = calm ? 500 : 1250; // the point crosses to the mirror
+  const CONE = { cx: 520, R: 528, half: 0.803, tilt: 0.12, f: 2600 };
+  const clamp01 = v => Math.max(0, Math.min(1, v)),
+    ease = v => v * v * (3 - 2 * v);
+  // his outline (head and ears): whatever is behind him is cut by it
+  const catPath = g => {
+    g.moveTo(566, 298);
+    g.quadraticCurveTo(630, 322, 664, 392);
+    g.quadraticCurveTo(740, 344, 816, 392);
+    g.quadraticCurveTo(850, 322, 916, 300);
+    g.quadraticCurveTo(916, 390, 878, 440);
+    g.quadraticCurveTo(856, 470, 838, 466);
+    g.quadraticCurveTo(840, 640, 740, 660);
+    g.quadraticCurveTo(642, 640, 644, 462);
+    g.quadraticCurveTo(596, 452, 580, 400);
+    g.closePath();
+  };
+  const holo = (() => {
+    const Q = 0.75, // the canvas covers the left 1300 px at three quarters size
+      g = $('holo').getContext('2d'),
+      lit = ROWS.map(w => [...w].map(() => 0)),
+      closed = ROWS.map(() => 0);
+    let born = 0,
+      missAt = -1e9,
+      sprites = null,
+      level = 0;
+    const SP = 170;
+    function makeSprites() {
+      sprites = {};
+      const styles = {
+        dim: { c: 'rgba(244,234,210,.36)', s: [['rgba(3,3,12,.95)', 9]] },
+        back: { c: 'rgba(255,205,125,.6)', s: [['rgba(255,170,80,.5)', 12]] },
+        lit: {
+          c: '#ffeebf',
+          s: [
+            ['rgba(3,3,12,.9)', 12],
+            ['rgba(255,170,80,.75)', 30],
+            ['rgba(255,207,122,.95)', 9],
+          ],
+        },
+        hot: {
+          c: '#ffffff',
+          s: [
+            ['rgba(255,220,150,1)', 44],
+            ['#fff', 14],
+          ],
+        },
+      };
+      for (const ch of 'ABRCD')
+        for (const k in styles) {
+          const c = document.createElement('canvas');
+          c.width = c.height = SP;
+          const q = c.getContext('2d');
+          q.font = `60px ${getComputedStyle(document.documentElement).getPropertyValue('--display') || 'serif'}`;
+          q.textAlign = 'center';
+          q.textBaseline = 'middle';
+          q.fillStyle = styles[k].c;
+          for (const [col, b] of styles[k].s) {
+            q.shadowColor = col;
+            q.shadowBlur = b;
+            q.fillText(ch, SP / 2, SP / 2);
+          }
+          // scan lines, baked into the light
+          q.globalCompositeOperation = 'destination-out';
+          q.shadowBlur = 0;
+          q.shadowColor = 'transparent';
+          q.fillStyle = 'rgba(0,0,0,.3)';
+          for (let y = 0; y < SP; y += 6) q.fillRect(0, y, SP, 2);
+          sprites[ch + k] = c;
+        }
+    }
+    // where ring r sits now: its height, radius and turn (grow = thrown out of the screen, fall = into the point)
+    function ring(r, now) {
+      const grow = born ? ease(clamp01((now - born - r * 55) / (calm ? 300 : 1300))) : 0,
+        y0 = TRI.y0 + r * TRI.rh + TRI.rh / 2,
+        yA = TRI.y0 + (N - 1) * TRI.rh + TRI.rh / 2;
+      let R = (CONE.R * (N - r)) / N,
+        y = y0,
+        yaw = calm ? 0 : Math.sin(now / 3900 + r * 0.13) * 0.1,
+        cx = CONE.cx,
+        k = 0;
+      if (S.stage === 'write') yaw *= r === S.r ? 0.35 : 1; // the line you're writing holds nearly still
+      if (S.sealedAt) {
+        k = ease(clamp01(((now - S.sealedAt) / FALL - (r / N) * 0.42) / 0.58));
+        y = y0 + (yA - y0) * k;
+        R *= 1 - k * 0.985;
+        if (!calm) yaw += k * k * 7;
+      }
+      cx = SCR.x + (cx - SCR.x) * grow;
+      y = SCR.y + 128 + (y - SCR.y - 128) * grow;
+      return { y, R: R * (0.12 + 0.88 * grow), yaw, cx, a: grow * (1 - clamp01((k - 0.86) / 0.14)), k, grow };
+    }
+    const at = (q, th) => {
+      const z = q.R * Math.cos(th),
+        p = 1 / (1 + (CONE.R - z) / CONE.f);
+      return { x: q.cx + q.R * Math.sin(th) * p, y: q.y + CONE.tilt * (z - q.R), p, c: Math.cos(th) };
+    };
+    const put = (name, q, m, a, sy = 1) => {
+      if (a < 0.01) return;
+      const w = m.p * (0.3 + 0.7 * q.grow) * (1 - q.k * 0.75);
+      g.globalAlpha = a;
+      g.setTransform(w * m.c * Q, 0, 0, w * sy * Q, m.x * Q, m.y * Q);
+      // only the light round the letter: the wide empty rim costs as much to draw as the letter
+      const c = name.endsWith('hot') ? 0 : name.endsWith('lit') ? 22 : 44;
+      g.drawImage(sprites[name], c, c, SP - c * 2, SP - c * 2, c - SP / 2, c - SP / 2, SP - c * 2, SP - c * 2);
+    };
+    const reset2d = () => {
+      g.setTransform(Q, 0, 0, Q, 0, 0);
+      g.globalAlpha = 1;
+    };
+    function arc(q, from, to, a, w) {
+      g.globalAlpha = a * q.a;
+      g.lineWidth = w;
+      g.beginPath();
+      for (let k = 0; k <= 26; k++) {
+        const m = at(q, from + ((to - from) * k) / 26);
+        k ? g.lineTo(m.x, m.y + 36 * m.p) : g.moveTo(m.x, m.y + 36 * m.p);
+      }
+      g.stroke();
+    }
+    let blank = true;
+    function draw(now) {
+      if (!born || !sprites || (S.sealedAt && now - S.sealedAt > FALL)) {
+        if (!blank) g.clearRect(0, 0, 2000, 1120);
+        blank = true;
+        return;
+      }
+      blank = false;
+      reset2d();
+      g.clearRect(0, 0, 2000, 1120);
+      const qs = ROWS.map((w, r) => ring(r, now));
+      g.strokeStyle = '#ffc978';
+      // the far side first, then his head cut out of it
+      ROWS.forEach((w, r) => {
+        const q = qs[r],
+          on = closed[r];
+        arc(q, Math.PI / 2, Math.PI * 1.5, on ? 0.34 : 0.13, 1.4);
+        if (!on || r > N - 3) return;
+        const step = (CONE.half * 2) / w.length,
+          n = Math.round((Math.PI * 2) / step),
+          run = calm ? 0 : (now / 1000) * 0.07 * (r % 2 ? -1 : 1),
+          seen = clamp01((now - on) / 1600);
+        for (let k = 0; k < n; k++) {
+          const th = k * step + run + q.yaw,
+            m = at(q, th);
+          if (m.c < -0.12) put(w[k % w.length] + 'back', q, m, q.a * seen * 0.62 * Math.min(1, -m.c * 1.6));
+        }
+      });
+      reset2d();
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath();
+      catPath(g);
+      g.fill();
+      g.globalCompositeOperation = 'source-over';
+      // the near side: the triangle you read
+      ROWS.forEach((w, r) => {
+        const q = qs[r],
+          step = (CONE.half * 2) / w.length,
+          live = S.stage === 'write' && r === S.r;
+        g.strokeStyle = '#ffc978';
+        arc(q, -Math.PI / 2, Math.PI / 2, closed[r] ? 0.42 : live ? 0.3 + level * 0.6 : 0.12, live ? 2 : 1.4);
+        [...w].forEach((ch, i) => {
+          const m = at(q, (i - (w.length - 1) / 2) * step + q.yaw),
+            t0 = lit[r][i],
+            next = live && i === S.i;
+          if (next && now - missAt < 420) m.x += Math.sin((now - missAt) / 24) * 7 * (1 - (now - missAt) / 420);
+          if (t0) {
+            const age = now - t0,
+              pop = calm ? 0 : Math.max(0, 1 - age / 520);
+            m.p *= 1 + pop * pop * 0.7;
+            put(ch + 'lit', q, m, q.a);
+            const flash = Math.max(1 - age / 900, closed[r] ? 0.9 * (1 - (now - closed[r]) / 1700) : 0, q.k * 0.9);
+            if (flash > 0) put(ch + 'hot', q, m, q.a * Math.min(1, flash));
+          } else if (S.guide) put(ch + 'dim', q, m, q.a * (live ? 1 : 0.72));
+          else {
+            reset2d();
+            g.globalAlpha = q.a * 0.4;
+            g.fillStyle = '#efe6d0';
+            g.beginPath();
+            g.arc(m.x, m.y, 3, 0, 6.283);
+            g.fill();
+          }
+          if (next) {
+            reset2d();
+            g.globalAlpha = q.a * (calm ? 0.9 : 0.65 + 0.35 * Math.sin(now / 260));
+            g.fillStyle = '#ffcf7a';
+            g.fillRect(m.x - 19 * m.c, m.y + 34, 38 * m.c, 3.5);
+          }
+        });
+        reset2d();
+      });
+    }
+    return {
+      draw,
+      makeSprites,
+      throwOut: () => {
+        born = performance.now();
+      },
+      lit: (r, i) => {
+        lit[r][i] = performance.now();
+      },
+      close: r => {
+        closed[r] = performance.now();
+      },
+      miss: () => {
+        missAt = performance.now();
+      },
+      level: v => {
+        level = v;
+      },
+      clear: () => {
+        born = 0;
+        lit.forEach(w => w.fill(0));
+        closed.fill(0);
+      },
+      get up() {
+        return born ? clamp01((performance.now() - born) / 1400) : 0;
+      },
+      ring,
+      at,
+    };
+  })();
+  // where letter i of line r is on the board right now
+  const cellXY = (r, i) => {
+    const q = holo.ring(r, performance.now()),
+      m = holo.at(q, (i - (ROWS[r].length - 1) / 2) * ((CONE.half * 2) / ROWS[r].length) + q.yaw);
+    return [m.x, m.y];
+  };
+
   // the halo: 66 lights, one per letter, and the twelve signs turning slowly the other way
   {
     const size = 1000,
@@ -1977,6 +2180,8 @@ body {
     bell(BASE / 2, 0.5, 0, 0.4);
     bell((BASE * 3) / 4, 0.35, 0.25, 0.2);
     fx.beam();
+    holo.throwOut();
+    voice.prompt();
     say(b ? `Hold it in mind: ${b}. Now write the word.` : 'Hold it in mind. Now write the word.');
     hsPulse(false);
     focusKey();
@@ -1988,7 +2193,7 @@ body {
       $('key').focus({ preventScroll: true });
     } catch (e) {}
   }
-  function type(chRaw) {
+  function type(chRaw, spoken = false) {
     const ch = chRaw.toUpperCase();
     if (!/^[A-Z]$/.test(ch)) return;
     if (S.stage === 'prep') begin();
@@ -1997,15 +2202,14 @@ body {
       el = cells[S.r][S.i];
     if (ch !== want) {
       S.misses++;
-      el.classList.remove('miss');
-      void el.offsetWidth;
-      el.classList.add('miss');
+      holo.miss();
       tick();
       if (S.misses === 3 || (S.misses > 3 && S.misses % 4 === 0)) say(`The next letter is ${want}.`, 2600);
       return;
     }
     S.misses = 0;
     el.classList.add('lit');
+    holo.lit(S.r, S.i);
     S.lit++;
     $('halo')
       .querySelector(`.dot[data-k="${S.lit - 1}"]`)
@@ -2013,8 +2217,9 @@ body {
     $('meter').style.width = (S.lit / TOTAL) * 100 + '%';
     $('count').textContent = `${S.lit} of ${TOTAL} letters`;
     const [x, y] = cellXY(S.r, S.i);
-    bell(letterF(ch, S.r), 0.55 - S.r * 0.02, 0, (x / 2000 - 0.5) * 1.4);
+    bell(letterF(ch, S.r), (0.55 - S.r * 0.02) * (spoken ? 0.6 : 1), 0, (x / 2000 - 0.5) * 1.4);
     fx.burst(x, y, 10, 1.6);
+    fx.thread(x, y);
     S.i++;
     if (S.i >= ROWS[S.r].length) rowDone(S.r);
     else {
@@ -2026,14 +2231,8 @@ body {
     const word = ROWS[r],
       f = (BASE * lift(r + 1)) / 2;
     const row = cells[r];
-    row.forEach(e => {
-      e.classList.remove('lit');
-      void e.offsetWidth;
-      e.classList.add('lit');
-    });
-    tri.classList.remove('row-done');
-    void tri.offsetWidth;
-    tri.classList.add('row-done');
+    holo.close(r);
+    layer(r);
     pad([f, (f * 5) / 4, (f * 3) / 2, f * 2], 0.7 - r * 0.03, 0.7, 0.9, 3.5);
     // the spoken line, smaller each time: you say it softer as it goes
     const sw = $('spokenWord');
@@ -2059,47 +2258,56 @@ body {
     markNow();
     drawLEDs();
   }
+  let sealT = [];
   function seal() {
+    if (S.stage !== 'write') return;
     S.stage = 'sealed';
     S.sealedAt = performance.now();
+    voice.stop();
     markNow();
     setStep('seal');
     board.classList.add('sealed');
     drawLEDs();
     $('burdenShow').style.opacity = 0;
-    // the light goes up: every letter lets a star rise into the night over the machines, the apex last and brightest
-    cells.forEach((row, r) =>
-      row.forEach((e, i) =>
-        setTimeout(
-          () => {
-            const [x, y] = cellXY(r, i);
-            fx.rise(x, y, r === N - 1 ? 3 : 1);
-          },
-          (N - 1 - r) * 180 + i * 30
-        )
-      )
-    );
-    const a = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3];
-    let k = 0;
-    for (let oct = 0; oct < 3; oct++)
-      for (const m of a) {
-        bell((BASE / 2) * Math.pow(2, oct) * m, 0.4, k * 0.11, k % 2 ? 0.3 : -0.3);
-        k++;
-      }
-    bell(BASE * 4, 0.5, k * 0.11 + 0.1, 0);
-    pad([BASE / 4, BASE / 2, (BASE * 3) / 4, (BASE * 5) / 4, ((BASE * 9) / 8) * 2], 0.9, 2.4, 3, 7, 0.3);
-    setTimeout(() => {
-      $('spoken').style.opacity = 0;
+    const T = FALL + FLY,
+      later = (fn, ms) => sealT.push(setTimeout(fn, ms));
+    riser(T / 1000);
+    later(() => ($('spoken').style.opacity = 0), 1000);
+    // the mirror takes it: one deep note, the whole chord, bells falling, and 66 stars out of the glass
+    later(() => {
+      board.classList.add('taken');
+      dropLayers(2.4);
+      boom();
+      pad([BASE / 4, BASE / 2, (BASE * 3) / 4, (BASE * 5) / 4, ((BASE * 9) / 8) * 2, BASE * 3], 1.5, 0.5, 4, 8);
+      bell(BASE * 4, 0.55, 0.05, 0);
+      const a = [5 / 3, 3 / 2, 5 / 4, 9 / 8, 1];
+      for (let k = 0; k < 20; k++)
+        bell(
+          BASE * Math.pow(2, 2 - Math.floor(k / 5)) * a[k % 5],
+          0.42 - k * 0.008,
+          0.5 + k * 0.13 + k * k * 0.004,
+          k % 2 ? 0.4 : -0.4
+        );
+      for (let k = 0; k < TOTAL; k++)
+        later(
+          () =>
+            fx.rise(
+              CAT.to[0] + (Math.random() - 0.5) * 120,
+              CAT.to[1] + (Math.random() - 0.5) * 160,
+              k === TOTAL - 1 ? 3 : 1
+            ),
+          200 + k * 26
+        );
       say('Gone to a point, and past it.', 5000);
-    }, 1400);
-    setTimeout(() => {
+    }, T);
+    later(() => {
       S.stage = 'close';
       setStep('close');
       drawLEDs();
       document
         .querySelector('.steps li[data-s="close"]')
         .scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
-    }, 4200);
+    }, T + 2600);
   }
   function hearLine() {
     // the dial sings the line you're on (or the last one closed), as you'd say it
@@ -2127,7 +2335,8 @@ body {
   };
   let retT = [];
   function closeRite() {
-    if (S.stage !== 'close' && S.stage !== 'sealed') {
+    if (S.stage === 'sealed') return say('Let the mirror finish.', 2400);
+    if (S.stage !== 'close') {
       say('Finish the triangle first; it closes at the point.', 3000);
       return;
     }
@@ -2166,8 +2375,14 @@ body {
     S.i = 0;
     S.lit = 0;
     S.misses = 0;
-    board.classList.remove('sealed', 'proj');
-    tri.classList.remove('row-done');
+    S.sealedAt = 0;
+    sealT.forEach(clearTimeout);
+    sealT = [];
+    if (AU.riser) (AU.riser.gain.cancelScheduledValues(0), AU.riser.gain.setTargetAtTime(0, AU.c.currentTime, 0.1));
+    dropLayers();
+    voice.stop();
+    holo.clear();
+    board.classList.remove('sealed', 'proj', 'taken');
     tri.querySelectorAll('.lit').forEach(e => e.classList.remove('lit'));
     $('halo')
       .querySelectorAll('.dot.lit')
@@ -2249,9 +2464,10 @@ body {
 
   /* ================= FX: sparks from the ink, the beam that throws the triangle, the risen stars, the lamps and the eye ================= */
   const fx = (() => {
-    const g = $('fx').getContext('2d'),
+    const g = $('fx').getContext('2d'), // 1200x672, drawn in board pixels
       sparks = [],
       risen = [];
+    g.scale(0.6, 0.6);
     let beamAt = -1e9,
       last = performance.now();
     // slow golden dust over the whole scene (twinkles well under once a second)
@@ -2304,15 +2520,146 @@ body {
       g.arc(x, y, r, 0, 6.283);
       g.fill();
     };
+    /* Ouija Cat: his eyes catch each letter, he blinks, the stars in his mirror turn faster as the word wanes. His third eye
+       shuts when you begin and opens when the mirror takes the word */
+    let glint = 0,
+      third = 1,
+      blinkAt = performance.now() + 4000,
+      lidC = ['#17161b', '#b47f83', '#15141a'];
+    const threads = [];
+    const stars = Array.from({ length: calm ? 36 : 90 }, () => ({
+      a: Math.random() * 6.283,
+      d: Math.sqrt(Math.random()),
+      r: 0.8 + Math.random() * 1.7,
+      s: 0.5 + Math.random(),
+      p: Math.random() * 6.283,
+    }));
+    const lid = ([x, y, rx, ry], shut, col) => {
+      if (shut < 0.02) return;
+      g.save();
+      g.beginPath();
+      g.ellipse(x, y, rx, ry, 0, 0, 6.283);
+      g.clip();
+      g.fillStyle = col;
+      g.fillRect(x - rx, y - ry, rx * 2, ry * 2 * shut);
+      g.strokeStyle = 'rgba(0,0,0,.55)';
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.moveTo(x - rx, y - ry + ry * 2 * shut * 0.55);
+      g.quadraticCurveTo(x, y - ry + ry * 2 * shut * 1.12, x + rx, y - ry + ry * 2 * shut * 0.55);
+      g.stroke();
+      g.restore();
+    };
+    function sampleLids() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 1;
+        const q = c.getContext('2d', { willReadFrequently: true });
+        lidC = [
+          [681, 456],
+          [798, 455],
+          [712, 432],
+        ].map(([x, y]) => {
+          q.drawImage(art, x - 3, y - 2, 6, 4, 0, 0, 1, 1);
+          const d = q.getImageData(0, 0, 1, 1).data;
+          return `rgb(${d[0]},${d[1]},${d[2]})`;
+        });
+      } catch (e) {}
+    }
+    function drawCat(now, t, dt, prog, ts) {
+      const taken = ts > FALL + FLY,
+        since = ts - FALL - FLY,
+        flare = taken ? Math.min(1, since / 500) * Math.exp(-Math.max(0, since - 500) / 2600) : 0;
+      // the glass: stars that turn, cut by his head
+      g.save();
+      g.beginPath();
+      g.rect(0, 0, 2000, 1120);
+      catPath(g);
+      g.clip('evenodd');
+      g.beginPath();
+      g.ellipse(CAT.glass.cx, CAT.glass.cy, CAT.glass.rx, CAT.glass.ry, 0, 0, 6.283);
+      g.clip();
+      const spin = calm ? 0 : 0.03 + prog * 0.32 + flare * 0.9;
+      for (const s of stars) {
+        s.a += (spin * s.s * dt) / 1000;
+        const x = CAT.glass.cx + Math.cos(s.a) * s.d * CAT.glass.rx,
+          y = CAT.glass.cy + Math.sin(s.a) * s.d * CAT.glass.ry;
+        g.globalAlpha = (0.1 + prog * 0.6 + flare * 0.3) * (calm ? 0.8 : 0.65 + 0.35 * Math.sin(t * s.s + s.p));
+        g.fillStyle = '#ffe9bd';
+        g.beginPath();
+        g.arc(x, y, s.r * (1 + flare), 0, 6.283);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+      if (prog > 0) glow(CAT.to[0], CAT.to[1], 190, prog * 0.16);
+      if (flare > 0.01) {
+        glow(CAT.to[0], CAT.to[1], 330, flare * 0.85, '255,232,186');
+        glow(CAT.to[0], CAT.to[1], 110, flare * 0.8, '255,255,245');
+      }
+      g.restore();
+      if (flare > 0.01) glow(CAT.to[0], CAT.to[1], 620, flare * 0.3, '255,196,120');
+      // his eyes
+      glint *= Math.exp(-dt / 700);
+      const e = 0.05 + prog * 0.16 + glint * 0.42 + flare * 0.35;
+      g.globalCompositeOperation = 'source-over';
+      const b = now - blinkAt,
+        shut = calm || b < 0 ? 0 : b < 90 ? b / 90 : b < 150 ? 1 : 1 - (b - 150) / 170;
+      if (b > 320) blinkAt = now + 3500 + Math.random() * 6000;
+      CAT.eyes.forEach((q, k) => lid(q, clamp01(shut), lidC[k]));
+      const open = S.stage === 'prep' || S.stage === 'return' || taken ? 1 : 0;
+      third += (open - third) * (1 - Math.exp(-dt / (open ? 900 : 420)));
+      lid(CAT.third, 1 - third, lidC[2]);
+      g.globalCompositeOperation = 'lighter';
+      if (shut < 0.3) for (const q of CAT.eyes) glow(q[0], q[1], 46, e, '255,186,70');
+      if (taken) glow(CAT.third[0], CAT.third[1], 80, third * (0.18 + flare * 0.5), '255,214,150');
+      // each letter sends a thread of light to him
+      for (let k = threads.length - 1; k >= 0; k--) {
+        const h = threads[k],
+          u = (now - h.at) / 850;
+        if (u >= 1) {
+          threads.splice(k, 1);
+          glint += (1 - glint) * 0.55;
+          continue;
+        }
+        for (let j = 0; j < 9; j++) {
+          const v = ease(clamp01(u - j * 0.022)),
+            w = 1 - v,
+            x = w * w * h.x + 2 * w * v * h.cx + v * v * CAT.to[0],
+            y = w * w * h.y + 2 * w * v * h.cy + v * v * (CAT.to[1] + 60);
+          glow(x, y, 13 - j, 0.5 * (1 - j / 9) * Math.min(1, u * 6), '255,226,170');
+        }
+      }
+      // the point: it gathers under the cone, then goes round him and into the glass
+      if (ts > 0 && !taken) {
+        const k = clamp01(ts / FALL),
+          f = clamp01((ts - FALL) / FLY),
+          P = v => {
+            const w = 1 - v;
+            return [
+              w * w * 520 + 2 * w * v * 1010 + v * v * CAT.to[0],
+              w * w * 949 + 2 * w * v * 620 + v * v * CAT.to[1],
+            ];
+          };
+        for (let j = f > 0 && !calm ? 16 : 0; j >= 0; j--) {
+          const [x, y] = P(ease(clamp01(f - j * 0.018)));
+          glow(x, y, (26 + k * k * 74) * (1 - j / 22), k * k * (j ? 0.16 : 0.95), '255,236,196');
+          if (!j) glow(x, y, 20 * k, k, '255,255,250');
+        }
+      }
+    }
     function frame(now) {
       const dt = Math.min(50, now - last);
       last = now;
+      voice.tick(now);
+      holo.draw(now);
       const t = now / 1000,
         st = S.stage;
       g.clearRect(0, 0, 2000, 1120);
       g.globalCompositeOperation = 'lighter';
       // light falling from above onto the thrown triangle: five soft shafts that sway very slowly
-      const shaft = st === 'prep' ? 0 : Math.min(1, (now - beamAt) / 3000);
+      const shaft = !holo.up
+        ? 0
+        : Math.min(1, (now - beamAt) / 3000) * (S.sealedAt ? clamp01(1 - (now - S.sealedAt) / FALL) : 1);
       if (shaft > 0)
         for (let k = 0; k < 5; k++) {
           const sw = calm ? 0 : Math.sin(t * 0.06 + k * 1.7) * 60,
@@ -2356,7 +2703,8 @@ body {
       g.globalAlpha = 1;
       // the cat's lamps breathe; brighter as the word wanes, full once it's sealed
       const prog = S.lit / TOTAL,
-        sealed = st === 'sealed' || st === 'close';
+        ts = S.sealedAt ? now - S.sealedAt : 0,
+        sealed = ts > FALL + FLY;
       for (const b of bulbs) {
         const tw = calm ? 0.7 : 0.55 + 0.45 * Math.sin(t * b.s + b.p);
         glow(b.x, b.y, 34 + prog * 20 + (sealed ? 26 : 0), (0.12 + prog * 0.2 + (sealed ? 0.25 : 0)) * tw);
@@ -2364,21 +2712,37 @@ body {
       // the great eye warms with every letter; sealed, it breathes slowly (well under 3 changes a second)
       const ea = (st === 'prep' ? 0.05 : 0.08 + prog * 0.32) + (sealed ? 0.18 + 0.12 * Math.sin(t * 1.1) : 0);
       glow(EYE.cx, EYE.cy, 170 + prog * 40, ea, '255,214,150');
-      // the beam from the OUIJA CAT V1 screen into the dark, as the triangle is thrown out
-      const ba = 1 - (now - beamAt) / 2200;
-      if (ba > 0) {
-        g.globalAlpha = ba * 0.5;
-        const gr = g.createLinearGradient(SCR.x, 0, 180, 0);
-        gr.addColorStop(0, 'rgba(255,220,150,.9)');
-        gr.addColorStop(1, 'rgba(255,190,110,0)');
+      drawCat(now, t, dt, prog, ts);
+      // the light that carries it: a strong throw at first, then a steady fan from the V1 screen to every ring
+      if (holo.up && ts < FALL) {
+        const first = Math.max(0, 1 - (now - beamAt) / 2200),
+          left = 1 - clamp01(ts / FALL),
+          a = (0.07 + first * 0.34) * holo.up * left,
+          x0 = SCR.x + 4,
+          top = holo.ring(0, now),
+          tip = holo.ring(N - 1, now);
+        const gr = g.createLinearGradient(x0, 0, 60, 0);
+        gr.addColorStop(0, `rgba(255,222,158,${a * 1.5})`);
+        gr.addColorStop(1, `rgba(255,190,110,${a * 0.25})`);
         g.fillStyle = gr;
         g.beginPath();
-        g.moveTo(SCR.x + 6, SCR.y + 20);
-        g.lineTo(SCR.x + 6, SCR.y + SCR.h - 20);
-        g.lineTo(TRI.x0 + 418, TRI.y0 + 900);
-        g.lineTo(TRI.x0 - 40, TRI.y0 - 30);
+        g.moveTo(x0, SCR.y + 60);
+        g.lineTo(x0, SCR.y + SCR.h - 60);
+        g.lineTo(tip.cx, tip.y + 40);
+        g.lineTo(top.cx - top.R * 0.9, top.y - 40);
         g.closePath();
         g.fill();
+        g.strokeStyle = '#ffd89a';
+        g.lineWidth = 1.2;
+        for (let r = 0; r < N; r++) {
+          const q = holo.ring(r, now),
+            m = holo.at(q, 1.2);
+          g.globalAlpha = left * holo.up * (S.lit && r <= S.r ? 0.2 : 0.07);
+          g.beginPath();
+          g.moveTo(x0, SCR.y + 70 + r * 11);
+          g.lineTo(m.x, m.y + 30);
+          g.stroke();
+        }
         g.globalAlpha = 1;
       }
       for (let k = sparks.length - 1; k >= 0; k--) {
@@ -2419,7 +2783,7 @@ body {
       }
       // once sealed, the risen stars join into a faint constellation
       if (sealed && risen.length > 1) {
-        g.globalAlpha = Math.min(0.25, (now - S.sealedAt) / 20000);
+        g.globalAlpha = Math.min(0.25, (ts - FALL - FLY) / 16000);
         g.strokeStyle = '#ffdca0';
         g.lineWidth = 0.9;
         g.beginPath();
@@ -2437,13 +2801,146 @@ body {
     return {
       burst,
       rise,
+      sampleLids,
+      thread: (x, y) => {
+        if (threads.length < 24)
+          threads.push({ x, y, cx: (x + CAT.to[0]) / 2 + 90, cy: Math.min(y, CAT.to[1]) - 60, at: performance.now() });
+      },
       beam: () => {
         beamAt = performance.now();
       },
       clearRisen: () => {
         risen.length = 0;
+        threads.length = 0;
       },
     };
+  })();
+
+  /* ================= SAY IT ALOUD: the line writes itself while your voice is going, then waits for a breath. It hears how
+   loud the room is, not which word; nothing is recorded or sent. Typing works the whole time ================= */
+  const voice = (() => {
+    const V = {
+      on: false,
+      stream: null,
+      an: null,
+      buf: null,
+      floor: 0.004,
+      run: 0,
+      gap: 999,
+      acc: 0,
+      breath: false,
+      shown: 0,
+      fake: null,
+    };
+    const mark = () => {
+      for (const id of ['micBtn', 'micBtn2']) $(id).setAttribute('aria-pressed', String(V.on));
+      $('micBtn2').textContent = V.on ? 'Listening. Turn it off' : 'Say it instead of typing';
+      AU.duck = V.on ? 0.45 : 1; // the speakers come down so the bells don't write the line themselves
+      if (AU.c) AU.master.gain.setTargetAtTime(level(), AU.c.currentTime, 0.2);
+    };
+    function prompt() {
+      if (!V.on || S.stage !== 'write') return;
+      $('spokenWord').textContent = ROWS[S.r];
+      $('spokenWord').style.fontSize = Math.max(22, 50 - S.r * 2.6) + 'px';
+      $('spokenHint').textContent = S.r ? 'now this one, a little softer' : 'say it aloud';
+      $('spoken').style.opacity = 1;
+    }
+    async function start() {
+      if (V.on) return;
+      if (S.stage !== 'prep' && S.stage !== 'write')
+        return say('This one is sealed. Start a fresh sheet, then say it.', 3400);
+      const c = audio();
+      if (V.fake == null) {
+        if (!navigator.mediaDevices?.getUserMedia) return say('No microphone here. Type it instead.', 3400);
+        let st;
+        try {
+          st = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
+          });
+        } catch (e) {
+          say(
+            e.name === 'NotAllowedError'
+              ? 'The microphone was refused. Allow it for this page and try again, or type it.'
+              : 'No microphone here. Type it instead.',
+            4600
+          );
+          return;
+        }
+        if (two.on() || document.hidden || V.on) return st.getTracks().forEach(t => t.stop());
+        V.stream = st;
+        const hp = c.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 90;
+        const lp = c.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 3000;
+        V.src = c.createMediaStreamSource(st);
+        V.an = c.createAnalyser();
+        V.an.fftSize = 1024;
+        V.buf = new Float32Array(1024);
+        V.src.connect(hp).connect(lp).connect(V.an);
+      }
+      Object.assign(V, { on: true, floor: 0.004, run: 0, gap: 999, acc: 0, breath: false, shown: 0 });
+      mark();
+      say('Say the line out loud. It writes while your voice is going, then waits for you to breathe.', 5200);
+      if (S.stage === 'write') prompt();
+    }
+    function stop() {
+      if (!V.on) return;
+      V.on = false;
+      V.stream?.getTracks().forEach(t => t.stop());
+      V.src?.disconnect();
+      V.stream = V.src = V.an = null;
+      holo.level(0);
+      mark();
+    }
+    let was = 0;
+    function tick(now) {
+      const dt = Math.min(250, now - was); // its own clock, so a slow machine still writes at speaking speed
+      was = now;
+      if (!V.on || S.stage !== 'write' || holo.up < 1) return;
+      let rms = V.fake || 0;
+      if (V.an) {
+        V.an.getFloatTimeDomainData(V.buf);
+        let s = 0;
+        for (const x of V.buf) s += x * x;
+        rms = Math.sqrt(s / V.buf.length);
+      }
+      const need = Math.max(V.floor * 2.6, 0.011 - S.r * 0.0006); // softer lines are heard more easily
+      V.floor += (rms - V.floor) * (1 - Math.exp(-dt / (rms < V.floor ? 80 : 9000)));
+      if (rms > need) {
+        V.run += dt;
+        V.gap = 0;
+      } else {
+        V.gap += dt;
+        if (V.gap > 180) V.run = 0;
+      }
+      V.shown += (Math.min(1, rms / (need * 5)) - V.shown) * (1 - Math.exp(-dt / 160));
+      holo.level(V.shown);
+      if (V.breath) {
+        if (V.gap > 320) {
+          V.breath = false;
+          prompt();
+        }
+        return;
+      }
+      if (V.run < 100 || V.gap > 180) return;
+      V.acc += dt;
+      while (V.acc >= 92 && S.stage === 'write') {
+        V.acc -= 92;
+        const r = S.r;
+        type(ROWS[r][S.i], true);
+        if (S.r !== r || S.stage !== 'write' || S.i >= ROWS[S.r].length) {
+          V.breath = true;
+          V.acc = 0;
+          break;
+        }
+      }
+    }
+    addEventListener('visibilitychange', () => document.hidden && V.fake == null && stop());
+    addEventListener('pagehide', stop);
+    addEventListener('vs-power', e => !e.detail?.on && stop());
+    return { start, stop, tick, prompt, V, toggle: () => (V.on ? stop() : start()) };
   })();
 
   /* ================= HOT SPOTS ================= */
@@ -2464,7 +2961,10 @@ body {
     },
     drone: () => {
       S.droneOn = !S.droneOn;
-      if (S.stage === 'write' || S.stage === 'sealed' || S.stage === 'close') drone(S.droneOn);
+      if (S.stage === 'write' || S.stage === 'sealed' || S.stage === 'close') {
+        drone(S.droneOn);
+        if (S.droneOn && S.stage === 'write') for (let r = 0; r < S.r; r++) layer(r);
+      }
       audio();
       bell(BASE / 2, 0.25);
       say(S.droneOn ? 'The low hum is back.' : 'The low hum is hushed.', 2200);
@@ -3110,7 +3610,9 @@ body {
       $('sysBtn').setAttribute('aria-pressed', String(on));
       $('sysBtn').textContent = on ? 'System I' : 'System II';
       $('keepBtn').textContent = on ? 'Keep the square' : 'Keep the amulet';
+      $('micBtn').hidden = on;
       if (on) {
+        voice.stop();
         fit2();
         screen();
         hint();
@@ -3237,6 +3739,7 @@ body {
       3000
     );
   }
+  $('micBtn').onclick = $('micBtn2').onclick = () => voice.toggle();
   $('loreBtn').onclick = () => toggleDrawer();
   $('drawerX').onclick = () => toggleDrawer(false);
   $('guideBtn').onclick = toggleGuide;
@@ -3262,19 +3765,24 @@ body {
   hsPulse(true);
   const ready = () => {
     healPlates();
+    holo.makeSprites();
+    fx.sampleLids();
     sampleNavy();
     drawLEDs();
   };
   (art.complete ? Promise.resolve() : new Promise(r => art.addEventListener('load', r, { once: true })))
     .then(() => (document.fonts ? document.fonts.ready : null))
     .then(ready);
-  if (/[?&]debug\b/.test(location.search)) window.__sys = { S, type, seal, reset, closeRite, drawLEDs };
+  if (/[?&]debug\b/.test(location.search))
+    window.__sys = { S, type, seal, reset, closeRite, drawLEDs, voice, AU, holo };
 })();
 </script>
 <script id="vs-chrome">
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's
    sound obeys (window.VS_VOLUME, event 'vs-volume', remembered), gold sparks that follow the cursor and burst on a
    click, and a dissolve between rooms. Costs nothing when idle: the spark canvas only draws while sparks are alive.
+   A page can stand alone, <body data-solo="cupid.html"> (the room it is; tools/build-home.py makes dist/home/snake/ that
+   way): no Rooms tabs or menu, no doors to other rooms, its own name in the bar, and on a phone a Menu of its own buttons.
    Its API is documented in one place, the VS namespace at the bottom of this file (VS.lore, VS.purr, VS.pet, VS.say ...);
    web/shared/kit.js starts that namespace with the helpers rooms need before chrome.js loads (VS.sayer, VS.LED_FONT). */
 (function () {
@@ -3449,7 +3957,8 @@ body {
     ['numogram.html', 'Numogram', '⌬', 'The decimal labyrinth. Ten zones, one planchette.'],
   ];
   window.VS_ROOMS = ROOMS; // the Templum's floating doors read this, so a new room shows up there too
-  const page = (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
+  const solo = (document.body && document.body.dataset.solo) || ''; // a page on its own, outside the house
+  const page = solo || (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
   const here =
     {
       'pairs.html': 'tarot.html',
@@ -3642,6 +4151,9 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-going i { font-style: normal; font-size: 30px; color: #f0c76a; text-shadow: 0 0 18px rgba(240,190,90,.7); animation: vsGo 1.6s ease-in-out infinite; }
 .vs-going.on { opacity: 1; }
 @keyframes vsGo { 50% { opacity: .45; transform: scale(.92); } }
+body[data-solo] .bar .vs-vol { margin-left: auto; }
+@media (min-width: 761px) and (max-width: 843px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
+@media (min-width: 1000px) { body[data-solo] .bar h1 { display: block !important; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 @media (max-width: 760px) { .bar .vs-rooms { display: none !important; } .bar .vs-menu { display: inline-flex; } .bar .vs-menu .vs-here span { display: none; } .bar .vs-vol { margin-left: auto; } }
 /* power: every room switches off and on from the bar */
 .bar .vs-pow { display: inline-flex !important; align-items: center; gap: 7px; flex: none; font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase; color: rgba(238,228,203,.7) !important; background: none !important; border: 0 !important; padding: 6px 6px !important; cursor: pointer; white-space: nowrap; }
@@ -3774,6 +4286,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         const h = a.getAttribute('href') || '';
         if (ROOMS.some(([r]) => r === h || (r === './' && (h === './' || h === 'index.html')))) a.remove();
       });
+    }
+    if (bar && !solo) {
       const nav = document.createElement('nav');
       nav.className = 'vs-rooms';
       nav.setAttribute('aria-label', 'Rooms');
@@ -3792,7 +4306,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!document.body.dataset.novol) {
       const l = document.createElement('label');
       l.className = 'vs-vol' + (bar ? '' : ' float');
-      l.title = 'Volume (every room)';
+      l.title = solo ? 'Volume' : 'Volume (every room)';
       l.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="vs-roll"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" step="1" aria-label="Volume"></span>`;
       const inp = l.querySelector('input'),
         cv = l.querySelector('canvas'),
@@ -4048,7 +4562,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
     // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
     try {
-      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
@@ -4073,7 +4587,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7.05 6.05a7.5 7.5 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const veil = document.createElement('div');
     veil.className = 'vs-offveil';
-    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the room.</button>`;
+    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the ${solo ? 'game' : 'room'}.</button>`;
     document.body.append(veil);
     let btn = null;
     if (bar) {
@@ -4081,7 +4595,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       btn.type = 'button';
       btn.className = 'vs-pow';
       btn.innerHTML = '<i aria-hidden="true"></i>Power';
-      btn.title = 'Switch this room off and on';
+      btn.title = `Switch this ${solo ? 'game' : 'room'} off and on`;
       btn.setAttribute('aria-pressed', 'true');
       const v = bar.querySelector('.vs-vol');
       v ? v.before(btn) : bar.append(btn);
@@ -4092,7 +4606,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       document.body.classList.toggle('vs-off', !on);
       if (btn) {
         btn.setAttribute('aria-pressed', String(on));
-        btn.title = on ? 'Switch this room off' : 'Switch this room on';
+        btn.title = `Switch this ${solo ? 'game' : 'room'} ${on ? 'off' : 'on'}`;
       }
       dispatchEvent(new CustomEvent('vs-power', { detail: { on } }));
       if (!on) {
@@ -4390,6 +4904,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   }
 
   /* ---------- the phone menu ---------- */
+  // (a page on its own has no rooms to list: there it is a Menu button on phones only, holding just the page's own buttons)
   function menu(bar) {
     const cur = ROOMS.find(([h]) => h === here) || ROOMS[0];
     const btn = document.createElement('button');
@@ -4397,16 +4912,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     btn.className = 'vs-menu';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`;
-    btn.title = 'All the rooms';
-    btn.setAttribute('aria-label', `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
+    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${solo ? 'Menu' : `Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`}`;
+    btn.title = solo ? 'Menu' : 'All the rooms';
+    btn.setAttribute('aria-label', solo ? 'Menu' : `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
     bar.prepend(btn);
     const sh = document.createElement('div');
     sh.className = 'vs-sheet';
     sh.hidden = true;
     sh.setAttribute('role', 'dialog');
     sh.setAttribute('aria-modal', 'true');
-    sh.setAttribute('aria-label', 'Rooms');
+    sh.setAttribute('aria-label', solo ? 'Menu' : 'Rooms');
     // the rooms in families (a room not listed yet lands in More, so a new page always shows up)
     const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Templum's wings read them too)
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
@@ -4415,8 +4930,11 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const tile = ([h, n, g, d]) =>
       `<a class="vs-room" href="${h}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
     const byHref = Object.fromEntries(ROOMS.map(r => [r[0], r]));
-    sh.innerHTML =
-      `<div class="vs-sh-top"><h2>Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small></h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>` +
+    const top = h =>
+        `<div class="vs-sh-top"><h2>${h}</h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>`,
+      own = '<div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>';
+    const all = () =>
+      top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
       `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
       FAMS.map(([name, hs]) => {
         const rs = hs.map(h => byHref[h]).filter(Boolean);
@@ -4424,12 +4942,13 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
           ? `<section><h3>${name}</h3><div class="vs-sh-rooms">${rs.map(tile).join('')}</div></section>`
           : '';
       }).join('') +
-      `</div></nav><h2 class="vs-sh-th">This room</h2><div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>`;
+      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
+    sh.innerHTML = solo ? top(`Menu<small>${cur[1]}</small>`) + own : all();
     document.body.append(sh);
     const tools = sh.querySelector('.vs-sh-tools');
     // the tools heading hides itself when the room has no buttons of its own
     const syncHead = () => {
-      sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
+      if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
     };
     const phone = matchMedia('(max-width: 760px)');
     const open = () => {
@@ -4499,7 +5018,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       },
       true
     );
-    tools.addEventListener('click', () => setTimeout(close, 0)); // a tool does its job, then the sheet gets out of the way
+    // a tool does its job, then the sheet gets out of the way (on the way down: Music keeps its click to itself)
+    tools.addEventListener('click', () => setTimeout(close, 0), true);
     addEventListener(
       'keydown',
       e => {
@@ -4536,6 +5056,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // the room names show in the bar when they all fit; when they don't, the ROOMS button takes their place
     const nav = bar.querySelector('.vs-rooms');
     const fit = () => {
+      if (solo) return;
       if (phone.matches || !nav) {
         bar.classList.add('vs-tight');
         return;
@@ -4582,7 +5103,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     };
     let seen = true;
     try {
-      seen = !!localStorage.getItem('vs-rooms-hint');
+      seen = !!solo || !!localStorage.getItem('vs-rooms-hint');
     } catch (e) {}
     if (!seen)
       hint.t = setTimeout(() => {
@@ -4707,7 +5228,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!c || !lvol()) return;
     if (!LX.purrTried) {
       LX.purrTried = true;
-      for (const f of ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
+      // (a page on its own doesn't carry his recordings: there it is the synth purr)
+      for (const f of solo ? [] : ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
         try {
           const r = await fetch('cat/' + f);
           if (!r.ok) continue;
@@ -4867,7 +5389,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       if (typed.endsWith(w)) {
         typed = '';
         if (window.VS_NOPAW && window.VS_NOPAW()) return;
-        if (w === 'sator' && /systems\.html$/.test(location.pathname)) return; // there it's the rite itself
+        if (w === 'sator' && (solo || /systems\.html$/.test(location.pathname))) return; // there it's the rite itself
         if (w === 'purr') {
           window.VS_PURR(4, 0.5);
           window.VS_SAY('Fine. Since you asked nicely.', 3200);
@@ -5128,10 +5650,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
    It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting, and on any other page it fades out
    the moment something else makes sound (a room's Play, a film, his drone, the Parlour's keys) and fades back in when that
    sound stops. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
+   A page can name the songs it opens with, <body data-songs="hey-snake phi">: they play first, the rest follow in the
+   usual order, and arriving there starts its first song (a reload carries on). <body data-fxover> keeps the music
+   playing under that page's own effects; power off and films still rest it. (The Game of the Snake uses both.)
    Built onto every page after chrome.js by tools/build-home.py (inside <script id="vs-chrome">).
    The songs: web-size MP3s in web/home/songs/ (made from her WAVs with ffmpeg, 128k). To change them, edit SONGS. */
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
+  // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
     ['hey-cinematics', 'HEY (CINEMATICS)'],
@@ -5144,6 +5671,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
+    ['poison-rain', 'POISON RAIN', 'named'],
+    ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
   const MUSIC_ROOMS = [
@@ -5160,6 +5689,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   ];
   if (window.__vsMusic || !window.Audio || !SONGS.length) return;
   const page = location.pathname.split('/').pop() || 'index.html';
+  const where = location.pathname.replace(/index\.html$/, ''); // the whole path: a game in its own folder isn't the Templum
+  const flags = (document.body && document.body.dataset) || {};
+  // the play order here, as places in SONGS: the page's opening songs, then everything else as usual
+  const opening = (flags.songs || '')
+    .split(/\s+/)
+    .map(f => SONGS.findIndex(s => s[0] === f))
+    .filter(n => n >= 0);
+  const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
+  const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
+  const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
     FADE_IN = 2.4; // seconds
@@ -5177,11 +5716,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
   };
+  // a page with its own opening songs begins with them, unless this same page saved the place (a reload)
+  if (opening.length && s0.p !== where) {
+    st.i = opening[0];
+    st.t = 0;
+  }
   const save = () => {
     try {
       // the place in the song: the player's own once it has loaded and found its place, else where this page picked it up
       const t = a.readyState >= 1 && !pending ? a.currentTime : st.t;
-      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t }));
+      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where }));
     } catch (e) {}
   };
 
@@ -5214,7 +5758,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     paint();
   };
   a.addEventListener('ended', () => {
-    cue(st.i + 1);
+    cue(after(st.i));
     save();
     if (level > 0) play();
   });
@@ -5222,7 +5766,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // a missing file: step on to the next song rather than going quiet for good
     if (!a.src) return;
     setTimeout(() => {
-      cue(st.i + 1);
+      cue(after(st.i));
       if (level > 0) play();
     }, 1500);
   });
@@ -5309,7 +5853,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const TICK = 0.12;
   let pageSound = false;
   const tick = () => {
-    const live = webLevel() > 0.004; // about -48 dB: a real sound, not a denormal or a faded tail
+    // about -48 dB: a real sound, not a denormal or a faded tail
+    const live = flags.fxover == null && webLevel() > 0.004;
     loudFor = live ? loudFor + TICK : 0;
     quietFor = live ? 0 : quietFor + TICK;
     // Web Audio counts after half a second of sound (a click or a single chime doesn't send the music away),
@@ -5408,7 +5953,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const on = st.on && (!MUSIC_ROOMS.includes(page) || force);
     pp.textContent = on ? '❚❚ Pause' : '▶ Play';
     pp.setAttribute('aria-label', on ? 'Pause the music' : 'Play the music');
-    pop.querySelectorAll('li button').forEach((b, n) => b.setAttribute('aria-current', String(n === st.i)));
+    pop.querySelectorAll('li button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.n === st.i)));
   }
   function mount() {
     if (btn) return;
@@ -5437,7 +5982,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<div class="row"><button type="button" class="pp" aria-label="Play the music"></button><button type="button" class="nx" aria-label="Next song">⏭</button>' +
       '<input type="range" min="0" max="100" step="1" aria-label="Music volume"></div>' +
       '<ol>' +
-      SONGS.map(([, t], n) => `<li><button type="button" data-n="${n}">${t}</button></li>`).join('') +
+      ORDER.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
       '</ol>';
     document.body.append(pop);
     const vol = pop.querySelector('input');
@@ -5477,7 +6022,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       save();
       go();
     };
-    pop.querySelector('.nx').addEventListener('click', () => pick(st.i + 1));
+    pop.querySelector('.nx').addEventListener('click', () => pick(after(st.i)));
     pop.querySelectorAll('li button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n)));
     const place = () => {
       const r = btn.getBoundingClientRect();
@@ -5485,7 +6030,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.right - w)) + 'px';
       if (r.top > innerHeight / 2) {
         pop.style.top = '';
-        pop.style.bottom = innerHeight - r.top + 8 + 'px';
+        // (on a phone the button can sit below the fold of the Rooms list: the panel still opens on the screen)
+        pop.style.bottom = Math.max(10, innerHeight - r.top + 8) + 'px';
       } else {
         pop.style.bottom = '';
         pop.style.top = r.bottom + 8 + 'px';
