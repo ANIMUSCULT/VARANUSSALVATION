@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-hB4vEKzkh5vMFmGtP/6GGTFN/k2IS//UlKGxhnJfeSQ=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-qf+1zsxrZI+Qn/WGu0zsKcyUXT7f7/nwdvpM793m7iI=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -165,6 +165,21 @@ select {
   width: 1277px;
   height: 782px;
   display: block;
+}
+/* the light that moves over a board: black adds nothing, so only the light shows */
+#glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1277px;
+  height: 782px;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#glow.on {
+  opacity: 1;
 }
 #world svg {
   overflow: visible;
@@ -1944,9 +1959,11 @@ select {
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
     // the snake's eyes go red and a gold Cupid runs across, dropping hearts
     { src: 'cupid-film-eyes.mp4', at: '0% 0', phone: '12% 0' },
+    // the Stars board: the oil flows, the stars drift, and a Cupid flies round it
+    { src: 'cupid-film-stars.mp4', at: '50% 0', phone: '11% 0' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
-  // three more that take the whole screen (see wake()). A phone held upright shows only a quarter of the picture's width, so
+  // the rest take the whole screen (see wake()). A phone held upright shows only a quarter of the picture's width, so
   // there the view slides along; see: time, then where to look (%). card: when the winner's card opens on it (ms)
   const REELS = {
     // the snake yawns, then a gold Cupid flies by: when somebody wins, turn about with the next one
@@ -1961,6 +1978,12 @@ select {
       src: 'cupid-film-petals.mp4',
       card: 10000,
       see: [0, 5, 1.2, 5, 3.2, 0, 5.4, 0, 6, 6, 6.5, 19, 7, 28, 7.5, 42, 8, 53, 8.6, 62, 12.5, 60],
+    },
+    // on the Stars board: the garden lights up, a moon comes out, and Cupid flies over with a trail of stars
+    moon: {
+      src: 'cupid-film-moon.mp4',
+      card: 9500,
+      see: [0, 50, 1.6, 50, 3.2, 5, 4, 14, 5, 23, 6, 30, 7, 41, 8, 54, 9, 61, 10, 69, 11, 74, 12, 84, 13, 100, 15, 100],
     },
     // the cat and the snake have tea, fight over it, make it up and go to sleep: when the Snake wins (he gets the crown),
     // and when nobody has touched the game for a while
@@ -2185,10 +2208,10 @@ select {
     token = 0, // a new game makes every older animation give up
     skin = 'garden',
     // the boards, all the owner's, with every space in the same place (tools/cupid-board). flat: a whole printed sheet, seen to
-    // its edges; dark: on a black table
+    // its edges; dark: on a black table; glow: light that moves over it (see shine())
     BOARDS = {
       garden: { name: 'Garden', src: 'cupid-board.webp' },
-      stars: { name: 'Stars', src: 'cupid-board-stars.webp', flat: true, dark: true },
+      stars: { name: 'Stars', src: 'cupid-board-stars.webp', flat: true, dark: true, glow: 'cupid-glow-stars.mp4' },
       oil: { name: 'Rainbow', src: 'cupid-board-oil.webp', flat: true, dark: true },
       pearl: { name: 'Pearl', src: 'cupid-board-pearl.webp', flat: true, dark: true },
       paper: { name: 'Paper', src: 'cupid-board-paper.webp', flat: true },
@@ -3984,7 +4007,9 @@ select {
     if (!fxRun) fxRun = requestAnimationFrame(fxStep);
     return wait((1000 * (x + s * 0.11)) / v); // his bow is just over the piece
   }
-  const prize = seat => (seat.kind === 'snake' ? 'tea' : pref('prize') === 'petals' ? 'garden' : 'petals'); // the winner's film
+  // the winner's film
+  const prize = seat =>
+    seat.kind === 'snake' ? 'tea' : skin === 'stars' ? 'moon' : pref('prize') === 'petals' ? 'garden' : 'petals';
   function fetchReel(name) {
     const r = REELS[name];
     if (r.v || CALM) return;
@@ -4099,7 +4124,7 @@ select {
       }
       $('wake').classList.add('on');
       $('wake').onclick = card; // in a hurry: touch it and the card comes
-      if (film !== 'tea') pref('prize', film);
+      if (film === 'petals' || film === 'garden') pref('prize', film); // those two take turns
       wait(REELS[film].card).then(card);
     });
   }
@@ -4193,6 +4218,40 @@ select {
     $('pub').setAttribute('y', skin === 'pearl' ? 1511 : 1520);
     $('life').style.display = skin === 'garden' ? '' : 'none';
     fit();
+    shine();
+  }
+  /* a board with a glow is alive: the oil runs round it, stars drift by, and light passes over the spaces. It is only the moving
+     light out of the owner's film of that board (tools/cupid-board/glow.py), laid over the sharp picture and under the numbers.
+     It rests while something else has the screen */
+  let glow = null;
+  function shine() {
+    const src = !CALM && BOARDS[skin].glow;
+    if (glow && glow.getAttribute('src') !== src) {
+      glow.removeAttribute('src');
+      glow.load(); // lets go of the film now, not when the browser gets round to it
+      glow.remove();
+      glow = null;
+    }
+    if (!src || !$('title').hidden || off() || $('wake').classList.contains('on')) return glow && glow.pause();
+    if (!glow) {
+      glow = Object.assign(document.createElement('video'), {
+        id: 'glow',
+        muted: true,
+        playsInline: true,
+        loop: true,
+        src,
+      });
+      glow.setAttribute('aria-hidden', 'true');
+      glow.onplaying = e => e.target.classList.add('on');
+      $('pic').after(glow);
+    }
+    glow.play().catch(() => {}); // a phone saving its battery: the board stays as it is until a touch (below)
+  }
+  if (!CALM) {
+    const seen = new MutationObserver(shine);
+    seen.observe($('title'), { attributes: true, attributeFilter: ['hidden'] });
+    seen.observe($('wake'), { attributes: true, attributeFilter: ['class'] });
+    addEventListener('pointerup', () => glow && glow.paused && shine());
   }
   function openBoards() {
     $('book').setAttribute('aria-label', 'Pick a board');
@@ -4234,6 +4293,7 @@ select {
     if (sounds) SFX.coin();
   };
   addEventListener('vs-power', e => {
+    setTimeout(shine); // once the page is marked off, or on again
     if (!AC) return;
     e.detail.on ? AC.resume() : AC.suspend();
   });
