@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jfs7DwGwcuiiyUJfvjrkLU94SSdBAIj5mXGdUJb6qbY=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-zHjOO8552Lzq6aB3JTBBmb2q/4hZw2WD/5ouWeDHRoY=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-jfs7DwGwcuiiyUJfvjrkLU94SSdBAIj5mXGdUJb6qbY=' 'sha256-kbAI1hib1aXDHorkHANtWnNntK1tpVTUStxdzccawxg=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -848,6 +848,37 @@ figcaption {
 #chairs .none {
   opacity: 0.55;
 }
+#two p {
+  margin: 8px 0 14px;
+}
+#two .go {
+  margin-top: 12px;
+}
+#tCat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+#tCat input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--rose, #a8324f);
+}
+#tLink {
+  font-size: 15px;
+  text-align: center;
+}
+#gone {
+  margin: 0 0 10px;
+}
+#gone p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.2;
+}
 input[type='text'],
 select {
   width: 100%;
@@ -1205,6 +1236,7 @@ select {
   <section id="right" class="enamel" aria-label="The dice">
     <div id="dice" role="img" aria-label="Two dice"></div>
     <p id="msg"></p>
+    <div id="gone" role="status" hidden><p></p><button type="button" class="lite">Throw for them</button></div>
     <button type="button" class="go" id="go">Throw the dice</button>
     <div id="tools"><button type="button" class="lite" id="bZoom" aria-pressed="false">Zoom in</button><button type="button" class="lite" id="bRead" hidden>My answer</button></div>
   </section>
@@ -1220,12 +1252,22 @@ select {
       <p>A real gambling game from about 1810. Race the cat round a snake. Whoever lands on 63 first takes everybody’s gold.</p>
       <button type="button" class="go" id="mResume" hidden>Carry on</button>
       <div class="row" style="margin-top: 22px"><button type="button" class="go" id="mPlay">Play</button></div>
-      <div class="row"><button type="button" class="lite" id="mAsk">Ask it about love</button><button type="button" class="lite" id="mBook">How to play</button></div>
+      <div class="row"><button type="button" class="lite" id="mTwo">Two phones</button><button type="button" class="lite" id="mAsk">Ask it about love</button><button type="button" class="lite" id="mBook">How to play</button></div>
     </div>
     <form id="setup" hidden>
-      <p>Two to six players, all on this screen.</p>
+      <p>Two to six players, all on this screen. For a friend on their own phone, go back and press Two phones.</p>
       <div id="chairs"></div>
       <button class="go">Begin</button>
+      <div class="row"><button type="button" class="lite" data-menu>Back</button></div>
+    </form>
+    <form id="two" hidden>
+      <p id="tSay"></p>
+      <div id="tWho"><label class="sr" for="tName">Your name</label><input type="text" id="tName" maxlength="14" autocomplete="off" placeholder="Your name">
+        <label id="tCat"><input type="checkbox" checked> Ouija Cat plays too</label>
+        <button class="go" id="tGo">Make the link</button></div>
+      <div id="tSend" hidden><label class="sr" for="tLink">The link</label><input type="text" id="tLink" readonly>
+        <button type="button" class="go" id="tCopy">Copy the link</button></div>
+      <p id="tWait" role="status" hidden></p>
       <div class="row"><button type="button" class="lite" data-menu>Back</button></div>
     </form>
     <form id="ask" hidden>
@@ -1411,10 +1453,407 @@ select {
 })();
 
 </script>
+<script id="vs-cupidlink">
+/* One game of the Snake on two phones: who may throw, and how the two stay in step. No network and no drawing in here
+   (web/home/cupid.html carries the letters and plays the moves).
+   The rules are fixed once the dice are down, so all the phones share is the list of throws; each works out the rest with
+   CupidEngine. Letters may be lost, repeated or come in any order: every hello carries the sender's whole list, the longer
+   one wins, and if the two disagree the host's stands.
+     const l = CupidLink.create({ engine, host, me, name, send, change, full, cat, saved });
+     l.hello() now and then; l.hear(letter) for each one that comes; l.roll(a, b) to throw; l.mine() → may this phone throw? */
+(function () {
+  'use strict';
+  const root = typeof window !== 'undefined' ? window : globalThis;
+  const KINDS = ['you', 'cat', 'snake'],
+    LONGEST = 2000; // throws: far more than any game takes
+  const clean = (name, n) => {
+    const s = String(name ?? '')
+      .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+      .trim()
+      .slice(0, 14)
+      .trim();
+    return !s || /^you$/i.test(s) ? 'Player ' + n : s; // "You" is whoever holds the phone
+  };
+  const die = n => Number.isInteger(n) && n >= 1 && n <= 6;
+  const same = (x, y) => x[0] === y[0] && x[1] === y[1];
+
+  function create(o) {
+    const E = o.engine,
+      was = o.saved,
+      host = was ? was.host : !!o.host,
+      me = was ? was.me : o.me,
+      tell = what => o.change && o.change(what);
+    let game = null, // { no, id, first, seats: [{ name, kind, piece, by: 'h' | 'g' }], rolls: [[a, b]…] }
+      g = null, // the board after all of game.rolls
+      friend = was && was.friend ? { ...was.friend, here: false } : null,
+      covering = false;
+    const name = clean(was ? was.name : o.name, host ? 1 : 2),
+      cat = was ? was.cat : o.cat !== false;
+    const send = (k, v) => o.send({ k, v, from: me });
+
+    // the board a list of throws leads to, or null if it can't be one
+    function replay(t) {
+      const b = E.create(
+        t.seats.map(s => ({ ...s })),
+        { first: t.first }
+      );
+      for (const r of t.rolls) {
+        if (b.winner != null) return null;
+        E.throwDice(b, r[0], r[1]);
+      }
+      return b;
+    }
+    // a table that came by post, taken apart and put together again so that only what we expect gets in
+    function read(v) {
+      if (!v || typeof v !== 'object' || !Number.isInteger(v.no) || typeof v.id !== 'string' || v.id.length > 40)
+        return null;
+      if (!Array.isArray(v.seats) || v.seats.length < 2 || v.seats.length > 6) return null;
+      if (
+        !v.seats.every(
+          s =>
+            s &&
+            KINDS.includes(s.kind) &&
+            /^[hg]$/.test(s.by) &&
+            Number.isInteger(s.piece) &&
+            s.piece >= 0 &&
+            s.piece < 6
+        )
+      )
+        return null;
+      if (!Number.isInteger(v.first) || !v.seats[v.first]) return null;
+      const rolls = readRolls(v.rolls);
+      if (!rolls) return null;
+      const seats = v.seats.map((s, i) => ({ name: clean(s.name, i + 1), kind: s.kind, piece: s.piece, by: s.by }));
+      const t = { no: v.no, id: v.id, first: v.first, seats, rolls };
+      return replay(t) && t;
+    }
+    const readRolls = r =>
+      Array.isArray(r) &&
+      r.length <= LONGEST &&
+      r.every(x => Array.isArray(x) && x.length === 2 && die(x[0]) && die(x[1]))
+        ? r.map(x => [x[0], x[1]])
+        : null;
+    const take = (t, what) => {
+      game = t;
+      g = replay(t);
+      tell(what);
+    };
+    if (was && was.game) {
+      game = read(was.game);
+      g = game && replay(game);
+    }
+
+    const post = () => send('game', { host, ...game });
+    const hello = () => send('hi', { host, name, no: game && game.no, id: game && game.id, rolls: game && game.rolls });
+
+    function start() {
+      const seats = [
+        { name, kind: 'you', piece: 0, by: 'h' },
+        { name: friend.name, kind: 'you', piece: 1, by: 'g' },
+      ];
+      if (cat) seats.push({ name: 'Ouija Cat', kind: 'cat', piece: 2, by: 'h' });
+      const no = game ? game.no + 1 : 1;
+      take({ no, id: me + ':' + no, first: Math.floor(Math.random() * seats.length), seats, rolls: [] }, 'game');
+      post();
+    }
+
+    // their list of throws beside mine, for the same game
+    function compare(rolls) {
+      const mine = game.rolls,
+        n = Math.min(mine.length, rolls.length);
+      for (let i = 0; i < n; i++)
+        if (!same(mine[i], rolls[i])) return host ? post() : take({ ...game, rolls }, 'rolls'); // both threw while apart
+      if (rolls.length < mine.length) return post();
+      if (rolls.length > mine.length && replay({ ...game, rolls })) take({ ...game, rolls }, 'rolls');
+    }
+
+    const seen = m => {
+      const back = !friend || !friend.here;
+      friend = { id: m.from, name: friend ? friend.name : '', here: true };
+      covering = false;
+      return back;
+    };
+    const HEAR = {
+      hi(m, v) {
+        if (!!v.host === host) return; // two hosts or two guests have nothing to say to each other
+        if (friend && friend.id !== m.from) {
+          if (!host) return;
+          if (friend.here) return send('full', { to: m.from });
+        }
+        const back = seen(m);
+        friend.name = clean(v.name, host ? 2 : 1);
+        if (host) {
+          if (!game) return start();
+          game.seats[1].name = friend.name;
+          g.seats[1].name = friend.name;
+          if (v.id !== game.id) post();
+          else {
+            const r = readRolls(v.rolls);
+            if (r) compare(r);
+          }
+        } else if (!game || v.id !== game.id)
+          hello(); // the host answers with the table
+        else {
+          const r = readRolls(v.rolls);
+          if (r) compare(r);
+        }
+        if (back) tell('friend');
+      },
+      game(m, v) {
+        const t = read(v);
+        if (!t || (friend ? friend.id !== m.from : !v.host)) return;
+        const back = seen(m);
+        if (game && t.id === game.id) compare(t.rolls);
+        else if (!host && (!game || t.no > game.no)) {
+          friend.name = t.seats[0].name;
+          take(t, 'game');
+        }
+        if (back) tell('friend');
+      },
+      roll(m, v) {
+        if (!friend || friend.id !== m.from || !die(v.a) || !die(v.b) || !Number.isInteger(v.n) || v.n < 0) return;
+        const back = seen(m);
+        if (!game || v.id !== game.id || v.n > game.rolls.length) hello();
+        else if (v.n < game.rolls.length) {
+          if (!same(game.rolls[v.n], [v.a, v.b])) (host ? post : hello)();
+        } else if (g.winner == null) add(v.a, v.b);
+        if (back) tell('friend');
+      },
+      again(m, v) {
+        if (host && game && friend && friend.id === m.from && v.no === game.no) start();
+      },
+      full(m, v) {
+        if (!host && !game && v.to === me && o.full) o.full();
+      },
+      bye(m) {
+        if (friend && friend.id === m.from) lost();
+      },
+    };
+    function add(a, b) {
+      game.rolls.push([a, b]);
+      E.throwDice(g, a, b);
+      tell('rolls');
+    }
+    function lost() {
+      if (!friend || !friend.here) return;
+      friend.here = false;
+      tell('friend');
+    }
+    const mine = () => !!g && g.winner == null && (g.seats[g.turn].by === (host ? 'h' : 'g') || covering);
+
+    return {
+      host,
+      me,
+      hello,
+      mine,
+      lost,
+      get game() {
+        return game;
+      },
+      get friend() {
+        return friend;
+      },
+      get covering() {
+        return covering;
+      },
+      board: () => g,
+      over: () => !!g && g.winner != null,
+      hear(m) {
+        if (
+          !m ||
+          typeof m !== 'object' ||
+          typeof m.from !== 'string' ||
+          m.from === me ||
+          !m.v ||
+          typeof m.v !== 'object'
+        )
+          return;
+        if (Object.hasOwn(HEAR, m.k)) HEAR[m.k](m, m.v);
+      },
+      // false if it isn't this phone's throw
+      roll(a, b) {
+        if (!mine()) return false;
+        const n = game.rolls.length;
+        add(a, b);
+        send('roll', { id: game.id, n, a, b });
+        return true;
+      },
+      // throw for the friend while they're gone
+      cover(on) {
+        covering = !!on && !!friend && !friend.here;
+        tell('friend');
+      },
+      again() {
+        if (!game) return;
+        if (host) start();
+        else send('again', { no: game.no });
+      },
+      bye: () => send('bye', { to: friend && friend.id }),
+      saved: () => ({ host, me, name, cat, friend: friend && { id: friend.id, name: friend.name }, game }),
+    };
+  }
+
+  const API = { create, clean };
+  root.CupidLink = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})();
+
+/* Letters between two phones playing the game of the Snake (web/shared/cupid-link.js writes and reads them).
+   Two phones on mobile data often can't reach each other directly, so the letters go through a handful of public Nostr relays:
+   small, free, run by many different people, and one that works is enough. Everything in a letter is locked with the game's
+   code, which is only ever in the link the players send each other; the relays see noise under a random-looking name.
+     const p = CupidPost.open({ code, noble, hear }); p.send(letter); p.up() → relays connected; p.fresh(); p.close(); */
+(function () {
+  'use strict';
+  const root = typeof window !== 'undefined' ? window : globalThis;
+  // tried 2026-12-23: these pass a letter on in about a fifth of a second (many others refuse or are gone)
+  const RELAYS = [
+    'wss://nos.lol',
+    'wss://relay.primal.net',
+    'wss://nostr.mom',
+    'wss://relay.snort.social',
+    'wss://relay.agentry.com',
+    'wss://relay.hackshed.dev',
+  ];
+  const KIND = 24163, // relays pass 20000–29999 on and keep no copy
+    ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
+    enc = new TextEncoder(),
+    dec = new TextDecoder();
+  const newCode = () => {
+    const s = [...crypto.getRandomValues(new Uint8Array(8))].map(x => ABC[x % 32]).join('');
+    return s.slice(0, 4) + '-' + s.slice(4);
+  };
+  const readCode = hash =>
+    (/#with=([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})$/i.exec(hash || '') || ['', ''])[1].toUpperCase();
+  const hex = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
+  const sha = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(t)));
+  const b64 = u => btoa(String.fromCharCode(...u));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  function open(o) {
+    const WS = o.WebSocket || root.WebSocket,
+      first = o.again || 1500, // how soon to try a lost relay again; then twice as long each time
+      socks = new Map(),
+      seen = new Set();
+    let closed = false,
+      failed = false;
+    const ready = (async () => {
+      const [{ schnorr }, tag, raw] = await Promise.all([
+        import(o.noble),
+        sha('vs-cupid tag ' + o.code),
+        sha('vs-cupid key ' + o.code),
+      ]);
+      const { secretKey, publicKey } = schnorr.keygen(); // a new name for the relays every time
+      return {
+        topic: hex(tag.slice(0, 16)),
+        key: await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']),
+        pub: hex(publicKey),
+        sign: async id => hex(await schnorr.signAsync(id, secretKey)),
+      };
+    })();
+    ready.then(
+      k => {
+        (o.relays || RELAYS).forEach(u => dial(u, k, first));
+        k.sign(new Uint8Array(32)); // the first signature is slow (it builds its tables): get it over with
+      },
+      () => (failed = true)
+    );
+
+    function dial(url, k, pause) {
+      if (closed) return;
+      let ws;
+      try {
+        ws = new WS(url);
+      } catch (e) {
+        return;
+      }
+      const slot = { ws, timer: 0, over: false };
+      socks.set(url, slot);
+      ws.onopen = () => {
+        pause = first;
+        ws.send(JSON.stringify(['REQ', 'cupid', { kinds: [KIND], '#x': [k.topic] }]));
+        o.opened && o.opened();
+      };
+      ws.onmessage = e => read(e.data, k);
+      ws.onerror = () => {};
+      ws.onclose = () => {
+        if (closed || slot.over) return;
+        slot.timer = setTimeout(() => dial(url, k, Math.min(pause * 2, first * 20)), pause);
+      };
+    }
+    async function read(data, k) {
+      try {
+        const [t, , ev] = JSON.parse(data);
+        if (
+          t !== 'EVENT' ||
+          ev.pubkey === k.pub ||
+          typeof ev.id !== 'string' ||
+          seen.has(ev.id) ||
+          ev.content.length > 40000
+        )
+          return;
+        seen.add(ev.id);
+        if (seen.size > 2000) seen.clear();
+        const u = unb64(ev.content);
+        const text = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, k.key, u.slice(12));
+        if (!closed) o.hear(JSON.parse(dec.decode(text)));
+      } catch (e) {} // not one of ours
+    }
+    async function send(m) {
+      try {
+        const k = await ready,
+          iv = crypto.getRandomValues(new Uint8Array(12)),
+          lock = new Uint8Array(
+            await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k.key, enc.encode(JSON.stringify(m)))
+          ),
+          at = Math.floor(Date.now() / 1000),
+          tags = [['x', k.topic]],
+          content = b64(new Uint8Array([...iv, ...lock])),
+          id = await sha(JSON.stringify([0, k.pub, at, KIND, tags, content])),
+          ev = { id: hex(id), pubkey: k.pub, created_at: at, kind: KIND, tags, content, sig: await k.sign(id) },
+          text = JSON.stringify(['EVENT', ev]);
+        for (const { ws } of socks.values()) if (ws.readyState === 1) ws.send(text);
+      } catch (e) {} // the next hello carries it all again
+    }
+    const drop = () => {
+      for (const s of socks.values()) {
+        s.over = true;
+        clearTimeout(s.timer);
+        try {
+          s.ws.close();
+        } catch (e) {}
+      }
+      socks.clear();
+    };
+    return {
+      send,
+      up: () => [...socks.values()].filter(s => s.ws.readyState === 1).length,
+      failed: () => failed,
+      fresh() {
+        drop();
+        ready.then(
+          k => !closed && !socks.size && (o.relays || RELAYS).forEach(u => dial(u, k, first)),
+          () => {}
+        );
+      },
+      close() {
+        closed = true;
+        drop();
+      },
+    };
+  }
+
+  const API = { open, newCode, readCode, RELAYS };
+  root.CupidPost = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})();
+
+</script>
 <script>
 (() => {
   'use strict';
   const E = window.CupidEngine,
+    { CupidLink, CupidPost } = window,
     $ = id => document.getElementById(id),
     NS = 'http://www.w3.org/2000/svg',
     CALM = !document.documentElement.classList.contains('motion-full'),
@@ -1638,10 +2077,16 @@ select {
     fast = false,
     token = 0, // a new game makes every older animation give up
     skin = 'garden',
-    sounds = true;
+    sounds = true,
+    far = null; // the other phone, when there is one (see "two phones")
   const save = () => {
     try {
-      if (G && G.winner == null) localStorage.setItem('vs-cupid', JSON.stringify({ G, mode, question, trail, helped }));
+      if (far && far.twin) return; // both players in one browser: only the first tab keeps the game
+      if (far && far.link.over()) localStorage.removeItem('vs-cupid');
+      else if (far && far.link.game)
+        localStorage.setItem('vs-cupid', JSON.stringify({ far: { code: far.code, ...far.link.saved() } }));
+      else if (G && G.winner == null)
+        localStorage.setItem('vs-cupid', JSON.stringify({ G, mode, question, trail, helped }));
       else localStorage.removeItem('vs-cupid');
     } catch (e) {}
   };
@@ -2758,12 +3203,19 @@ select {
   async function throwNow() {
     if (busy || !G || G.winner != null || off()) return;
     const my = token;
+    if (far && !far.link.game.rolls[G.throws] && !far.link.mine()) return;
     busy = true;
     fast = false;
     closeCard();
     $('go').disabled = true;
-    const [a, b] = loaded?.length ? loaded.shift() : [die(), die()],
-      ev = E.throwDice(G, a, b);
+    let dice = far && far.link.game.rolls[G.throws]; // thrown already, on the other phone
+    if (!dice) {
+      dice = loaded?.length ? loaded.shift() : [die(), die()];
+      if (far) far.link.roll(...dice);
+    }
+    if (far) far.dealt.push(dice);
+    const ev = E.throwDice(G, ...dice);
+    if (far) save(); // the throw counts from the moment it's made, even if this phone is closed halfway
     await play(ev);
     if (my !== token) return;
     save();
@@ -2782,13 +3234,18 @@ select {
   };
   let botT = 0;
   function ready() {
+    clearTimeout(botT);
+    if (far && behind()) return;
     const s = G.seats[G.turn],
-      held = s.held;
+      held = s.held,
+      come = far && far.link.game.rolls[G.throws], // the other phone's throw is here already
+      mine = s.kind === 'you' && !come && (!far || far.link.mine());
     drawTable();
     $('bRead').hidden = !(mode === 'ask' && trail.length > 1);
-    $('go').disabled = s.kind !== 'you';
-    $('go').textContent = held ? 'Try for seven' : 'Throw the dice';
-    if (s.kind === 'you') {
+    $('go').disabled = !mine;
+    $('go').textContent =
+      far && mine && !isYou(G.turn) ? `Throw for ${s.name}` : held ? 'Try for seven' : 'Throw the dice';
+    if (s.kind === 'you' && !come) {
       say(
         mode === 'ask'
           ? held
@@ -2798,9 +3255,11 @@ select {
               : 'You’re at the start. Your throw.'
           : `${isYou(G.turn) ? 'Your' : s.name + '’s'} throw.`
       );
-      if (document.activeElement === document.body) $('go').focus({ preventScroll: true });
-    } else {
-      say(`${s.name} ${s.kind === 'cat' ? 'picks up the dice with one claw' : 'tips the dice off its tongue'}.`);
+      if (mine && document.activeElement === document.body) $('go').focus({ preventScroll: true });
+    } else if (far && !come && !far.link.mine()) say(`${s.name}’s throw.`);
+    else {
+      if (s.kind !== 'you')
+        say(`${s.name} ${s.kind === 'cat' ? 'picks up the dice with one claw' : 'tips the dice off its tongue'}.`);
       clearTimeout(botT);
       const my = token,
         go = () => {
@@ -2809,7 +3268,7 @@ select {
             botT = setTimeout(go, 500);
           else throwNow();
         };
-      botT = setTimeout(go, CALM ? 700 : 1100);
+      botT = setTimeout(go, s.kind === 'you' ? 150 : CALM ? 700 : 1100);
     }
   }
   $('go').onclick = throwNow;
@@ -2837,6 +3296,7 @@ select {
     else if (!$('stage').inert) $('go').focus({ preventScroll: true });
   }
   function begin(seats, m, q) {
+    farewell();
     token++;
     clearTimeout(botT);
     mode = m;
@@ -2888,6 +3348,7 @@ select {
   function resume() {
     try {
       const s = JSON.parse(localStorage.getItem('vs-cupid'));
+      if (s && s.far) return CupidPost.readCode('#with=' + s.far.code) && s.far.game ? s : null;
       if (
         !s ||
         s.G.v !== 1 ||
@@ -2905,6 +3366,7 @@ select {
   $('mResume').onclick = () => {
     const s = resume();
     if (!s) return;
+    if (s.far) return hold(s.far.code).then(free => comeBack(s.far, free));
     token++;
     busy = false;
     ({ G, mode, question, trail, helped } = s);
@@ -2912,6 +3374,8 @@ select {
     ready();
   };
   function menu() {
+    farewell();
+    hangUp();
     token++;
     clearTimeout(botT);
     busy = false;
@@ -2919,7 +3383,7 @@ select {
     $('end').hidden = $('book').hidden = true;
     wake(false);
     $('title').hidden = false;
-    $('setup').hidden = $('ask').hidden = true;
+    $('setup').hidden = $('ask').hidden = $('two').hidden = true;
     $('menu').hidden = false;
     $('mResume').hidden = !resume();
     under();
@@ -3000,6 +3464,270 @@ select {
     }
     begin([{ kind: 'you', name: 'You', piece: 0 }], 'ask', q);
   });
+
+  /* ---------- two phones: the same game on each (cupid-link.js keeps them in step, cupid-post.js carries the letters) ---------- */
+  const NOBLE = new URL('vendor/trystero/noble_secp256k1@3.2.0.mjs', location.href).href,
+    HERE = location.origin === 'null' ? location.href.split(/[?#]/)[0] : location.origin + location.pathname;
+  // the same game may be open in two tabs of one browser (both players on one computer): the first tab holds it, and the saved
+  // game is that tab's. Gives back a way to let go of it, or null if another tab has it
+  const hold = code =>
+    new Promise(done => {
+      const any = () => done(() => {});
+      if (!navigator.locks) return any();
+      navigator.locks
+        .request('vs-cupid-' + code, { ifAvailable: true }, lock =>
+          lock ? new Promise(free => done(free)) : done(null)
+        )
+        .catch(any);
+    });
+  const remember = code => {
+    try {
+      if (code) sessionStorage.setItem('vs-cupid-with', code);
+      else sessionStorage.removeItem('vs-cupid-with');
+    } catch (e) {}
+  };
+
+  // the line to the other phone. It opens while they're still typing a name, so sitting down is quick
+  let ahead = null;
+  function reach(code) {
+    const line = { code, hear() {}, opened() {} };
+    line.post = CupidPost.open({ code, noble: NOBLE, hear: m => line.hear(m), opened: () => line.opened() });
+    return line;
+  }
+  function hangUp() {
+    if (ahead) ahead.post.close();
+    ahead = null;
+  }
+  function sitWith({ code, host, name, cat, saved, free }) {
+    farewell();
+    const f = (far = { code, free, twin: !free, heard: 0, since: Date.now(), timer: 0, dealt: [] });
+    f.link = CupidLink.create({
+      engine: E,
+      host,
+      me: Math.random().toString(36).slice(2, 12),
+      name,
+      cat,
+      saved,
+      send: m => f.post && f.post.send(m),
+      change: what => far === f && changed(what),
+      full: () => far === f && tell('There are two people at that board already. Press Back and start your own.'),
+    });
+    if (ahead && ahead.code !== code) hangUp();
+    const line = ahead || reach(code),
+      soon = () => {
+        clearTimeout(f.soon); // several relays answer at once: one hello does for all
+        f.soon = setTimeout(() => far === f && f.link.hello(), 120);
+      };
+    ahead = null;
+    f.post = line.post;
+    line.opened = soon;
+    line.hear = m => {
+      if (far !== f) return;
+      f.heard = Date.now();
+      f.link.hear(m);
+    };
+    if (f.post.up()) soon();
+    remember(code);
+    const beat = () => {
+      if (far !== f) return;
+      const friend = f.link.friend,
+        here = friend && friend.here,
+        quiet = Date.now() - Math.max(f.heard, f.since);
+      if (here && quiet > 35000) f.link.lost();
+      if (!document.hidden) f.link.hello();
+      if (!f.link.game && quiet > 15000 && !$('tWait').dataset.told) {
+        $('tWait').dataset.told = 1;
+        if (!f.post.up()) tell('This phone can’t get online. Check the wifi, or turn it off and use mobile data.');
+        else if (!host) tell('Nobody’s there yet. Ask your friend to open the game on their phone and leave it open.');
+      }
+      f.timer = setTimeout(beat, here ? 9000 : quiet > 120000 ? 8000 : 2500);
+    };
+    f.timer = setTimeout(beat, 1200);
+    return f;
+  }
+  function farewell() {
+    if (!far) return;
+    const f = far;
+    far = null;
+    clearTimeout(f.timer);
+    remember('');
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    f.link.bye();
+    if (f.free) f.free();
+    setTimeout(() => f.post.close(), 1500); // the goodbye is still on its way out
+    $('gone').hidden = true;
+  }
+  addEventListener('visibilitychange', () => {
+    if (!far) return;
+    if (document.hidden) far.slept = Date.now();
+    else {
+      far.since = Date.now();
+      if (Date.now() - (far.slept || 0) > 15000)
+        far.post.fresh(); // a phone in a pocket loses its connections without being told
+      else far.link.hello();
+    }
+  });
+  addEventListener('online', () => far && far.post.fresh());
+
+  // the table as this phone sees it: whoever holds it is You
+  function deal() {
+    const t = far.link.game,
+      me = far.link.host ? 'h' : 'g';
+    token++;
+    clearTimeout(botT);
+    mode = 'game';
+    question = '';
+    trail = [];
+    helped = 0;
+    busy = false;
+    G = E.create(
+      t.seats.map(s => ({ kind: s.kind, name: s.kind === 'you' && s.by === me ? 'You' : s.name, piece: s.piece })),
+      { first: t.first }
+    );
+    for (const x of t.rolls) E.throwDice(G, ...x);
+    far.id = t.id;
+    far.opening = false;
+    far.dealt = t.rolls.map(x => [...x]);
+    sit();
+    save();
+    gone();
+    setTimeout(audio, 300);
+    if (G.winner != null) return finish();
+    if (G.throws) return ready();
+    say(`${verb(t.first, 'throw', 'throws')} highest and ${isYou(t.first) ? 'go' : 'goes'} first.`);
+    $('go').disabled = true;
+    const my = token,
+      f = far;
+    f.opening = true;
+    wait(1700).then(() => {
+      if (my !== token) return;
+      f.opening = false;
+      ready();
+    });
+    cat('start', true);
+  }
+  // has the other phone got so far ahead (this one was asleep), or changed what we played, that it's quicker to lay the board again?
+  function behind() {
+    const t = far.link.game.rolls,
+      ours = far.dealt;
+    if (
+      far.id === far.link.game.id &&
+      t.length - G.throws < 4 &&
+      ours.every((x, i) => t[i] && t[i][0] === x[0] && t[i][1] === x[1])
+    )
+      return false;
+    deal();
+    return true;
+  }
+  function changed(what) {
+    if (what === 'game') return deal();
+    if (what === 'friend') gone();
+    save();
+    if (G && !busy && !far.opening && far.link.game && $('title').hidden && $('end').hidden) ready();
+  }
+  function gone() {
+    const f = far && far.link.friend,
+      away = !!f && !f.here && G && G.winner == null;
+    $('gone').hidden = !away;
+    if (!away) return;
+    $('gone').querySelector('p').textContent = far.link.covering
+      ? `You’re throwing for ${f.name} until they’re back.`
+      : `${f.name} isn’t on the page. The game waits for them.`;
+    $('gone').querySelector('button').hidden = far.link.covering;
+    $('gone').querySelector('button').textContent = `Throw for ${f.name}`;
+  }
+  $('gone').querySelector('button').onclick = () => far && far.link.cover(true);
+
+  const tell = t => {
+    $('tWait').hidden = !t;
+    $('tWait').textContent = t || '';
+  };
+  let joining = '';
+  function twoPhones(code) {
+    joining = code || '';
+    hangUp();
+    ahead = reach(joining || CupidPost.newCode());
+    ['menu', 'setup', 'ask'].forEach(i => ($(i).hidden = true));
+    $('two').hidden = $('tWho').hidden = false;
+    $('tSend').hidden = true;
+    $('tCat').hidden = !!code;
+    $('tGo').textContent = code ? 'Sit down' : 'Make the link';
+    $('tSay').textContent = code
+      ? 'Your friend is at the board, waiting for you. What’s your name?'
+      : 'You and a friend, each on your own phone. Send them a link and the game starts when they open it.';
+    tell('');
+    delete $('tWait').dataset.told;
+    $('tName').value = pref('name') || '';
+    $('tName').focus({ preventScroll: true });
+  }
+  $('mTwo').onclick = () => twoPhones();
+  $('two').addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('tWho').hidden) return;
+    const name = $('tName').value.trim(),
+      code = ahead.code;
+    pref('name', name);
+    $('tWho').hidden = true;
+    if (joining) {
+      tell('Looking for your friend’s phone…');
+      const free = await hold(code);
+      if ($('two').hidden || !ahead) return free && free();
+      sitWith({ code, host: false, name, free });
+      return;
+    }
+    const free = await hold(code);
+    if ($('two').hidden || !ahead) return free && free();
+    sitWith({ code, host: true, name, cat: $('tCat').querySelector('input').checked, free });
+    $('tSay').textContent = 'Send this to your friend and leave this page open.';
+    $('tSend').hidden = false;
+    $('tLink').value = HERE + '#with=' + code;
+    $('tCopy').textContent =
+      navigator.share && matchMedia('(pointer: coarse)').matches ? 'Send the link' : 'Copy the link';
+    tell('Waiting for them to open it…');
+  });
+  $('tLink').onclick = () => $('tLink').select();
+  $('tCopy').onclick = async () => {
+    const url = $('tLink').value;
+    if ($('tCopy').textContent === 'Send the link') {
+      try {
+        await navigator.share({ title: 'The Royal Pastime of Cupid', text: 'Play me at this.', url });
+      } catch (err) {} // they closed the sheet
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      $('tCopy').textContent = 'Copied';
+      setTimeout(() => ($('tCopy').textContent = 'Copy the link'), 2000);
+    } catch (err) {
+      $('tLink').select();
+    }
+  };
+  function comeBack(kept, free) {
+    const { code, ...saved } = kept;
+    sitWith({ code, saved, free });
+    if (far.link.game) deal();
+    else menu();
+  }
+  // opened from a friend's link, or loaded again in the middle of a game
+  async function fromLink() {
+    let code = CupidPost.readCode(location.hash);
+    const sent = !!code;
+    try {
+      code ||= CupidPost.readCode('#with=' + sessionStorage.getItem('vs-cupid-with'));
+    } catch (e) {}
+    if (!code || (far && far.code === code)) return;
+    const s = resume(),
+      ours = s && s.far && s.far.code === code;
+    const free = ours && (await hold(code));
+    if (free) comeBack(s.far, free);
+    else if (sent) {
+      if (far) menu();
+      $('title').hidden = false;
+      under();
+      twoPhones(code);
+    } else remember('');
+  }
+  addEventListener('hashchange', fromLink);
 
   /* ---------- the end, and the reading ---------- */
   // what each place means when you asked it something
@@ -3183,7 +3911,13 @@ select {
   $('end').addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if ('again' in b.dataset)
+    if ('again' in b.dataset && far) {
+      if (!far.link.host) {
+        b.disabled = true;
+        b.textContent = `Asking ${far.link.friend.name}…`;
+      }
+      far.link.again();
+    } else if ('again' in b.dataset)
       begin(
         G.seats.map(({ kind, name, piece }) => ({ kind, name, piece })),
         'game'
@@ -3222,6 +3956,7 @@ select {
 <h2>How to play</h2><p class="by">The Royal Pastime of Cupid, or Entertaining Game of the Snake</p>
 <h3>The short version</h3><p>Throw two dice and move that many spaces. Do whatever the space says. First to land exactly on 63 gets all the gold.</p>
 <h3>Setting up</h3><ol><li>Everybody gets 12 gold and puts 1 in the pool.</li><li>Whoever throws highest goes first.</li><li>Everybody starts on the snake’s neck, just before space 1.</li></ol>
+<h3>Playing with other people</h3><p>On one screen: press Play, put “A player” in as many chairs as you need, and pass it round.</p><p>On two phones: press Two phones, make the link and send it to your friend. When they open it the game starts, and you each throw on your own phone. If one of you drops off, the game waits, or the other one can throw for both.</p>
 <h3>Your turn</h3><p>Throw both dice, add them up and move. If the space only has a number on it, nothing happens and it’s the next person’s go. If it has a picture, something happens. Click any space on the board to see what it does.</p>
 <h3>If your first throw is a seven</h3><p>You don’t go to 7. You jump ahead, and how far depends on the dice:</p><table><tr><th>You throw</th><th>You go to</th></tr><tr><td>6 and 1</td><td>16</td></tr><tr><td>5 and 2</td><td>26</td></tr><tr><td>4 and 3</td><td>43</td></tr></table><p>If the Coffin sends you back to the start, this works again.</p>
 <h3>Cupid</h3><p>He’s on 7, 14, 21, 28, 35, 42, 49 and 56. You can’t stop on him. Move the same number again. So if you’re on 10 and throw a 4, you land on Cupid at 14 and go 4 more, to 18. If that’s another Cupid, go again.</p>
@@ -3365,6 +4100,7 @@ select {
   setLore();
   document.fonts?.ready.then(setLore);
   menu();
+  fromLink();
   if (/[?&]debug\b/.test(location.search))
     window.__cupid = {
       get G() {
@@ -3375,6 +4111,9 @@ select {
       },
       get trail() {
         return trail;
+      },
+      get far() {
+        return far;
       },
       load: v => (loaded = v),
       flyBy,
