@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-P1t3UkGC0bFwAN0caAQtn/omkQaMq+OuD5twZfINWKM=' 'sha256-VtfBTNytqkpoSI3yBFHeSEbMgAmtsk++eo08rWHLkco=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-NT8baU6EmGC5nmd4r4xX0Q4WT+PFNCjdutAJvDFYiAg=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0=' https://w.soundcloud.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://api.digitale-sammlungen.de https://collections.library.yale.edu https://digi.ub.uni-heidelberg.de https://digital.blb-karlsruhe.de https://iiif.archive.org https://iiif.bodleian.ox.ac.uk https://media.e-codices.ch https://tile.loc.gov; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-5nzPONh3VYDbcOkX3TfnTyiop67Kw+oKdEcfRAQL0O4=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-NT8baU6EmGC5nmd4r4xX0Q4WT+PFNCjdutAJvDFYiAg=' 'sha256-VtfBTNytqkpoSI3yBFHeSEbMgAmtsk++eo08rWHLkco=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0=' https://w.soundcloud.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://api.digitale-sammlungen.de https://collections.library.yale.edu https://digi.ub.uni-heidelberg.de https://digital.blb-karlsruhe.de https://iiif.archive.org https://iiif.bodleian.ox.ac.uk https://media.e-codices.ch https://tile.loc.gov; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -170,16 +170,30 @@ body::before {
   overflow: hidden;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
 }
-.front img {
+.front img,
+.front-pic img {
   display: block;
   width: 100%;
   height: auto;
 }
-.front-pic {
-  display: block;
+/* her film of the cabinet fades in over the photo and its count (its own screens are lit) */
+.front-film {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+.front-film.on {
+  opacity: 1;
+}
+.front-pic {
+  position: relative;
   max-width: 1100px;
-  height: auto;
+  overflow: hidden;
   margin: 34px auto 30px;
   border-radius: 12px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
@@ -749,6 +763,7 @@ body::before {
     <div class="front">
       <img src="library-front.webp" width="2000" height="1114" fetchpriority="high" alt="The Library's cabinet: a pink hairless cat with four eyes and gold wings behind the glass, among crystals, jewels and books of magic">
       <div class="front-led" id="frontLed" aria-hidden="true"></div>
+      <video class="front-film" data-film="library-film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
     </div>
     <p>Rare and old books, whole, page by page.</p>
   </header>
@@ -800,17 +815,42 @@ let SHELF = null,
 function cover(b) {
   return b.cover && (/^(library|voynich)\//.test(b.cover) || (b.remote && /^https:\/\//.test(b.cover))) ? b.cover : '';
 }
+// her films (owner, 2026-12-23), each over its own photo: fetched and played only while on screen; calm motion keeps the photo
+function filmSync() {
+  document.querySelectorAll('.front-film').forEach(film => {
+    const r = film.getBoundingClientRect();
+    if (!r.height || r.bottom <= 0 || r.top >= innerHeight) return film.pause(); // scrolled away, or a book is open
+    if (!document.documentElement.classList.contains('motion-full')) return;
+    if (!film.src) {
+      const c = navigator.connection || {},
+        lite = matchMedia('(max-width: 700px)').matches || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
+      film.muted = true;
+      film.addEventListener('playing', () => film.classList.add('on'));
+      film.src = film.dataset.film + (lite ? '-lite.mp4' : '.mp4');
+    }
+    film.play().catch(() => {}); // a phone that refuses keeps the photo
+  });
+}
+const filmEye = new IntersectionObserver(filmSync);
+let filmWait = 0; // and while scrolling: the observer alone can miss a film after the shelves are redrawn
+$('#hall').addEventListener(
+  'scroll',
+  () => {
+    if (!filmWait) filmWait = setTimeout(() => ((filmWait = 0), filmSync()), 200);
+  },
+  { passive: true }
+);
 // her pictures between the shelves (owner, 2026-12-23), spread evenly down the whole list
 const PICS = [
   ['library-red.webp', 'Ouija Cat as a red bookcase with cloud wings, silver claws and old books on both sides'],
-  ['library-desk.webp', 'A three-eyed cat at a sunny desk, with an open book, crystal balls, rose quartz and a rainbow'],
+  ['library-desk.webp', 'A three-eyed cat at a sunny desk, with an open book, crystal balls, rose quartz and a rainbow', 'library-desk-film'],
   ['library-parlour.webp', 'A red and green reading room with two black cats in a bookcase machine, clouds and a big carpet'],
 ];
 const picAfter = (i, n) => {
   const p = PICS.findIndex((_, k) => Math.round(((k + 1) * n) / (PICS.length + 1)) === i + 1);
   return p < 0 || filter !== 'all'
     ? ''
-    : `<img class="front-pic" loading="lazy" decoding="async" width="2000" height="1114" src="${PICS[p][0]}" alt="${PICS[p][1]}">`;
+    : `<div class="front-pic"><img loading="lazy" decoding="async" width="2000" height="1114" src="${PICS[p][0]}" alt="${PICS[p][1]}">${PICS[p][2] ? `<video class="front-film" data-film="${PICS[p][2]}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : ''}</div>`;
 };
 function renderShelf() {
   $('#frontLed').innerHTML = `${SHELF.books.length}<br>BOOKS`;
@@ -839,6 +879,9 @@ function renderShelf() {
         picAfter(i, all.length)
     )
     .join('');
+  filmEye.disconnect();
+  document.querySelectorAll('.front-film').forEach(f => filmEye.observe(f));
+  filmSync();
 }
 $('#shelfChips').addEventListener('click', ev => {
   const b = ev.target.closest('[data-s]');
@@ -1054,6 +1097,7 @@ function openBook(id, f) {
       B = b;
       document.body.classList.add('reading');
       $('#hall').hidden = true;
+      filmSync();
       $('#desk').hidden = false;
       $('#shelfBtn').hidden = false;
       img.removeAttribute('src');
@@ -1086,6 +1130,7 @@ function showShelf() {
   document.body.classList.remove('reading');
   $('#desk').hidden = true;
   $('#hall').hidden = false;
+  filmSync();
   $('#shelfBtn').hidden = true;
   document.title = 'The Library · Ouija Cat';
   drawer(false);
