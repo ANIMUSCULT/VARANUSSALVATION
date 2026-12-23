@@ -1,0 +1,65 @@
+{
+  "about": "The Screening Room's films. Each is a small web-size mp4 in films/ (made from her originals with ffmpeg: 720p, H.264, about 2.5 Mbps), served by GitHub Pages with the rest of the site. src = films/<id>.mp4; leave it empty and the film plays the coming-soon reel. Posters are small webp files in films/.",
+  "films": [
+    {
+      "id": "copper-still",
+      "title": "The Copper Still",
+      "line": "I run the machine. The pink one reads. You just watch, as usual.",
+      "poster": "films/copper-still.webp",
+      "w": 1080,
+      "h": 1920,
+      "secs": 30,
+      "src": "films/copper-still.mp4"
+    },
+    {
+      "id": "third-eye",
+      "title": "Third Eye",
+      "line": "Watch the paws, not the eye. You'd blink first.",
+      "poster": "films/third-eye.webp",
+      "w": 4096,
+      "h": 2304,
+      "secs": 15,
+      "src": "films/third-eye.mp4"
+    },
+    {
+      "id": "the-blessing",
+      "title": "The Blessing",
+      "line": "She held me like a baby. I allowed it once. Don't get ideas.",
+      "poster": "films/the-blessing.webp",
+      "w": 1080,
+      "h": 1920,
+      "secs": 15,
+      "src": "films/the-blessing.mp4"
+    },
+    {
+      "id": "twin-signal",
+      "title": "Twin Signal",
+      "line": "Two of me. Still more than you can handle.",
+      "poster": "films/twin-signal.webp",
+      "w": 4096,
+      "h": 2304,
+      "secs": 30,
+      "src": "films/twin-signal.mp4"
+    },
+    {
+      "id": "portal",
+      "title": "The Portal",
+      "line": "A room full of holy men, and I'm the one who opens the door.",
+      "poster": "films/portal.webp",
+      "w": 1080,
+      "h": 1920,
+      "secs": 49,
+      "src": "films/portal.mp4"
+    },
+    {
+      "id": "needle",
+      "title": "The Needle",
+      "line": "Yes, it's a needle. No, you can't hold it.",
+      "poster": "films/needle.webp",
+      "w": 1080,
+      "h": 1920,
+      "secs": 49,
+      "src": "films/needle.mp4"
+    }
+  ]
+}

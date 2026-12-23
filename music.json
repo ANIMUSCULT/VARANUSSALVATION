@@ -1,0 +1,138 @@
+[
+ {
+  "file": "hey-god",
+  "title": "HEY GOD (GET HIGH WITH ME)",
+  "bpm": 83.3,
+  "key": "F#",
+  "mode": "minor",
+  "secs": 108
+ },
+ {
+  "file": "insanity",
+  "title": "INSANITY (INSTRUMENTAL)",
+  "bpm": 85.4,
+  "key": "F#",
+  "mode": "minor",
+  "secs": 130
+ },
+ {
+  "file": "not-my-god",
+  "title": "NOT MY GOD (OI QI)",
+  "bpm": 129.2,
+  "key": "C",
+  "mode": "minor",
+  "secs": 127
+ },
+ {
+  "file": "lie-to-me",
+  "title": "LIE TO ME (WITH MOONWORLD)",
+  "bpm": 82,
+  "key": "B",
+  "mode": "minor",
+  "secs": 99
+ },
+ {
+  "file": "his-crown",
+  "title": "HIS CROWN (REMIX)",
+  "bpm": 160,
+  "key": "A",
+  "mode": "minor",
+  "secs": 147
+ },
+ {
+  "file": "parasite",
+  "title": "MIND GRINDER AKA PARASITE",
+  "bpm": 93.4,
+  "key": "E",
+  "mode": "major",
+  "secs": 175
+ },
+ {
+  "file": "midnight-in-babylon",
+  "title": "MIDNIGHT IN BABYLON (808 REMIX)",
+  "bpm": 90.8,
+  "key": "F",
+  "mode": "major",
+  "secs": 123
+ },
+ {
+  "file": "bleed-between-the-lines",
+  "title": "BLEED BETWEEN THE LINES (SO TOXIC)",
+  "bpm": 124.5,
+  "key": "A#",
+  "mode": "major",
+  "secs": 206
+ },
+ {
+  "file": "freak",
+  "title": "FREAK",
+  "bpm": 86.8,
+  "key": "F",
+  "mode": "major",
+  "secs": 121
+ },
+ {
+  "file": "big-worm",
+  "title": "BIG WORM",
+  "bpm": 120,
+  "key": "F",
+  "mode": "major",
+  "secs": 124
+ },
+ {
+  "file": "running-with-my-wolves",
+  "title": "RUNNING WITH MY WOLVES",
+  "bpm": 112.9,
+  "key": "A",
+  "mode": "minor",
+  "secs": 203
+ },
+ {
+  "file": "fill-your-cup-king",
+  "title": "FILL YOUR CUP KING",
+  "bpm": 140,
+  "key": "F",
+  "mode": "major",
+  "secs": 94
+ },
+ {
+  "file": "phi",
+  "title": "PHI",
+  "bpm": 101.3,
+  "key": "B",
+  "mode": "minor",
+  "secs": 160
+ },
+ {
+  "file": "i-know-you",
+  "title": "I KNOW YOU (WITH MOONWORLD)",
+  "bpm": 74.9,
+  "key": "F",
+  "mode": "major",
+  "secs": 120
+ },
+ {
+  "file": "hey-moon-slow-dance",
+  "title": "HEY MOON (SLOW DANCE)",
+  "bpm": 123.2,
+  "key": "C",
+  "mode": "major",
+  "secs": 140
+ },
+ {
+  "file": "hey-moon-dnb",
+  "title": "HEY MOON (D&B REMIX)",
+  "bpm": 116.6,
+  "key": "C",
+  "mode": "major",
+  "secs": 141
+ },
+ {
+  "file": "wiggle-squshy",
+  "title": "WIGGLE SQUSHY (REMIX)",
+  "bpm": 132.2,
+  "key": "F",
+  "mode": "major",
+  "secs": 62
+ }
+]
