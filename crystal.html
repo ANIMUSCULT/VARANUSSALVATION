@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-4szjELNzTJlvheLvYqbsIb3rC+fpnfi/wIXYBeeJq70=' 'sha256-L0dERyI3SD5/ScoAa20BjRbP66SMP0QZjUmHgp6iZyI=' 'sha256-NT8baU6EmGC5nmd4r4xX0Q4WT+PFNCjdutAJvDFYiAg=' 'sha256-XxdLYkE30+T0zW7dr7U8JFVVbTTP3waYlMK0VYezIeQ=' 'sha256-guCW31U9SE7ecnvOgh4xtLdZyK8dw7+BS59hwvtVA5o=' 'sha256-menperf4MpG8xBGy+65FE61YlE9XI9KCnzsXGfian1E=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0=' 'unsafe-hashes' 'sha256-XP9n82yfg3edQu6qZbRDLbYhfWH96B7VxUiQKWKb9ok='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-4szjELNzTJlvheLvYqbsIb3rC+fpnfi/wIXYBeeJq70=' 'sha256-L0dERyI3SD5/ScoAa20BjRbP66SMP0QZjUmHgp6iZyI=' 'sha256-NBHwBF9NzzgwNyeQNQGKQj4cbi7kCPkEtOSOy0jQyCY=' 'sha256-XxdLYkE30+T0zW7dr7U8JFVVbTTP3waYlMK0VYezIeQ=' 'sha256-guCW31U9SE7ecnvOgh4xtLdZyK8dw7+BS59hwvtVA5o=' 'sha256-menperf4MpG8xBGy+65FE61YlE9XI9KCnzsXGfian1E=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0=' 'unsafe-hashes' 'sha256-XP9n82yfg3edQu6qZbRDLbYhfWH96B7VxUiQKWKb9ok='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -7291,6 +7291,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
   // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // 'pick' does the same and never starts by itself, even there: it waits in that page's list to be chosen.
   // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
@@ -7304,7 +7305,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
-    ['poison-rain', 'POISON RAIN', 'named'],
+    ['poison-rain', 'POISON RAIN', 'pick'], // (owner, 2026-12-23: out of auto play)
     ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
@@ -7325,12 +7326,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const where = location.pathname.replace(/index\.html$/, ''); // the whole path: a game in its own folder isn't the Templum
   const flags = (document.body && document.body.dataset) || {};
   // the play order here, as places in SONGS: the page's opening songs, then everything else as usual
-  const opening = (flags.songs || '')
+  const named = (flags.songs || '')
     .split(/\s+/)
     .map(f => SONGS.findIndex(s => s[0] === f))
     .filter(n => n >= 0);
+  const picked = n => SONGS[n][2] === 'pick';
+  const opening = named.filter(n => !picked(n));
   const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
   const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
+  const LIST = [...ORDER, ...named.filter(picked)]; // what the player shows
   const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
@@ -7349,6 +7353,11 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
   };
+  // a saved place in a song that only plays when chosen: start the queue instead
+  if (picked(st.i)) {
+    st.i = ORDER[0];
+    st.t = 0;
+  }
   // a page with its own opening songs begins with them, unless this same page saved the place (a reload)
   if (opening.length && s0.p !== where) {
     st.i = opening[0];
@@ -7615,7 +7624,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<div class="row"><button type="button" class="pp" aria-label="Play the music"></button><button type="button" class="nx" aria-label="Next song">⏭</button>' +
       '<input type="range" min="0" max="100" step="1" aria-label="Music volume"></div>' +
       '<ol>' +
-      ORDER.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
+      LIST.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
       '</ol>';
     document.body.append(pop);
     const vol = pop.querySelector('input');
