@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dXQCIbacrQE0OizqZDx2v/AHXvldtamvxl1C66M26Og=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-o1lBocS6Krhz/WzCuC8L6iB9UJ2SFORHrQEh+Qdtpxk=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dXQCIbacrQE0OizqZDx2v/AHXvldtamvxl1C66M26Og=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-O81GX3QV9CvV+TObhYKgWd5vpSNUFQ5tsB8PPfioCUw=' 'sha256-o1lBocS6Krhz/WzCuC8L6iB9UJ2SFORHrQEh+Qdtpxk=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -3857,6 +3857,8 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's
    sound obeys (window.VS_VOLUME, event 'vs-volume', remembered), gold sparks that follow the cursor and burst on a
    click, and a dissolve between rooms. Costs nothing when idle: the spark canvas only draws while sparks are alive.
+   A page can stand alone, <body data-solo="cupid.html"> (the room it is; tools/build-home.py makes dist/home/snake/ that
+   way): no Rooms tabs or menu, no doors to other rooms, its own name in the bar, and on a phone a Menu of its own buttons.
    Its API is documented in one place, the VS namespace at the bottom of this file (VS.lore, VS.purr, VS.pet, VS.say ...);
    web/shared/kit.js starts that namespace with the helpers rooms need before chrome.js loads (VS.sayer, VS.LED_FONT). */
 (function () {
@@ -4013,11 +4015,16 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
     ['sleep.html', 'Sleep', '☾', 'Sleep sounds. The screen can go off.'],
     ['spirits.html', 'Spirits', '⚱', 'Twelve bottles. Pour one, lie back.'],
     ['https://www.wormcult.com/', 'Synesthesia', '≋', 'The synths. Sound you can see.'],
-    ['https://animuscult.github.io/black-dragon-v2-test/', 'Black Dragon V2', '☋', 'The hypno-synth. Keys, stones, rites.'],
+    [
+      'https://animuscult.github.io/black-dragon-v2-test/',
+      'Black Dragon V2',
+      '☋',
+      'The hypno-synth. Keys, stones, rites.',
+    ],
     ['geometry.html', 'Geometry', '❋', 'Sacred geometry and mandalas.'],
     ['sigils.html', 'Sigils', '✧', 'Seals from your words. Cast the runes.'],
     ['systems.html', 'Systems', '△', 'Spells, taught. Abracadabra first.'],
-    ['engine.html', 'Engine', '⚙︎', 'The dome machine. Scry with him.'],
+    ['engine.html', 'Engine', '⚙︎', 'Something got into the dome. You drive.'],
     ['radio.html', 'Radio', '⌁', 'Live voices from everywhere.'],
     ['compendium.html', 'Compendium', '☘', 'The library of plant medicine, A to Z.'],
     ['crystals.html', 'Crystals', '❖', 'A cave of stones. What each is for.'],
@@ -4027,13 +4034,16 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
     ['fortune.html', 'Fortune Booth', '⚅︎', 'Tea leaves, wax, dice, the wheel, the pendulum.'],
     ['paw.html', 'Monkey’s Paw', '☜︎', 'Three wishes. All of them wrong.'],
     ['snake/', 'Royal Pastime of Cupid', '➳︎', 'Race the cat round a snake for all the gold. From about 1810.'],
+    ['pearl.html', 'The Pearl', '◍', 'Free game preview. Tap the egg.'],
+    ['bigworm.html', 'Big Worm', '§', 'Free game preview. Eat everything.'],
     ['library.html', 'Library', '❦', 'Rare old books, whole. The Voynich first.'],
     ['mind.html', 'Mind to Mind', '⚭', 'Two minds, one sealed card. The ganzfeld.'],
     ['eyes.html', 'Eyes', '⦿', 'Every eye colour, the readings, the lore.'],
     ['numogram.html', 'Numogram', '⌬', 'The decimal labyrinth. Ten zones, one planchette.'],
   ];
   window.VS_ROOMS = ROOMS; // the Templum's floating doors read this, so a new room shows up there too
-  const page = (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
+  const solo = (document.body && document.body.dataset.solo) || ''; // a page on its own, outside the house
+  const page = solo || (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
   const here =
     {
       'pairs.html': 'tarot.html',
@@ -4120,7 +4130,7 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
         'library.html',
       ],
     ],
-    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'snake/']],
+    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'snake/', 'pearl.html', 'bigworm.html']],
   ];
 
   /* ---------- styles (added last, so they win) ---------- */
@@ -4216,17 +4226,37 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-sheet.vs-drop .vs-x { width: 34px; height: 34px; font-size: 15px; }
 .vs-sheet.vs-drop .vs-sh-fams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
 .vs-sheet.vs-drop .vs-sh-rooms { grid-template-columns: 1fr; gap: 2px; }
-.vs-sheet.vs-drop .vs-sh-rooms a { min-height: 46px; padding: 6px 10px; border-color: transparent; background: none; font-size: 17px; }
+.vs-sheet.vs-drop .vs-sh-rooms a { min-height: 42px; padding: 3px 10px; border-color: transparent; background: none; font-size: 17px; }
 .vs-sheet.vs-drop .vs-sh-rooms a:hover, .vs-sheet.vs-drop .vs-sh-rooms a:focus-visible { background: rgba(214,164,67,.1); border-color: rgba(214,164,67,.3); }
 .vs-sheet.vs-drop .vs-sh-rooms a[aria-current="page"] { border-color: rgba(240,214,143,.7); background: rgba(214,164,67,.13); }
 .vs-sheet.vs-drop .vs-sh-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vs-sheet.vs-drop .vs-sh-close, .vs-sheet.vs-drop .vs-sh-th, .vs-sheet.vs-drop .vs-sh-tools { display: none; }
 @media (max-width: 1000px) { .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* every family in sight at once: four side by side */
+@media (min-width: 1001px) { .vs-sheet.vs-drop { width: min(1080px, calc(100vw - 20px)); } .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* going to another room: the screen dims (not black), names where you're going, and never stays dim */
 .vs-going { position: fixed; left: 50%; top: 50%; z-index: 9999; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; color: #f3e6c4; font: italic 400 18px/1.2 "IM Fell English", Georgia, serif; opacity: 0; transition: opacity .3s ease .15s; }
 .vs-going i { font-style: normal; font-size: 30px; color: #f0c76a; text-shadow: 0 0 18px rgba(240,190,90,.7); animation: vsGo 1.6s ease-in-out infinite; }
 .vs-going.on { opacity: 1; }
 @keyframes vsGo { 50% { opacity: .45; transform: scale(.92); } }
+body[data-solo] .bar .vs-vol { margin-left: auto; }
+/* the way back to the house from a page on its own: a solid gold Menu and the link beside it, always there (this bar never fades) */
+body[data-solo] .bar .vs-menu { display: inline-flex; height: 34px; padding: 0 14px 0 12px; font-weight: 600; color: #2a1405 !important; background: linear-gradient(#ffe9b0, #d9a748) !important; border: 1px solid #fff0c4 !important; box-shadow: 0 0 16px rgba(255,205,110,.35); }
+body[data-solo] .bar .vs-menu:hover, body[data-solo] .bar .vs-menu[aria-expanded="true"] { background: linear-gradient(#fff3d0, #e9bd62) !important; box-shadow: 0 0 24px rgba(255,205,110,.6); }
+body[data-solo] .bar .vs-menu svg { color: #2a1405; }
+.bar > a.vs-home { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 6px; font: 500 11.5px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em !important; color: #ffe9b0 !important; opacity: 1 !important; text-decoration: none; white-space: nowrap; border: 0; background: none; }
+.bar > a.vs-home:hover, .bar > a.vs-home:focus-visible { color: #fff !important; text-decoration: underline; text-underline-offset: 4px; }
+body[data-solo].vs-quiet .bar { opacity: 1; }
+@media (max-width: 1239px) { body[data-solo] .bar h1 { display: none !important; } }
+@media (min-width: 761px) and (max-width: 1100px) { .bar > a.vs-home { padding: 0 2px; } }
+@media (min-width: 761px) and (max-width: 940px) { body[data-solo] .vs-mus .lb, body[data-solo] .bar .vs-pow { font-size: 0 !important; gap: 0; } body[data-solo] .bar .motion-btn { font-size: 9px !important; } body[data-solo] .bar .vs-vol svg { display: none; } }
+@media (min-width: 761px) and (max-width: 800px) { body[data-solo] .bar .vs-pow { display: none !important; } }
+@media (max-width: 340px) { body[data-solo] .bar .vs-menu svg { display: none; } }
+@media (max-width: 372px) { body[data-solo] .bar .vs-menu { padding: 0 8px; letter-spacing: .06em; gap: 6px; } .bar > a.vs-home { padding: 0; font-size: 10.5px; letter-spacing: 0 !important; } body[data-solo] .bar .vs-vol svg { display: none; } }
+@media (min-width: 1240px) and (max-width: 1439px) { body[data-solo] .bar h1 { font-size: 15px !important; } }
+body[data-solo] .vs-sheet .vs-sh-home a { border-color: rgba(240,214,143,.7); background: rgba(214,164,67,.16); }
+@media (min-width: 761px) and (max-width: 1060px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
+@media (min-width: 1000px) { body[data-solo] .bar h1 { display: block !important; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 @media (max-width: 760px) { .bar .vs-rooms { display: none !important; } .bar .vs-menu { display: inline-flex; } .bar .vs-menu .vs-here span { display: none; } .bar .vs-vol { margin-left: auto; } }
 /* power: every room switches off and on from the bar */
 .bar .vs-pow { display: inline-flex !important; align-items: center; gap: 7px; flex: none; font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase; color: rgba(238,228,203,.7) !important; background: none !important; border: 0 !important; padding: 6px 6px !important; cursor: pointer; white-space: nowrap; }
@@ -4359,6 +4389,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         const h = a.getAttribute('href') || '';
         if (ROOMS.some(([r]) => r === h || (r === './' && (h === './' || h === 'index.html')))) a.remove();
       });
+    }
+    if (bar && !solo) {
       const nav = document.createElement('nav');
       nav.className = 'vs-rooms';
       nav.setAttribute('aria-label', 'Rooms');
@@ -4377,7 +4409,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!document.body.dataset.novol) {
       const l = document.createElement('label');
       l.className = 'vs-vol' + (bar ? '' : ' float');
-      l.title = 'Volume (every room)';
+      l.title = solo ? 'Volume' : 'Volume (every room)';
       l.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="vs-roll"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" step="1" aria-label="Volume"></span>`;
       const inp = l.querySelector('input'),
         cv = l.querySelector('canvas'),
@@ -4593,7 +4625,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         burst(e.clientX, e.clientY, 26);
         fade.classList.add('on');
         window.VS_FADE_OUT(calm ? 60 : 220);
-        const to = ROOMS.find(([h]) => a.getAttribute('href') === h);
+        const to = ROOMS.find(([h]) => (a.getAttribute('href').replace(/^\.\.\//, '') || './') === h);
         going.innerHTML = to ? `<i aria-hidden="true">${to[2]}</i>${to[1]}` : '';
         going.classList.add('on');
       } catch (er) {}
@@ -4633,7 +4665,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
     // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
     try {
-      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
@@ -4658,7 +4690,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7.05 6.05a7.5 7.5 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const veil = document.createElement('div');
     veil.className = 'vs-offveil';
-    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the room.</button>`;
+    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the ${solo ? 'game' : 'room'}.</button>`;
     document.body.append(veil);
     let btn = null;
     if (bar) {
@@ -4666,7 +4698,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       btn.type = 'button';
       btn.className = 'vs-pow';
       btn.innerHTML = '<i aria-hidden="true"></i>Power';
-      btn.title = 'Switch this room off and on';
+      btn.title = `Switch this ${solo ? 'game' : 'room'} off and on`;
       btn.setAttribute('aria-pressed', 'true');
       const v = bar.querySelector('.vs-vol');
       v ? v.before(btn) : bar.append(btn);
@@ -4677,7 +4709,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       document.body.classList.toggle('vs-off', !on);
       if (btn) {
         btn.setAttribute('aria-pressed', String(on));
-        btn.title = on ? 'Switch this room off' : 'Switch this room on';
+        btn.title = `Switch this ${solo ? 'game' : 'room'} ${on ? 'off' : 'on'}`;
       }
       dispatchEvent(new CustomEvent('vs-power', { detail: { on } }));
       if (!on) {
@@ -4975,6 +5007,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   }
 
   /* ---------- the phone menu ---------- */
+  // (a page on its own, like the snake game, has a gold Menu at every size: the main site first, its own buttons, then the rooms)
   function menu(bar) {
     const cur = ROOMS.find(([h]) => h === here) || ROOMS[0];
     const btn = document.createElement('button');
@@ -4982,39 +5015,63 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     btn.className = 'vs-menu';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`;
-    btn.title = 'All the rooms';
-    btn.setAttribute('aria-label', `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
+    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${solo ? 'Menu' : `Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`}`;
+    btn.title = solo ? 'Menu' : 'All the rooms';
+    btn.setAttribute('aria-label', solo ? 'Menu' : `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
     bar.prepend(btn);
+    if (solo) {
+      const a = document.createElement('a');
+      a.className = 'vs-room vs-home';
+      a.href = '../';
+      a.innerHTML = '<span aria-hidden="true">‹</span>Main site';
+      a.title = 'Back to Varanus Salvation';
+      btn.after(a);
+      bar.classList.add('vs-tight');
+    }
     const sh = document.createElement('div');
     sh.className = 'vs-sheet';
     sh.hidden = true;
     sh.setAttribute('role', 'dialog');
     sh.setAttribute('aria-modal', 'true');
-    sh.setAttribute('aria-label', 'Rooms');
+    sh.setAttribute('aria-label', solo ? 'Menu' : 'Rooms');
     // the rooms in families (a room not listed yet lands in More, so a new page always shows up)
     const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Templum's wings read them too)
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
       more = ROOMS.filter(([h]) => !placed.has(h)).map(([h]) => h);
     if (more.length) FAMS.push(['More', more]);
+    // from a page on its own the rooms are one folder up
+    const to = h => (!solo || /^https?:/.test(h) ? h : h === here ? './' : '../' + h.replace('./', ''));
     const tile = ([h, n, g, d]) =>
-      `<a class="vs-room" href="${h}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
+      `<a class="vs-room" href="${to(h)}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
     const byHref = Object.fromEntries(ROOMS.map(r => [r[0], r]));
-    sh.innerHTML =
-      `<div class="vs-sh-top"><h2>Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small></h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>` +
+    const top = h =>
+        `<div class="vs-sh-top"><h2>${h}</h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>`,
+      own = '<div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>';
+    const alone = () =>
+      top(`Menu<small>${cur[1]}</small>`) +
+      `<div class="vs-sh-rooms vs-sh-home">${tile(['./', 'Varanus Salvation', byHref['./'][2], 'Back to the main site.'])}</div>` +
+      `<h2 class="vs-sh-th">This game</h2>${own.replace(/<button.*/, '')}<nav aria-label="Rooms"><div class="vs-sh-fams">${fams()}</div></nav>${own.replace(/^.*?<button/, '<button')}`;
+    const all = () =>
+      top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
       `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
+      fams() +
+      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
+    const fams = () =>
       FAMS.map(([name, hs]) => {
         const rs = hs.map(h => byHref[h]).filter(Boolean);
         return rs.length
           ? `<section><h3>${name}</h3><div class="vs-sh-rooms">${rs.map(tile).join('')}</div></section>`
           : '';
-      }).join('') +
-      `</div></nav><h2 class="vs-sh-th">This room</h2><div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>`;
+      }).join('');
+    sh.innerHTML = solo ? alone() : all();
     document.body.append(sh);
     const tools = sh.querySelector('.vs-sh-tools');
+    // an iPhone has no full screen for pages: no button that does nothing
+    const fs = bar.querySelector('#fsBtn');
+    if (fs && !document.documentElement.requestFullscreen) fs.style.setProperty('display', 'none', 'important');
     // the tools heading hides itself when the room has no buttons of its own
     const syncHead = () => {
-      sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
+      if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
     };
     const phone = matchMedia('(max-width: 760px)');
     const open = () => {
@@ -5032,47 +5089,61 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       sh.hidden = false;
       sh.scrollTop = 0;
       void sh.offsetWidth;
-      sh.classList.add('on'); // no waiting on a frame: a paused frame once left the menu invisible over the whole screen btn.setAttribute('aria-expanded', 'true');
+      sh.classList.add('on'); // no waiting on a frame: a paused frame once left the menu invisible over the whole screen
+      btn.setAttribute('aria-expanded', 'true');
       // a phone's Back gesture closes the menu instead of leaving the page
       if (!drop && !pushed) {
         try {
-          history.pushState({ vsRooms: 1 }, '');
+          if (!isMenu()) {
+            history.replaceState({ ...history.state, vsBase: 1 }, '');
+            history.pushState({ vsRooms: 1 }, '');
+          }
           pushed = true;
+          left = false;
         } catch (e) {}
       }
       sh.querySelector('.vs-x').focus({ preventScroll: true });
     };
-    let pushed = false;
-    const close = fromBack => {
+    // opening the menu on a phone adds a step for Back to undo. Closing it by hand takes that step off again; pressing one
+    // of the page's own buttons must not (going back puts the page where it was scrolled, and cancels a reload or a link the
+    // button just started), so the step stays behind (`left`) and the next Back walks straight over it
+    const isMenu = () => !!(history.state && history.state.vsRooms);
+    let pushed = false,
+      left = isMenu(); // the page was reloaded, or come back to, on that step
+    const close = how => {
       if (sh.hidden) return;
       sh.classList.remove('on');
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(() => {
         if (!sh.classList.contains('on')) sh.hidden = true;
       }, 230);
-      if (pushed && fromBack !== true) {
-        pushed = false;
+      const was = pushed;
+      pushed = false;
+      if (was && how === 'tool') left = true;
+      else if (was && how !== 'back')
         try {
           history.back();
         } catch (e) {}
-      } else pushed = false;
     };
     const shut = () => {
       sh.classList.remove('on');
       sh.hidden = true;
       btn.setAttribute('aria-expanded', 'false');
+      if (pushed) left = true;
       pushed = false;
     }; // instant, for leaving the page
     window.VS_ROOMS_SHUT = shut;
     addEventListener('popstate', () => {
-      if (pushed) {
-        pushed = false;
-        close(true);
+      if (pushed) return close('back');
+      if (!left) return;
+      if (isMenu() || (history.state && history.state.vsBase)) {
+        left = false;
+        history.back();
       }
     });
     btn.addEventListener('click', open);
-    sh.querySelector('.vs-x').addEventListener('click', close);
-    sh.querySelector('.vs-sh-close').addEventListener('click', close);
+    sh.querySelector('.vs-x').addEventListener('click', () => close());
+    sh.querySelector('.vs-sh-close').addEventListener('click', () => close());
     sh.addEventListener('click', e => {
       if (e.target === sh) close();
     });
@@ -5084,7 +5155,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       },
       true
     );
-    tools.addEventListener('click', () => setTimeout(close, 0)); // a tool does its job, then the sheet gets out of the way
+    // a tool does its job, then the sheet gets out of the way (on the way down: Music keeps its click to itself)
+    tools.addEventListener('click', e => e.target !== tools && setTimeout(close, 0, 'tool'), true);
     addEventListener(
       'keydown',
       e => {
@@ -5121,6 +5193,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // the room names show in the bar when they all fit; when they don't, the ROOMS button takes their place
     const nav = bar.querySelector('.vs-rooms');
     const fit = () => {
+      if (solo) return;
       if (phone.matches || !nav) {
         bar.classList.add('vs-tight');
         return;
@@ -5167,7 +5240,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     };
     let seen = true;
     try {
-      seen = !!localStorage.getItem('vs-rooms-hint');
+      seen = !!solo || !!localStorage.getItem('vs-rooms-hint');
     } catch (e) {}
     if (!seen)
       hint.t = setTimeout(() => {
@@ -5292,7 +5365,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!c || !lvol()) return;
     if (!LX.purrTried) {
       LX.purrTried = true;
-      for (const f of ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
+      // (a page on its own doesn't carry his recordings: there it is the synth purr)
+      for (const f of solo ? [] : ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
         try {
           const r = await fetch('cat/' + f);
           if (!r.ok) continue;
@@ -5452,7 +5526,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       if (typed.endsWith(w)) {
         typed = '';
         if (window.VS_NOPAW && window.VS_NOPAW()) return;
-        if (w === 'sator' && /systems\.html$/.test(location.pathname)) return; // there it's the rite itself
+        if (w === 'sator' && (solo || /systems\.html$/.test(location.pathname))) return; // there it's the rite itself
         if (w === 'purr') {
           window.VS_PURR(4, 0.5);
           window.VS_SAY('Fine. Since you asked nicely.', 3200);
@@ -5713,10 +5787,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
    It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting, and on any other page it fades out
    the moment something else makes sound (a room's Play, a film, his drone, the Parlour's keys) and fades back in when that
    sound stops. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
+   A page can name the songs it opens with, <body data-songs="hey-snake phi">: they play first, the rest follow in the
+   usual order, and arriving there starts its first song (a reload carries on). <body data-fxover> keeps the music
+   playing under that page's own effects; power off and films still rest it. (The Game of the Snake uses both.)
    Built onto every page after chrome.js by tools/build-home.py (inside <script id="vs-chrome">).
    The songs: web-size MP3s in web/home/songs/ (made from her WAVs with ffmpeg, 128k). To change them, edit SONGS. */
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
+  // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // 'pick' does the same and never starts by itself, even there: it waits in that page's list to be chosen.
+  // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
     ['hey-cinematics', 'HEY (CINEMATICS)'],
@@ -5729,6 +5809,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
+    ['poison-rain', 'POISON RAIN', 'pick'], // (owner, 2026-12-23: out of auto play)
+    ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
   const MUSIC_ROOMS = [
@@ -5745,6 +5827,19 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   ];
   if (window.__vsMusic || !window.Audio || !SONGS.length) return;
   const page = location.pathname.split('/').pop() || 'index.html';
+  const where = location.pathname.replace(/index\.html$/, ''); // the whole path: a game in its own folder isn't the Templum
+  const flags = (document.body && document.body.dataset) || {};
+  // the play order here, as places in SONGS: the page's opening songs, then everything else as usual
+  const named = (flags.songs || '')
+    .split(/\s+/)
+    .map(f => SONGS.findIndex(s => s[0] === f))
+    .filter(n => n >= 0);
+  const picked = n => SONGS[n][2] === 'pick';
+  const opening = named.filter(n => !picked(n));
+  const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
+  const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
+  const LIST = [...ORDER, ...named.filter(picked)]; // what the player shows
+  const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
     FADE_IN = 2.4; // seconds
@@ -5762,11 +5857,21 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
   };
+  // a saved place in a song that only plays when chosen: start the queue instead
+  if (picked(st.i)) {
+    st.i = ORDER[0];
+    st.t = 0;
+  }
+  // a page with its own opening songs begins with them, unless this same page saved the place (a reload)
+  if (opening.length && s0.p !== where) {
+    st.i = opening[0];
+    st.t = 0;
+  }
   const save = () => {
     try {
       // the place in the song: the player's own once it has loaded and found its place, else where this page picked it up
       const t = a.readyState >= 1 && !pending ? a.currentTime : st.t;
-      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t }));
+      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where }));
     } catch (e) {}
   };
 
@@ -5799,7 +5904,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     paint();
   };
   a.addEventListener('ended', () => {
-    cue(st.i + 1);
+    cue(after(st.i));
     save();
     if (level > 0) play();
   });
@@ -5807,7 +5912,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // a missing file: step on to the next song rather than going quiet for good
     if (!a.src) return;
     setTimeout(() => {
-      cue(st.i + 1);
+      cue(after(st.i));
       if (level > 0) play();
     }, 1500);
   });
@@ -5894,7 +5999,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const TICK = 0.12;
   let pageSound = false;
   const tick = () => {
-    const live = webLevel() > 0.004; // about -48 dB: a real sound, not a denormal or a faded tail
+    // about -48 dB: a real sound, not a denormal or a faded tail
+    const live = flags.fxover == null && webLevel() > 0.004;
     loudFor = live ? loudFor + TICK : 0;
     quietFor = live ? 0 : quietFor + TICK;
     // Web Audio counts after half a second of sound (a click or a single chime doesn't send the music away),
@@ -5993,7 +6099,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const on = st.on && (!MUSIC_ROOMS.includes(page) || force);
     pp.textContent = on ? '❚❚ Pause' : '▶ Play';
     pp.setAttribute('aria-label', on ? 'Pause the music' : 'Play the music');
-    pop.querySelectorAll('li button').forEach((b, n) => b.setAttribute('aria-current', String(n === st.i)));
+    pop.querySelectorAll('li button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.n === st.i)));
   }
   function mount() {
     if (btn) return;
@@ -6022,7 +6128,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<div class="row"><button type="button" class="pp" aria-label="Play the music"></button><button type="button" class="nx" aria-label="Next song">⏭</button>' +
       '<input type="range" min="0" max="100" step="1" aria-label="Music volume"></div>' +
       '<ol>' +
-      SONGS.map(([, t], n) => `<li><button type="button" data-n="${n}">${t}</button></li>`).join('') +
+      LIST.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
       '</ol>';
     document.body.append(pop);
     const vol = pop.querySelector('input');
@@ -6062,7 +6168,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       save();
       go();
     };
-    pop.querySelector('.nx').addEventListener('click', () => pick(st.i + 1));
+    pop.querySelector('.nx').addEventListener('click', () => pick(after(st.i)));
     pop.querySelectorAll('li button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n)));
     const place = () => {
       const r = btn.getBoundingClientRect();
@@ -6070,7 +6176,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.right - w)) + 'px';
       if (r.top > innerHeight / 2) {
         pop.style.top = '';
-        pop.style.bottom = innerHeight - r.top + 8 + 'px';
+        // (on a phone the button can sit below the fold of the Rooms list: the panel still opens on the screen)
+        pop.style.bottom = Math.max(10, innerHeight - r.top + 8) + 'px';
       } else {
         pop.style.bottom = '';
         pop.style.top = r.bottom + 8 + 'px';
