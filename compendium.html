@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l87IDF83s2ZUwRn38apf1f4TLUOkiGJ2PrBypwMB7O8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-Ic9X5Zx5vnHkdJ+gzOc2iC7oj6R1vuXoilNXuEtl/wk=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Vw+g4jcwKk4CT0xXkcN7tc8YMYKP1tMHnA9RFIzmIzM=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-Ic9X5Zx5vnHkdJ+gzOc2iC7oj6R1vuXoilNXuEtl/wk=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -2459,7 +2459,7 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
         if (!bar) return;
         if (home.parentNode) home.replaceWith(label);
         label.classList.remove('vs-hang');
-        label.style.zIndex = '';
+        label.style.zIndex = label.style.right = '';
         roll.classList.remove('vs-slim');
         const full = () => bar.scrollWidth > bar.clientWidth + 1 || label.getBoundingClientRect().right > innerWidth;
         if (innerWidth <= 760) return void (full() && roll.classList.add('vs-slim'));
@@ -2471,6 +2471,10 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
         }
         label.style.setProperty('--barh', Math.round(bar.getBoundingClientRect().bottom) + 'px');
         label.style.zIndex = getComputedStyle(bar).zIndex;
+        // not over a side panel's title: beside it
+        const side = document.querySelector('.side')?.getBoundingClientRect(),
+          over = side && side.width > 0 && side.top < 110 && side.right > innerWidth - 20 && side.left > 260;
+        label.style.right = over ? Math.round(innerWidth - side.left + 8) + 'px' : '';
         label.classList.add('vs-hang');
         label.replaceWith(home);
         document.body.append(label);
