@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-qf+1zsxrZI+Qn/WGu0zsKcyUXT7f7/nwdvpM793m7iI=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-KUR7828r7wCV4Rvcv5wFhKrpDfiJZC9gmTQfAlzSh0A=' 'sha256-UrpSYogRmluGQFhkvGtc8kRM3rUsyAUImWog0KuXfQk=' 'sha256-dk1ABNDnccHEpPsJ46K8l1saEAht3Bf2vWH6WTdH21g=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -302,6 +302,9 @@ body[data-board='stars'] #n63 {
 .spot:hover {
   fill: rgba(168, 50, 79, 0.2);
 }
+.spot:active {
+  fill: rgba(74, 20, 32, 0.42);
+}
 .spot:focus {
   outline: none;
 }
@@ -529,13 +532,18 @@ body.vs-off .cube {
   font: 400 21px/1.1 var(--display);
   letter-spacing: 0.02em;
   color: #fff8e6;
-  filter: drop-shadow(0 3px 4px rgba(43, 20, 12, 0.35));
+  filter: drop-shadow(0 4px 0 #6d1f33) drop-shadow(0 4px 4px rgba(43, 20, 12, 0.4)); /* it stands up off the card */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .go:hover:not(:disabled) {
   border-image-source: url(cupid-art-plate2.svg);
 }
 .go:active:not(:disabled) {
-  transform: translateY(2px);
+  transform: translateY(4px);
+  filter: drop-shadow(0 0 0 #6d1f33) drop-shadow(0 1px 1px rgba(43, 20, 12, 0.5)) brightness(0.93);
 }
 .go:disabled {
   opacity: 0.5;
@@ -554,6 +562,16 @@ body.vs-off .cube {
 }
 .lite:hover {
   background: #f3e2bd;
+}
+.lite:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 3px 6px rgba(74, 44, 32, 0.45),
+    inset 0 0 0 3px #e2cb9b;
+}
+.bar button:active {
+  transform: translateY(1px);
+  background: rgba(214, 164, 67, 0.3);
 }
 :is(.go, .lite, input, select):focus-visible {
   outline: 2.5px solid var(--wine);
@@ -670,6 +688,38 @@ body.vs-off .cube {
   position: relative;
   perspective: 520px;
 }
+/* the dice can be picked up: hold them and they rattle, let go and they're thrown */
+#dice.yours {
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#dice.yours:hover .die {
+  translate: 0 -2px;
+}
+#dice.yours:active .die,
+#dice.held .die {
+  scale: 0.93;
+}
+#dice.held {
+  cursor: grabbing;
+}
+.motion-full #dice.held .die {
+  animation: rattle 0.13s linear infinite alternate;
+}
+.motion-full #dice.held .die + .die {
+  animation-duration: 0.17s;
+}
+@keyframes rattle {
+  from {
+    transform: translate(-5px, 3px) rotate(-9deg);
+  }
+  to {
+    transform: translate(5px, -6px) rotate(10deg);
+  }
+}
 .motion-full .landed .die {
   animation: snap 0.4s ease-out;
 }
@@ -738,6 +788,141 @@ body.vs-off .cube {
   font-style: italic;
   color: var(--rose);
   font-size: 20px;
+}
+
+/* the rude valentine: who gets it, then the thing itself, brought by two harpists */
+#pick {
+  position: absolute;
+  z-index: 11;
+  left: 50%;
+  top: 50%;
+  width: min(430px, calc(100vw - 48px));
+  translate: -50% -50%;
+  padding: 30px 26px 24px;
+  text-align: center;
+  outline: none;
+}
+.motion-full #pick {
+  animation: open 0.42s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+#pick h3 {
+  margin: 0 0 14px;
+  font: 400 27px/1.05 var(--display);
+}
+#pick .lite {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 0 12px;
+  width: 100%;
+  margin-top: 9px;
+  padding: 7px 14px 7px 9px;
+  text-align: left;
+  font-size: 19px;
+  touch-action: manipulation;
+}
+#pick svg {
+  grid-row: 1 / 3;
+  width: 46px;
+  height: 48px;
+}
+#pick small {
+  font-size: 15px;
+  color: var(--rose);
+}
+#card.note {
+  padding: 34px 26px 24px;
+}
+.motion-full #card.note {
+  animation: drop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes drop {
+  from {
+    transform: translateY(-46vh) rotate(-14deg);
+  }
+  70% {
+    transform: rotate(1.5deg);
+  }
+}
+#card.note p {
+  margin: 0;
+}
+#card.note .rude {
+  margin: 12px 0 14px;
+  font: 400 clamp(25px, 7vw, 33px) / 1.1 var(--display);
+  color: var(--wine);
+  text-wrap: balance;
+}
+#card.note .does {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid #dcc28c;
+  color: var(--rose);
+}
+.harpist {
+  position: absolute;
+  z-index: -2;
+  bottom: -14px;
+  right: calc(100% - 30px);
+  width: 232px;
+  aspect-ratio: 272 / 362;
+  scale: -1 1; /* the one on the left faces right */
+  cursor: pointer;
+}
+.harpist + .harpist {
+  right: auto;
+  left: calc(100% - 30px);
+  scale: 1;
+}
+.harpist img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.harpist .w {
+  width: 79.4%;
+  left: 63%;
+  top: -13%;
+  transform-origin: 15.7% 81.6%;
+}
+.harpist .w2 {
+  rotate: -34deg;
+}
+.motion-full .harpist .w {
+  animation: beat 1.5s ease-in-out infinite alternate;
+}
+.motion-full .harpist .w2 {
+  animation-delay: -0.2s;
+}
+@keyframes beat {
+  to {
+    transform: rotate(-13deg) scaleX(0.9);
+  }
+}
+.motion-full .harpist.played {
+  animation: played 0.4s ease-out;
+}
+@keyframes played {
+  25% {
+    transform: rotate(-2.4deg);
+  }
+  60% {
+    transform: rotate(1.4deg);
+  }
+}
+@media (max-width: 960px) {
+  .harpist,
+  .harpist + .harpist {
+    width: min(150px, 37vw);
+    bottom: calc(100% - 16px);
+    right: calc(50% + 14px);
+  }
+  .harpist + .harpist {
+    right: auto;
+    left: calc(50% + 14px);
+  }
 }
 
 /* opening, book, reading */
@@ -1335,6 +1520,7 @@ select {
     <div id="tools"><button type="button" class="lite" id="bZoom" aria-pressed="false">Zoom in</button><button type="button" class="lite" id="bRead" hidden>My answer</button></div>
   </section>
   <div id="cat" aria-hidden="true"><i></i><p></p></div>
+  <div id="pick" class="enamel" role="dialog" aria-labelledby="pickH" tabindex="-1" hidden></div>
   <div id="card" class="enamel" role="dialog" aria-label="The space" hidden></div>
 </div>
 <div id="live" class="sr" aria-live="polite"></div>
@@ -1343,7 +1529,7 @@ select {
   <div class="box enamel">
     <h2>The Royal Pastime of Cupid<small>or Entertaining Game of the Snake</small></h2>
     <div id="menu">
-      <p>A real gambling game from about 1810. Race the cat round a snake. Whoever lands on 63 first takes everybody’s gold.</p>
+      <p>A real gambling game from about 1810. Race the cat round a snake and send rude valentines on the way. Whoever lands on 63 first takes everybody’s gold.</p>
       <button type="button" class="go" id="mResume" hidden>Carry on</button>
       <div class="row" style="margin-top: 22px"><button type="button" class="go" id="mPlay">Play</button></div>
       <div class="row"><button type="button" class="lite" id="mTwo">Two phones</button><button type="button" class="lite" id="mAsk">Ask it about love</button><button type="button" class="lite" id="mBoard">Board: Garden</button><button type="button" class="lite" id="mBook">How to play</button></div>
@@ -1381,12 +1567,16 @@ select {
    The printed board of about 1810, every rule as it stands there; research/CUPID-GAME.md has the sources and the few rulings
    that are ours. The page (web/home/cupid.html) plays back the list of events each call returns.
      const g = CupidEngine.create([{ name: 'You' }, { name: 'Ouija Cat' }]);
-     CupidEngine.throwDice(g, 4, 3)  → events; g.turn is whose throw is next; g.winner once someone reaches the garden. */
+     CupidEngine.throwDice(g, 4, 3)  → events; g.turn is whose throw is next; g.winner once someone reaches the garden.
+   One rule is not on the sheet (the owner's, 2026-12-23), and only in games made with { mean: true }: come to rest on a space
+   that does nothing and you send somebody a rude valentine. They go back 3 (or less), or pay you a stake if they haven't set off. When
+   there is a choice, g.ask = { seat, who } and nobody throws until CupidEngine.send(g, seat). */
 (function () {
   'use strict';
   const root = typeof window !== 'undefined' ? window : globalThis;
   const GARDEN = 63,
-    PURSE = 12;
+    PURSE = 12,
+    BACK = 3;
   // the spaces that do something when you come to rest on them
   const PLACES = Object.freeze({
     5: 'bridge',
@@ -1409,6 +1599,9 @@ select {
       turn: o.first ?? 0,
       throws: 0,
       winner: null,
+      mean: !!o.mean,
+      ask: null,
+      sent: 0,
       seats: seats.map(s => ({ ...s, at: 0, skip: 0, held: false, gold: purse - stake })),
     };
   }
@@ -1443,6 +1636,47 @@ select {
     g.seats[i].at = at;
   }
 
+  // where a valentine sends them: 3 back, or less if that's a Cupid, a space nobody stays on, or taken. (Never onto a Cupid: from
+  // there a seven rides him all the way home, and half the games ended like that.)
+  const PASSING = ['bridge', 'maze', 'coffin'];
+  function sentTo(g, k) {
+    const from = g.seats[k].at,
+      taken = n => isCupid(n) || PASSING.includes(PLACES[n]) || g.seats.some((s, i) => i !== k && s.at === n);
+    let n = Math.max(0, from - BACK);
+    while (n > 0 && n < from && taken(n)) n++;
+    return n;
+  }
+  // it has to do something: not to anybody stuck, or with nowhere to go back to, or at the start with nothing to pay
+  const canGet = (g, i) =>
+    g.seats
+      .map((s, k) => k)
+      .filter(k => k !== i && !g.seats[k].held && (g.seats[k].at ? sentTo(g, k) < g.seats[k].at : g.seats[k].gold));
+
+  function deliver(g, i, k, ev) {
+    const s = g.seats[k],
+      from = s.at,
+      e = { t: 'send', seat: i, to: k, from, at: sentTo(g, k), paid: 0, no: g.sent++ };
+    if (from) {
+      e.path = line(from, e.at);
+      s.at = e.at;
+    } else {
+      e.paid = Math.min(g.stake, s.gold);
+      s.gold -= e.paid;
+      g.seats[i].gold += e.paid;
+    }
+    ev.push(e);
+  }
+
+  function send(g, k) {
+    if (g.winner != null || !g.ask || !g.ask.who.includes(k)) return [];
+    const ev = [],
+      i = g.ask.seat;
+    g.ask = null;
+    deliver(g, i, k, ev);
+    pass(g, ev);
+    return ev;
+  }
+
   const everyoneHeld = g => g.seats.every(s => s.held);
 
   // passes the turn on, telling who sits it out
@@ -1465,7 +1699,7 @@ select {
   }
 
   function throwDice(g, a, b) {
-    if (g.winner != null) return [];
+    if (g.winner != null || g.ask) return [];
     const i = g.turn,
       s = g.seats[i],
       sum = a + b,
@@ -1537,11 +1771,25 @@ select {
         ev.push({ t: 'cross', seat: i, from: 59, to: 0, path: [0] });
       }
     }
+    if (g.mean && !place && !ev.some(e => e.t === 'table')) {
+      const who = canGet(g, i);
+      if (who.length === 1) deliver(g, i, who[0], ev);
+      else if (who.length) {
+        g.ask = { seat: i, who };
+        ev.push({ t: 'ask', seat: i, who });
+        return ev; // the turn waits for send()
+      }
+    }
     pass(g, ev);
     return ev;
   }
 
-  const api = { GARDEN, PURSE, PLACES, isCupid, create, throwDice, everyoneHeld };
+  // what a player can do next, as two numbers: a throw (4, 3), or who gets the valentine (0, seat)
+  const pips = n => Number.isInteger(n) && n >= 1 && n <= 6;
+  const can = (g, x, y) => g.winner == null && (g.ask ? x === 0 && g.ask.who.includes(y) : pips(x) && pips(y));
+  const move = (g, x, y) => (g.ask ? send(g, y) : throwDice(g, x, y));
+
+  const api = { GARDEN, PURSE, PLACES, isCupid, create, throwDice, send, sentTo, can, move, everyoneHeld };
   root.CupidEngine = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
@@ -1550,16 +1798,18 @@ select {
 <script id="vs-cupidlink">
 /* One game of the Snake on two phones: who may throw, and how the two stay in step. No network and no drawing in here
    (web/home/cupid.html carries the letters and plays the moves).
-   The rules are fixed once the dice are down, so all the phones share is the list of throws; each works out the rest with
-   CupidEngine. Letters may be lost, repeated or come in any order: every hello carries the sender's whole list, the longer
-   one wins, and if the two disagree the host's stands.
+   The rules are fixed once the dice are down, so all the phones share is the list of what the players did, as pairs: a throw
+   [4, 3], or who gets the rude valentine [0, seat]. Each works out the rest with CupidEngine. Letters may be lost, repeated or
+   come in any order: every hello carries the sender's whole list, the longer one wins, and if the two disagree the host's
+   stands.
      const l = CupidLink.create({ engine, host, me, name, send, change, full, cat, saved });
-     l.hello() now and then; l.hear(letter) for each one that comes; l.roll(a, b) to throw; l.mine() → may this phone throw? */
+     l.hello() now and then; l.hear(letter) for each one that comes; l.roll(a, b) to throw,
+     l.pick(seat) to send the valentine; l.mine() → is it this phone's go? */
 (function () {
   'use strict';
   const root = typeof window !== 'undefined' ? window : globalThis;
   const KINDS = ['you', 'cat', 'snake'],
-    LONGEST = 2000; // throws: far more than any game takes
+    LONGEST = 3000; // far more than any game takes
   const clean = (name, n) => {
     const s = String(name ?? '')
       .replace(/[\u0000-\u001f\u007f]+/g, ' ')
@@ -1569,6 +1819,7 @@ select {
     return !s || /^you$/i.test(s) ? 'Player ' + n : s; // "You" is whoever holds the phone
   };
   const die = n => Number.isInteger(n) && n >= 1 && n <= 6;
+  const step = (a, b) => (die(a) && die(b)) || (a === 0 && Number.isInteger(b) && b >= 0 && b < 6);
   const same = (x, y) => x[0] === y[0] && x[1] === y[1];
 
   function create(o) {
@@ -1577,7 +1828,7 @@ select {
       host = was ? was.host : !!o.host,
       me = was ? was.me : o.me,
       tell = what => o.change && o.change(what);
-    let game = null, // { no, id, first, seats: [{ name, kind, piece, by: 'h' | 'g' }], rolls: [[a, b]…] }
+    let game = null, // { no, id, first, seats: [{ name, kind, piece, by: 'h' | 'g' }], mean, rolls: [[a, b]…] }
       g = null, // the board after all of game.rolls
       friend = was && was.friend ? { ...was.friend, here: false } : null,
       covering = false;
@@ -1589,11 +1840,11 @@ select {
     function replay(t) {
       const b = E.create(
         t.seats.map(s => ({ ...s })),
-        { first: t.first }
+        { first: t.first, mean: t.mean }
       );
       for (const r of t.rolls) {
-        if (b.winner != null) return null;
-        E.throwDice(b, r[0], r[1]);
+        if (!E.can(b, r[0], r[1])) return null;
+        E.move(b, r[0], r[1]);
       }
       return b;
     }
@@ -1618,13 +1869,11 @@ select {
       const rolls = readRolls(v.rolls);
       if (!rolls) return null;
       const seats = v.seats.map((s, i) => ({ name: clean(s.name, i + 1), kind: s.kind, piece: s.piece, by: s.by }));
-      const t = { no: v.no, id: v.id, first: v.first, seats, rolls };
+      const t = { no: v.no, id: v.id, first: v.first, mean: v.mean === true, seats, rolls };
       return replay(t) && t;
     }
     const readRolls = r =>
-      Array.isArray(r) &&
-      r.length <= LONGEST &&
-      r.every(x => Array.isArray(x) && x.length === 2 && die(x[0]) && die(x[1]))
+      Array.isArray(r) && r.length <= LONGEST && r.every(x => Array.isArray(x) && x.length === 2 && step(x[0], x[1]))
         ? r.map(x => [x[0], x[1]])
         : null;
     const take = (t, what) => {
@@ -1647,7 +1896,10 @@ select {
       ];
       if (cat) seats.push({ name: 'Ouija Cat', kind: 'cat', piece: 2, by: 'h' });
       const no = game ? game.no + 1 : 1;
-      take({ no, id: me + ':' + no, first: Math.floor(Math.random() * seats.length), seats, rolls: [] }, 'game');
+      take(
+        { no, id: me + ':' + no, first: Math.floor(Math.random() * seats.length), mean: true, seats, rolls: [] },
+        'game'
+      );
       post();
     }
 
@@ -1656,7 +1908,8 @@ select {
       const mine = game.rolls,
         n = Math.min(mine.length, rolls.length);
       for (let i = 0; i < n; i++)
-        if (!same(mine[i], rolls[i])) return host ? post() : take({ ...game, rolls }, 'rolls'); // both threw while apart
+        if (!same(mine[i], rolls[i]))
+          return host ? post() : replay({ ...game, rolls }) && take({ ...game, rolls }, 'rolls'); // both threw while apart
       if (rolls.length < mine.length) return post();
       if (rolls.length > mine.length && replay({ ...game, rolls })) take({ ...game, rolls }, 'rolls');
     }
@@ -1705,12 +1958,12 @@ select {
         if (back) tell('friend');
       },
       roll(m, v) {
-        if (!friend || friend.id !== m.from || !die(v.a) || !die(v.b) || !Number.isInteger(v.n) || v.n < 0) return;
+        if (!friend || friend.id !== m.from || !step(v.a, v.b) || !Number.isInteger(v.n) || v.n < 0) return;
         const back = seen(m);
         if (!game || v.id !== game.id || v.n > game.rolls.length) hello();
         else if (v.n < game.rolls.length) {
           if (!same(game.rolls[v.n], [v.a, v.b])) (host ? post : hello)();
-        } else if (g.winner == null) add(v.a, v.b);
+        } else if (E.can(g, v.a, v.b)) add(v.a, v.b);
         if (back) tell('friend');
       },
       again(m, v) {
@@ -1725,7 +1978,7 @@ select {
     };
     function add(a, b) {
       game.rolls.push([a, b]);
-      E.throwDice(g, a, b);
+      E.move(g, a, b);
       tell('rolls');
     }
     function lost() {
@@ -1734,6 +1987,14 @@ select {
       tell('friend');
     }
     const mine = () => !!g && g.winner == null && (g.seats[g.turn].by === (host ? 'h' : 'g') || covering);
+
+    function act(a, b) {
+      if (!mine() || !E.can(g, a, b)) return false;
+      const n = game.rolls.length;
+      add(a, b);
+      send('roll', { id: game.id, n, a, b });
+      return true;
+    }
 
     return {
       host,
@@ -1765,13 +2026,8 @@ select {
         if (Object.hasOwn(HEAR, m.k)) HEAR[m.k](m, m.v);
       },
       // false if it isn't this phone's throw
-      roll(a, b) {
-        if (!mine()) return false;
-        const n = game.rolls.length;
-        add(a, b);
-        send('roll', { id: game.id, n, a, b });
-        return true;
-      },
+      roll: (a, b) => act(a, b),
+      pick: seat => act(0, seat),
       // throw for the friend while they're gone
       cover(on) {
         covering = !!on && !!friend && !friend.here;
@@ -2129,7 +2385,7 @@ select {
   const PLACES = {
     1: [
       'The Gate',
-      'First space. You’ve only just got here, so nothing happens.',
+      'First space. You’ve only just got here, so it’s a plain number.',
       'Too late to act like you’re not interested.',
     ],
     5: [
@@ -2139,12 +2395,12 @@ select {
     ],
     12: [
       'The Chair',
-      'The Bridge drops you off here. If you landed on it with your own throw, nothing happens.',
+      'The Bridge drops you off here. If you land on it with your own throw, it’s a plain number.',
       'Sit there and pretend you’re not checking your phone.',
     ],
     16: [
       'Dice: 6 and 1',
-      'Throw a 6 and a 1 on your first go and you jump here. Any other time, nothing happens.',
+      'Throw a 6 and a 1 on your first go and you jump here. Any other time, it’s a plain number.',
       'Beginner’s luck. Everyone hates you now.',
     ],
     18: [
@@ -2154,7 +2410,7 @@ select {
     ],
     26: [
       'Dice: 5 and 2',
-      'Throw a 5 and a 2 on your first go and you jump here. Any other time, nothing happens.',
+      'Throw a 5 and a 2 on your first go and you jump here. Any other time, it’s a plain number.',
       'Beginner’s luck. Everyone hates you now.',
     ],
     30: [
@@ -2165,7 +2421,7 @@ select {
     38: ['The Feast', 'Dinner with Cupid. Pay 1 gold and miss a turn.', 'He ordered the lobster and you got the bill.'],
     43: [
       'Dice: 4 and 3',
-      'Throw a 4 and a 3 on your first go and you jump here. Any other time, nothing happens.',
+      'Throw a 4 and a 3 on your first go and you jump here. Any other time, it’s a plain number.',
       'Beginner’s luck. Everyone hates you now.',
     ],
     46: ['The Labyrinth', 'Go back to 23.', 'Isn’t this the same person with a different haircut?'],
@@ -2194,7 +2450,52 @@ select {
     54: 'You’re in the net. Throw a seven to get out.',
     59: 'Start again from the beginning.',
   };
-  const PLAIN = ['Nothing here', 'Just a number. Wait there until your next turn.', ''];
+  const PLAIN = ['Nothing here', 'Just a number. Wait there until your next turn.', ''],
+    MEAN = [
+      'Just a number',
+      'Land here and you send somebody a rude valentine. They go back 3 spaces.',
+      'Pick whoever’s winning.',
+    ];
+  // the valentines
+  const RUDE = [
+    'Nobody asked for the guitar.',
+    'You left your socks on.',
+    'You forgot your wallet again.',
+    'My neighbours heard everything. They want a refund.',
+    'Your text said “k”.',
+    'I told my mother about you. She laughed.',
+    'Nice arrow. Shame about the aim.',
+    'I only came for the bread.',
+    'You said the wrong name. Twice.',
+    'You clapped when the plane landed.',
+    'I wore the good underwear for this?',
+    'Give me my hoodie back.',
+    'It lasted one song. It was a short song.',
+    'You liked your own photo. I saw.',
+    'I had an early morning, I said. It was Saturday.',
+    'I faked it. The laugh too.',
+    'You called the waiter “chief”.',
+    'Three hours and you didn’t ask me one question.',
+    'I’d invite you up, but I’ve seen you dance.',
+    'Roses are red. Stop calling.',
+    'Your ex warned me. We get lunch now.',
+    'You kiss with your eyes open. I checked.',
+    'You brought your own ketchup.',
+    'It’s not you. No, sorry, it is.',
+    'You told me about your podcast. In bed.',
+    'I gave you a fake number. You still texted it.',
+    'We should see other people. I’ve started.',
+    'You still owe me for the taxi.',
+    'You were my second choice. The first one was busy.',
+    'I’ve told everybody you’re my cousin.',
+    'I took my bra off for the wifi password.',
+    'You split the bill by who ate more chips.',
+    'You took a call. In the middle. From work.',
+    'I said I was washing my hair. I was at the bar.',
+    'You left me on read for nine days. I counted.',
+    'Come back to bed. My feet are cold and you’re cheap.',
+    'You winked at me and got both eyes.',
+  ];
   const KEY = { bridge: 5, altar: 18, fountain: 30, feast: 38, maze: 46, wood: 54, coffin: 59 };
 
   /* ---------- state ---------- */
@@ -2348,10 +2649,49 @@ select {
       hiss(0, 0.16, 160, 1.3);
       [4, 3, 2, 0].forEach((k, i) => pluck(pitch(k) / 2, 0.35 + i * 0.27, 0.16, 1.3));
     },
+    tap: () => {
+      pluck(330, 0, 0.07, 0.06);
+      hiss(0, 0.018, 2300, 0.3, 2);
+    },
+    thud: () => {
+      pluck(82, 0, 0.3, 0.18, 'sine');
+      hiss(0, 0.045, 380, 0.7, 1.4);
+    },
+    rattle: () => hiss(0, 0.04, 1900 + Math.random() * 1700, 0.42, 3),
+    harp: () => {
+      for (let i = 0; i < 12; i++) pluck(pitch(3 + i), i * 0.034, 0.085, 1.7);
+    },
+    paper: () => {
+      hiss(0, 0.13, 3600, 0.3, 0.8);
+      hiss(0.1, 0.05, 520, 0.6, 1.2);
+    },
     win: () => {
       for (let i = 0; i < 20; i++) pluck(pitch(3 + (i % 5) * 2 + Math.floor(i / 5) * 2), i * 0.085, 0.14, 1.8);
     },
   };
+
+  /* ---------- touch: a phone gives a little knock in the hand whenever something is pressed, lands or gets hit ---------- */
+  // iPhones have no vibrate(); flipping a hidden switch is the only knock they give a page
+  const knock = () => {
+    const l = document.createElement('label'),
+      i = Object.assign(document.createElement('input'), { type: 'checkbox' });
+    i.setAttribute('switch', '');
+    l.style.display = 'none';
+    l.append(i);
+    document.head.append(l);
+    l.click();
+    l.remove();
+  };
+  function buzz(p) {
+    if (!sounds || off() || navigator.userActivation?.hasBeenActive === false) return;
+    if (navigator.vibrate) navigator.vibrate(p);
+    else if ('ontouchstart' in window) knock();
+  }
+  addEventListener('pointerdown', e => {
+    if (!e.target.closest?.('button:not(:disabled), .spot, .yours, #card')) return;
+    SFX.tap();
+    buzz(9);
+  });
 
   /* ---------- drawing the numbers, the rules and the pieces over the picture ---------- */
   const svg = $('svg');
@@ -3052,6 +3392,8 @@ select {
     meetYou: ['Move.', 'That’s my seat. Off.'],
     meetCat: ['I know where you sleep.', 'Oh, you’re SO dead.'],
     over: ['You missed a whole garden.', 'Use your fingers if you can’t count.'],
+    gotOne: ['I’m keeping this for court.', 'Who taught you to write?', 'I’m telling everyone you sent this.'],
+    sentYou: ['I wrote that one in the bath.', 'Read it out. Do the voice.', 'There’s more where that came from.'],
     woke: [
       'I wasn’t asleep. One of my eyes was open.',
       'It’s your throw. It’s been your throw for ages.',
@@ -3143,18 +3485,83 @@ select {
   }
   let cardDone = null;
   function openCard(n, look) {
-    const [name, does, love] = PLACES[n] || PLAIN,
+    const [name, does, love] = PLACES[n] || (G && G.mean ? MEAN : PLAIN),
       c = $('card'),
       alone = G && mode === 'ask' && !look && SOLO[n] !== undefined;
+    c.classList.remove('note');
     c.innerHTML = `<div class="pic" style="${picStyle(n, 158)}"></div><h3>${n === 63 || PLACES[n] ? '' : n + ' · '}${name}${PLACES[n] ? ` <span style="color:var(--rose)">${n}</span>` : ''}</h3><p>${alone && SOLO[n] ? SOLO[n].trim() : does}</p>${love ? `<p class="love">${love}</p>` : ''}`;
     c.hidden = false;
     if (look) {
       c.tabIndex = -1;
       c.focus({ preventScroll: true });
     }
+    return cardShut();
+  }
+  function cardShut() {
     if (cardDone) cardDone();
     return new Promise(done => (cardDone = done));
   }
+  const HARPISTS = ['white', 'pink']
+    .map(
+      k =>
+        `<div class="harpist" aria-hidden="true"><img class="w w2" src="cupid-art-harpwing.svg" alt=""><img class="w" src="cupid-art-harpwing.svg" alt=""><img src="cupid-art-harp-${k}.svg" alt=""></div>`
+    )
+    .join('');
+  // run a finger over a harp and she plays
+  function pluckHarp(e) {
+    const h = e.target.closest?.('.harpist');
+    if (!h) return;
+    if (e.type === 'click') return e.stopPropagation(); // (and the card stays open)
+    SFX.harp();
+    buzz([4, 24, 4, 24, 4]);
+    h.classList.remove('played');
+    void h.offsetWidth;
+    h.classList.add('played');
+  }
+  for (const id of ['pick', 'card'])
+    for (const t of ['pointerdown', 'click']) $(id).addEventListener(t, pluckHarp, true);
+  const them = i => (isYou(i) ? 'you' : nameOf(i));
+  // the same words on both phones: they go through the list in order, starting somewhere different each game
+  function openNote(e) {
+    const c = $('card'),
+      words = RUDE[((G.luck || 0) + e.no * 8) % RUDE.length];
+    c.classList.add('note');
+    c.innerHTML = `${HARPISTS}<p>To ${esc(them(e.to))}</p><p class="rude">${words}</p><p>From ${esc(them(e.seat))}</p><p class="does">${esc(
+      e.from
+        ? `${verb(e.to, 'go', 'goes')} back ${e.from - e.at}, to ${e.at || 'the start'}.`
+        : `${verb(e.to, 'pay', 'pays')} ${them(e.seat)} ${e.paid} gold.`
+    )}</p>`;
+    c.hidden = false;
+    $('live').textContent = words;
+    return cardShut();
+  }
+  function openPick() {
+    const p = $('pick'),
+      { seat, who } = G.ask;
+    if (!p.hidden && p.dataset.for === String(G.throws)) return;
+    p.dataset.for = G.throws;
+    p.innerHTML =
+      `${HARPISTS}<h3 id="pickH">${isYou(seat) ? 'Who' : esc(nameOf(seat)) + ', who'} gets a rude valentine?</h3>` +
+      who
+        .map(k => {
+          const s = G.seats[k],
+            to = E.sentTo(G, k);
+          return `<button type="button" class="lite" data-k="${k}">${pieceSvg(PIECES[s.piece])}<b>${esc(nameOf(k))}</b><small>${s.at ? `On ${s.at}. Goes back to ${to || 'the start'}.` : 'Still at the start. Pays 1 gold.'}</small></button>`;
+        })
+        .join('');
+    p.hidden = false;
+    SFX.harp();
+    if (document.activeElement === document.body || $('right').contains(document.activeElement))
+      p.focus({ preventScroll: true });
+  }
+  const closePick = () => {
+    if (!$('pick').hidden && $('pick').contains(document.activeElement)) document.activeElement.blur();
+    $('pick').hidden = true;
+  };
+  $('pick').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) act(+b.dataset.k);
+  });
   function closeCard() {
     $('card').hidden = true;
     const d = cardDone;
@@ -3178,7 +3585,25 @@ select {
         k => my === token && putPiece(i, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, Math.sin(k * Math.PI) * 34, 1.08)
       );
       SFX.hop(n);
+      buzz(5);
     }
+    if (my === token && path.length) await land(i);
+  }
+  // down on the board with a knock, and the gilt ring round the space jumps
+  async function land(i) {
+    const my = token,
+      { x, y } = tokens[i],
+      n = G.seats[i].at,
+      ring = el('circle', { cx: x, cy: y, r: 50, fill: 'none', stroke: '#fff3d6', 'stroke-width': 9 }, over);
+    SFX.thud();
+    buzz(20);
+    await tween(170, k => {
+      if (my !== token) return;
+      putPiece(i, x, y, 0, (n ? 1.08 : 0.76) * (1 - 0.13 * Math.sin(k * Math.PI)));
+      ring.setAttribute('r', 50 + 34 * k);
+      ring.setAttribute('opacity', 1 - k);
+    });
+    ring.remove();
   }
   // carried on the heart arrow, straight across the coils
   async function fly(i, n, ms = 900) {
@@ -3207,7 +3632,9 @@ select {
       if (++tick % 4 === 0) burst('heart', ...toScreen(x, y - up), 1);
     });
     a.remove();
-    if (my === token) putPiece(i, x1, y1, 0, n ? 1.08 : 0.76);
+    if (my !== token) return;
+    putPiece(i, x1, y1, 0, n ? 1.08 : 0.76);
+    await land(i);
   }
   async function overlay(place, n) {
     const [x, y, r] = at(n);
@@ -3255,6 +3682,7 @@ select {
         await wait(CALM ? 120 : 1200);
         $('dice').classList.add('landed');
         SFX.bite();
+        buzz([22, 45, 14]);
         say(`${verb(i, 'throw', 'throws')} ${e.a} and ${e.b}: ${sum}.`);
         await wait(240);
       } else if (e.t === 'table') {
@@ -3297,6 +3725,7 @@ select {
           `${verb(e.other, 'get', 'gets')} kicked back to ${e.to || 'the start'}${e.paid && !solo ? ', and ' + (isYou(e.other) ? 'pay' : 'pays') + ' 1 gold' : ''}.`
         );
         SFX.meet();
+        buzz([35, 40, 45]);
         paid(e.other, e.paid);
         const kc = G.seats[i].kind === 'cat',
           oc = G.seats[e.other].kind === 'cat';
@@ -3309,12 +3738,33 @@ select {
         if (solo) trail.push(n);
         say(`${PLACES[n][0]}. ${e.paid && !solo ? verb(i, 'pay', 'pays') + ' 1 gold.' : ''}`);
         SFX[e.place]();
+        buzz(30);
         paid(i, e.paid);
         await overlay(e.place, n);
         if (who) cat(e.place);
         const card = openCard(n);
         await Promise.race([card, wait(who ? 4200 : 2000)]);
         closeCard();
+      } else if (e.t === 'send') {
+        const yours = who || humanTurn(e.to);
+        say(`${verb(i, 'send', 'sends')} ${them(e.to)} a rude valentine.`);
+        SFX.harp();
+        SFX.paper();
+        const card = openNote(e);
+        await wait(CALM ? 0 : 260);
+        buzz(26);
+        await Promise.race([card, wait(yours ? 3600 : 2300)]);
+        closeCard();
+        if (my !== token) return;
+        if (e.from) await hop(e.to, e.path, 170, true);
+        else {
+          SFX.coin();
+          buzz([8, 60, 8]);
+          coin(seatSpot(e.to), seatSpot(i), e.paid);
+          await wait(500);
+        }
+        if (G.seats[e.to].kind === 'cat' && who) cat('gotOne');
+        else if (G.seats[i].kind === 'cat' && humanTurn(e.to)) cat('sentYou');
       } else if (e.t === 'cross') {
         if (e.to === 0) {
           burst('petal', ...toScreen(...at(59).slice(0, 2)), 14);
@@ -3343,6 +3793,7 @@ select {
           `${verb(i, 'reach', 'reaches')} the Garden${solo ? '!' : ' and ' + (isYou(i) ? 'take' : 'takes') + ' all the gold!'}`
         );
         SFX.win();
+        buzz([40, 60, 40, 60, 40, 60, 160]);
         for (let k = 0; k < 5; k++) {
           if (k % 2 === 0) flyBy('cupid', VH * (0.12 + k * 0.11));
           burst(['heart', 'petal'][k % 2], ...toScreen(780 + k * 125, 760 + (k % 2) * 90), 24);
@@ -3355,23 +3806,28 @@ select {
     }
   }
 
-  async function throwNow() {
-    if (busy || !G || G.winner != null || off()) return;
+  // what comes next on two phones, if the other one has done it already
+  const come = () => far && far.link.game.rolls[far.dealt.length];
+  // whoever's go it is throws, or says who gets the valentine
+  async function act(pick) {
+    if (busy || !G || G.winner != null || off() || !!G.ask !== (pick !== undefined)) return;
     const my = token;
-    if (far && !far.link.game.rolls[G.throws] && !far.link.mine()) return;
+    let did = come();
+    if (far && !did && !far.link.mine()) return;
     getUp();
     busy = true;
     fast = false;
     closeCard();
+    closePick();
     $('go').disabled = true;
-    let dice = far && far.link.game.rolls[G.throws]; // thrown already, on the other phone
-    if (!dice) {
-      dice = loaded?.length ? loaded.shift() : [die(), die()];
-      if (far) far.link.roll(...dice);
+    $('dice').classList.remove('yours');
+    if (!did) {
+      did = G.ask ? [0, pick] : loaded?.length ? loaded.shift() : [die(), die()];
+      if (far) G.ask ? far.link.pick(pick) : far.link.roll(...did);
     }
-    if (far) far.dealt.push(dice);
-    const ev = E.throwDice(G, ...dice);
-    if (far) save(); // the throw counts from the moment it's made, even if this phone is closed halfway
+    if (far) far.dealt.push(did);
+    const ev = E.move(G, ...did);
+    if (far) save(); // it counts from the moment it's done, even if this phone is closed halfway
     await play(ev);
     if (my !== token) return;
     save();
@@ -3388,20 +3844,32 @@ select {
     drawTable();
     if (mode !== 'ask') for (const s of G.seats) if (s.at > 40) fetchReel(prize(s)); // may win soon
   };
+  // the cat and the snake go for whoever's winning, mostly
+  const whom = () => {
+    const w = [...G.ask.who].sort((a, b) => G.seats[b].at - G.seats[a].at);
+    return w[Math.random() < 0.75 ? 0 : Math.floor(Math.random() * w.length)];
+  };
   let botT = 0;
   function ready() {
+    if (busy) return; // the rules are already ahead of what's on the screen: the throw says so when it's done
     clearTimeout(botT);
     if (far && behind()) return;
     const s = G.seats[G.turn],
       held = s.held,
-      come = far && far.link.game.rolls[G.throws], // the other phone's throw is here already
-      mine = s.kind === 'you' && !come && (!far || far.link.mine());
+      here = come(),
+      mine = s.kind === 'you' && !here && (!far || far.link.mine());
     drawTable();
     $('bRead').hidden = !(mode === 'ask' && trail.length > 1);
-    $('go').disabled = !mine;
+    $('go').disabled = !mine || !!G.ask;
+    $('dice').classList.toggle('yours', mine && !G.ask);
+    if (mine && G.ask) {
+      say(isYou(G.turn) ? 'Who gets a rude valentine?' : `${s.name}, who gets a rude valentine?`);
+      return openPick();
+    }
+    closePick();
     $('go').textContent =
       far && mine && !isYou(G.turn) ? `Throw for ${s.name}` : held ? 'Try for seven' : 'Throw the dice';
-    if (s.kind === 'you' && !come) {
+    if (s.kind === 'you' && !here && !G.ask) {
       say(
         mode === 'ask'
           ? held
@@ -3412,9 +3880,10 @@ select {
           : `${isYou(G.turn) ? 'Your' : s.name + '’s'} throw.`
       );
       if (mine && document.activeElement === document.body) $('go').focus({ preventScroll: true });
-    } else if (far && !come && !far.link.mine()) say(`${s.name}’s throw.`);
+    } else if (far && !here && !far.link.mine())
+      say(G.ask ? `${s.name} is choosing who gets a rude valentine.` : `${s.name}’s throw.`);
     else {
-      if (s.kind !== 'you')
+      if (s.kind !== 'you' && !G.ask)
         say(`${s.name} ${s.kind === 'cat' ? 'picks up the dice with one claw' : 'tips the dice off its tongue'}.`);
       clearTimeout(botT);
       const my = token,
@@ -3422,14 +3891,46 @@ select {
           if (my !== token) return;
           if (off() || document.hidden || !$('book').hidden || !$('title').hidden || !$('card').hidden)
             botT = setTimeout(go, 500);
-          else throwNow();
+          else act(G.ask ? whom() : undefined);
         };
       botT = setTimeout(go, s.kind === 'you' ? 150 : CALM ? 700 : 1100);
     }
   }
-  $('go').onclick = throwNow;
+  $('go').onclick = () => act();
+  /* hold the dice, or the button, and they rattle in your hand; let go and they're thrown. A quick press just throws them */
+  {
+    let shake = 0,
+      on = null;
+    const drop = e => {
+      if (!on) return;
+      clearInterval(shake);
+      const was = on,
+        held = $('dice').classList.contains('held');
+      on = null;
+      $('dice').classList.remove('held');
+      // let go somewhere else and you've changed your mind
+      if (held && e.type === 'pointerup' && was.contains(document.elementFromPoint(e.clientX, e.clientY))) act();
+    };
+    for (const t of ['go', 'dice']) {
+      $(t).addEventListener('pointerdown', e => {
+        if (e.button || busy || $('go').disabled || off()) return;
+        on = $(t);
+        clearInterval(shake);
+        let k = 0;
+        shake = setInterval(() => {
+          if (++k < 3) return; // that long is only a press
+          $('dice').classList.add('held');
+          SFX.rattle();
+          if (k % 2) buzz(12);
+        }, 85);
+      });
+      $(t).addEventListener('contextmenu', e => on && e.preventDefault());
+    }
+    $('dice').onclick = () => !$('go').disabled && act();
+    for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, drop);
+  }
   // a touch on the board while things are moving hurries them along
-  $('stage').addEventListener('click', e => busy && !e.target.closest('#right, #left') && (fast = true));
+  $('stage').addEventListener('click', e => busy && !e.target.closest('#right, #left, #pick') && (fast = true));
 
   /* ---------- starting ---------- */
   const sheets = ['title', 'book', 'end'];
@@ -3460,7 +3961,8 @@ select {
     trail = [];
     helped = 0;
     busy = false;
-    G = E.create(seats);
+    G = E.create(seats, { mean: m !== 'ask' });
+    G.luck = Math.floor(Math.random() * 999);
     let first = 0;
     if (seats.length > 1) {
       // throw who shall play first (ties throw again)
@@ -3489,8 +3991,10 @@ select {
     getUp();
     wake(false);
     fetchGold();
+    for (const k of ['harpwing', 'harp-white', 'harp-pink']) new Image().src = `cupid-art-${k}.svg`;
     under();
     closeCard();
+    closePick();
     over.textContent = '';
     zoomed = false;
     $('bZoom').textContent = 'Zoom in';
@@ -3537,6 +4041,7 @@ select {
     clearTimeout(botT);
     busy = false;
     closeCard();
+    closePick();
     $('end').hidden = $('book').hidden = true;
     wake(false);
     $('title').hidden = false;
@@ -3739,9 +4244,10 @@ select {
     busy = false;
     G = E.create(
       t.seats.map(s => ({ kind: s.kind, name: s.kind === 'you' && s.by === me ? 'You' : s.name, piece: s.piece })),
-      { first: t.first }
+      { first: t.first, mean: t.mean }
     );
-    for (const x of t.rolls) E.throwDice(G, ...x);
+    for (const c of t.id) G.luck = ((G.luck || 0) * 31 + c.charCodeAt(0)) % 9973; // the same on both phones
+    for (const x of t.rolls) E.move(G, ...x);
     far.id = t.id;
     far.opening = false;
     far.dealt = t.rolls.map(x => [...x]);
@@ -3769,7 +4275,7 @@ select {
       ours = far.dealt;
     if (
       far.id === far.link.game.id &&
-      t.length - G.throws < 4 &&
+      t.length - ours.length < 6 &&
       ours.every((x, i) => t[i] && t[i][0] === x[0] && t[i][1] === x[1])
     )
       return false;
@@ -4067,7 +4573,14 @@ select {
       );
     setInterval(async () => {
       const quiet = Date.now() - stirred,
-        waiting = G && G.winner == null && !busy && humanTurn(G.turn) && $('card').hidden && $('end').hidden,
+        waiting =
+          G &&
+          G.winner == null &&
+          !busy &&
+          humanTurn(G.turn) &&
+          $('card').hidden &&
+          $('pick').hidden &&
+          $('end').hidden,
         may = () =>
           !nap &&
           !reel &&
@@ -4185,8 +4698,8 @@ select {
 <h3>The short version</h3><p>Throw two dice and move that many spaces. Do whatever the space says. First to land exactly on 63 gets all the gold.</p>
 <h3>Setting up</h3><ol><li>Everybody gets 12 gold and puts 1 in the pool.</li><li>Whoever throws highest goes first.</li><li>Everybody starts on the snake’s neck, just before space 1.</li></ol>
 <h3>Playing with other people</h3><p>On one screen: press Play, put “A player” in as many chairs as you need, and pass it round.</p><p>On two phones: press Two phones, make the link and send it to your friend. When they open it the game starts, and you each throw on your own phone. If one of you drops off, the game waits, or the other one can throw for both.</p>
-<h3>Your turn</h3><p>Throw both dice, add them up and move. If the space only has a number on it, nothing happens and it’s the next person’s go. If it has a picture, something happens. Click any space on the board to see what it does.</p>
-<h3>If your first throw is a seven</h3><p>You don’t go to 7. You jump ahead, and how far depends on the dice:</p><table><tr><th>You throw</th><th>You go to</th></tr><tr><td>6 and 1</td><td>16</td></tr><tr><td>5 and 2</td><td>26</td></tr><tr><td>4 and 3</td><td>43</td></tr></table><p>If the Coffin sends you back to the start, this works again.</p>
+<h3>Your turn</h3><p>Throw both dice, add them up and move. If the space only has a number on it, you send somebody a rude valentine. If it has a picture, do what the picture says. Click any space on the board to see what it does.</p>
+<h3>Rude valentines</h3><p>Pick who gets it. They go back 3 spaces. If that would put them on Cupid, on somebody else, on the Bridge or on the Coffin, they go back 2, or 1. If they haven’t left the start yet, they pay you 1 gold instead.</p><p>You can’t send one to anybody stuck in the Fountain or the Wood. If only one player can get it, it goes to them. Nothing else happens on the space they’re sent back to.</p><h3>If your first throw is a seven</h3><p>You don’t go to 7. You jump ahead, and how far depends on the dice:</p><table><tr><th>You throw</th><th>You go to</th></tr><tr><td>6 and 1</td><td>16</td></tr><tr><td>5 and 2</td><td>26</td></tr><tr><td>4 and 3</td><td>43</td></tr></table><p>If the Coffin sends you back to the start, this works again.</p>
 <h3>Cupid</h3><p>He’s on 7, 14, 21, 28, 35, 42, 49 and 56. You can’t stop on him. Move the same number again. So if you’re on 10 and throw a 4, you land on Cupid at 14 and go 4 more, to 18. If that’s another Cupid, go again.</p>
 <h3>The other pictures</h3><div class="places">${[5, 12, 18, 30, 38, 46, 54, 59, 63].map(item).join('')}</div>
 <h3>Landing on somebody</h3><p>Two players can’t share a space. You take it, and they go back to the space you just came from and pay 1 gold into the pool. If they were missing turns, they stop missing them. If they were in the Fountain they don’t pay. Whatever’s on the space they get sent back to doesn’t happen to them.</p>
@@ -4195,8 +4708,8 @@ select {
 <h3>If you run out of gold</h3><p>Keep playing. You just don’t pay.</p>
 <h3>An example</h3><p>You’re on 9 and you throw a 5. That’s 14, which is Cupid, so you go 5 more to 19. The cat is on 19. He gets sent back to 9, pays 1 gold and starts planning your funeral.</p>
 <h3>Asking it about love</h3><p>Type a question or keep it in your head. You play on your own, with no gold and no missed turns. If you get stuck in the Fountain or the Wood you need a seven to get out. Every picture you land on goes into your answer. You can look at it halfway through, but the full one comes when you reach 63.</p>
-<h3>Keys and things</h3><ul><li>Space bar throws the dice.</li><li>Click the board to speed everything up.</li><li>Zoom in, then drag the board around.</li><li>The game saves itself, so you can leave and come back.</li><li>Three players takes about 18 rounds. It’s quicker with more.</li></ul>
-<h3>Is this a real game?</h3><figure><img src="cupid-1810.webp" width="1000" height="724" loading="lazy" alt="The original printed sheet from about 1810: a crowned snake coiled round a garden, with 63 numbered spaces"><figcaption>The real one. Bodleian Libraries, University of Oxford (John Johnson Collection).</figcaption></figure><p>Yes. James Lumsden & Son printed it in Glasgow around 1810. They copied it from a London sheet of 1794, and the game itself goes back to Antwerp and Paris in the early 1600s. Grown-ups played it for money. The rules carved on this board are the ones on that sheet, old spelling included.</p><p>These bits are ours:</p><ul><li>12 gold each and 1 gold a time. The old sheet lets you pick your own stakes.</li><li>Throwing a seven when everybody’s stuck. The sheet doesn’t say what to do, and two players get stuck a lot. The first versions let a seven get you out of anything, so we borrowed that.</li><li>Playing on with no gold, and nothing happening on a space you’re sent back to. The sheet doesn’t mention either.</li><li>5 and 2 going to 26. The sheet says 25, but it’s drawn on 26. The printer messed up.</li><li>Asking it about love, the red comments and the cat.</li></ul></div>`;
+<h3>Keys and things</h3><ul><li>Space bar throws the dice.</li><li>Hold the dice down to shake them. Let go to throw.</li><li>Touch a harp and she plays it.</li><li>Click the board to speed everything up.</li><li>Zoom in, then drag the board around.</li><li>The game saves itself, so you can leave and come back.</li><li>Three players takes about 20 rounds.</li></ul>
+<h3>Is this a real game?</h3><figure><img src="cupid-1810.webp" width="1000" height="724" loading="lazy" alt="The original printed sheet from about 1810: a crowned snake coiled round a garden, with 63 numbered spaces"><figcaption>The real one. Bodleian Libraries, University of Oxford (John Johnson Collection).</figcaption></figure><p>Yes. James Lumsden & Son printed it in Glasgow around 1810. They copied it from a London sheet of 1794, and the game itself goes back to Antwerp and Paris in the early 1600s. Grown-ups played it for money. The rules carved on this board are the ones on that sheet, old spelling included.</p><p>These bits are ours:</p><ul><li>The rude valentines. On the old sheet a plain number does nothing.</li><li>12 gold each and 1 gold a time. The old sheet lets you pick your own stakes.</li><li>Throwing a seven when everybody’s stuck. The sheet doesn’t say what to do, and two players get stuck a lot. The first versions let a seven get you out of anything, so we borrowed that.</li><li>Playing on with no gold, and nothing happening on a space you’re sent back to. The sheet doesn’t mention either.</li><li>5 and 2 going to 26. The sheet says 25, but it’s drawn on 26. The printer messed up.</li><li>Asking it about love, the red comments and the cat.</li></ul></div>`;
     openSheet('book');
   }
   $('bBook').onclick = $('mBook').onclick = openBook;
@@ -4323,7 +4836,7 @@ select {
     ) {
       e.preventDefault();
       if (!$('card').hidden) closeCard();
-      else throwNow();
+      else act();
     }
   });
   addEventListener('resize', () => {
@@ -4415,7 +4928,7 @@ select {
       flyBy,
       whoFlies,
       begin,
-      throwNow,
+      act,
       reading,
       cam,
       tokens: () => tokens,
