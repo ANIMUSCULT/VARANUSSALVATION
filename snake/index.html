@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-E7xrrWQYBryvYqDPx0B7Pws0rJ3Yj4rX/rp1Bv51Kzk=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-bhqOOv2T1Hwqj4Uo44aH7DNRNKyZYLm0lQ3TtaHhuKQ=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-cpROUgefC4SFVhEwe3DbilJrZWCT2J3OIwm8ev7HsfA=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-zHjOO8552Lzq6aB3JTBBmb2q/4hZw2WD/5ouWeDHRoY=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -144,15 +144,16 @@ select {
 #back {
   position: fixed;
   inset: -40px;
-  background: center / cover no-repeat url(cupid-board.webp);
-  filter: blur(22px);
+  background: center / cover no-repeat url(cupid-back.webp); /* the board, blurred beforehand and tiny (tools/cupid-board/back.sh) */
 }
+/* laid out at half the picture's numbers: a moving layer is drawn at least at its laid-out size, and full size was
+   five times the pixels a phone can show */
 #world {
   position: absolute;
   left: 0;
   top: 0;
-  width: 2554px;
-  height: 1564px;
+  width: 1277px;
+  height: 782px;
   transform-origin: 0 0;
   will-change: transform;
 }
@@ -161,17 +162,81 @@ select {
   position: absolute;
   left: 0;
   top: 0;
-  width: 2554px;
-  height: 1564px;
+  width: 1277px;
+  height: 782px;
   display: block;
 }
 #world svg {
   overflow: visible;
   touch-action: manipulation;
 }
+/* the pieces have a sheet of their own, so a move never redraws the board under them */
+#world #men {
+  pointer-events: none;
+  will-change: transform;
+}
+#halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+#halo i {
+  position: absolute;
+  inset: -23px;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--rose);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+.motion-full #halo i {
+  animation: halo 1.5s ease-out infinite;
+}
+@keyframes halo {
+  from {
+    transform: scale(0.91);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.61);
+    opacity: 0;
+  }
+}
+/* the house's film grain, one sheet of it and no bigger than it has to be: two huge ones over a moving game were heavy */
+body .vs-grain {
+  left: -220px;
+  top: -220px;
+  width: calc(100% + 440px);
+  height: calc(100% + 440px);
+  animation-name: grain;
+}
+body .vs-grain.lift,
+body .vs-leak {
+  display: none;
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-90px, 70px);
+  }
+  40% {
+    transform: translate(120px, -160px);
+  }
+  60% {
+    transform: translate(-170px, -40px);
+  }
+  80% {
+    transform: translate(60px, 190px);
+  }
+  100% {
+    transform: translate(200px, -110px);
+  }
+}
 body.paper #back {
   background: #141a16;
-  filter: none;
 }
 #fx {
   position: absolute;
@@ -233,28 +298,6 @@ body.paper .lac {
 }
 .piece {
   pointer-events: none;
-}
-.halo {
-  fill: none;
-  stroke: var(--rose);
-  stroke-width: 6;
-  opacity: 0;
-}
-.motion-full .turn .halo {
-  animation: halo 1.5s ease-out infinite;
-}
-.turn .halo {
-  opacity: 0.9;
-}
-@keyframes halo {
-  from {
-    r: 42px;
-    opacity: 1;
-  }
-  to {
-    r: 74px;
-    opacity: 0;
-  }
 }
 #lid path:first-child {
   fill: url(#skin);
@@ -714,7 +757,7 @@ figcaption {
 #films video.on {
   opacity: 1;
 }
-/* her garden film over the whole screen: Cupid's flight, and the win, where the winner's card opens on top of it */
+/* her garden film over the whole screen, when somebody wins; the winner's card opens on top of it */
 #wake {
   position: fixed;
   inset: 0;
@@ -1156,7 +1199,7 @@ select {
 </header>
 <div id="back" aria-hidden="true"></div>
     <div id="stage">
-  <div id="world"><img id="pic" src="cupid-board.webp" alt="The board: a crowned snake coiled round a garden, with sixty-three round spaces along its back"><svg id="svg" viewBox="-361 0 2554 1564"></svg></div>
+  <div id="world"><img id="pic" src="cupid-board.webp" alt="The board: a crowned snake coiled round a garden, with sixty-three round spaces along its back"><svg id="svg" viewBox="-361 0 2554 1564"></svg><div id="halo" aria-hidden="true" hidden><i></i></div><svg id="men" viewBox="-361 0 2554 1564" aria-hidden="true"></svg></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <section id="left" class="enamel" aria-label="The table"><h2>At the table</h2><ul id="seats"></ul><p id="pool"><span>In the pool</span><span class="gold" id="poolN">0</span></p></section>
   <section id="right" class="enamel" aria-label="The dice">
@@ -1383,7 +1426,7 @@ select {
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
-  const WAKE = 'cupid-film-snake.mp4'; // her garden film, for a Cupid and for the win ('' for none; see wake())
+  const WAKE = 'cupid-film-snake.mp4'; // her garden film, for the win ('' for none; see wake())
 
   /* ---------- the board: where every space sits in the picture (the same list as tools/cupid-board/clean.py) ---------- */
   const NODES = [
@@ -1616,7 +1659,8 @@ select {
 
   /* ---------- sound: small bells and plucks, all made here ---------- */
   let AC = null,
-    out = null;
+    out = null,
+    noise = null; // two seconds of it, made once: every knock and splash plays a piece
   // a little louder while her songs are playing, or they bury the dice
   const loud = () => (window.__vsMusic && !window.__vsMusic.paused ? 0.85 : 0.55) * (window.VS_VOLUME ?? 0.8);
   function audio() {
@@ -1637,6 +1681,9 @@ select {
       wet.connect(fb);
       fb.connect(wet);
       fb.connect(AC.destination);
+      noise = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (AC.state === 'suspended') AC.resume();
     out.gain.value = loud();
@@ -1663,20 +1710,18 @@ select {
   function hiss(t, len, f, g, q = 1) {
     const a = audio();
     if (!a) return;
-    const n = Math.ceil(a.sampleRate * len),
-      b = a.createBuffer(1, n, a.sampleRate),
-      d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-    const s = a.createBufferSource(),
+    const at = a.currentTime + t,
+      s = a.createBufferSource(),
       l = a.createBiquadFilter(),
       v = a.createGain();
-    s.buffer = b;
+    s.buffer = noise;
     l.type = 'bandpass';
     l.frequency.value = f;
     l.Q.value = q;
-    v.gain.value = g;
+    v.gain.setValueAtTime(g, at);
+    v.gain.linearRampToValueAtTime(0, at + len);
     s.connect(l).connect(v).connect(out);
-    s.start(a.currentTime + t);
+    s.start(at, Math.random() * (2 - len), len);
   }
   const SFX = {
     dice: () => {
@@ -1889,9 +1934,10 @@ select {
       e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), e.stopPropagation(), openBook())
     );
   }
-  const over = el('g', { 'aria-hidden': 'true' }), // nets and lids and other passing things
-    men = el('g', { 'aria-hidden': 'true' });
-  let tokens = [];
+  const over = el('g', {}, $('men')), // nets and lids and other passing things
+    men = el('g', {}, $('men'));
+  let tokens = [],
+    lit = -1; // whose piece wears the ring: it stays with them until the throw is over
   const POS = i => {
     const n = G.seats[i].at;
     return n ? at(n) : WAIT[i];
@@ -1901,12 +1947,13 @@ select {
     t.x = x;
     t.y = y;
     t.g.setAttribute('transform', `translate(${x} ${y - lift}) scale(${(k * (1 + lift / 260)).toFixed(3)})`);
+    if (i === lit) $('halo').style.transform = `translate(${(x + 361) / 2}px, ${(y - lift) / 2}px)`;
   }
   function setPieces() {
     men.textContent = '';
     tokens = G.seats.map((s, i) => {
       const g = el('g', { class: 'piece' }, men);
-      g.innerHTML = `<circle class="halo" r="46"/>${pieceArt(PIECES[s.piece])}`;
+      g.innerHTML = pieceArt(PIECES[s.piece]);
       tokens[i] = { g, x: 0, y: 0 };
       return tokens[i];
     });
@@ -1924,7 +1971,16 @@ select {
     VH = 1;
   const apply = () => {
     const s = base * cam.z;
-    world.style.transform = `translate(${mid[0] - (cam.x + 361) * s}px, ${mid[1] - cam.y * s}px) scale(${s})`;
+    world.style.transform = `translate(${mid[0] - (cam.x + 361) * s}px, ${mid[1] - cam.y * s}px) scale(${s * 2})`;
+  };
+  // a moving layer keeps the sharpness it was first drawn at, so when it has stopped somewhere closer it's drawn afresh
+  const crisp = () => {
+    for (const e of [world, $('men')]) e.style.willChange = 'auto';
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        for (const e of [world, $('men')]) e.style.willChange = '';
+      })
+    );
   };
   const toScreen = (x, y) => {
     const s = base * cam.z;
@@ -1950,10 +2006,13 @@ select {
     }
     if (!zoomed) Object.assign(cam, HOME());
     apply();
+    crisp();
     const c = $('fx'),
-      d = Math.min(2, devicePixelRatio || 1);
-    c.width = VW * d;
-    c.height = VH * d;
+      d = Math.min(1.5, devicePixelRatio || 1),
+      w = Math.round(VW * d),
+      h = Math.round(VH * d);
+    if (c.width !== w) c.width = w; // (setting it, even to the same, throws the canvas away)
+    if (c.height !== h) c.height = h;
   }
   let camRun = 0;
   function moveCam(to, ms = 700) {
@@ -1977,8 +2036,8 @@ select {
     $('bZoom').textContent = zoomed ? 'Zoom out' : 'Zoom in';
     if (zoomed) {
       const p = G ? POS(G.turn) : [960, 838];
-      follow(p[0], p[1], 600);
-    } else moveCam(HOME(), 600);
+      follow(p[0], p[1], 600).then(crisp);
+    } else moveCam(HOME(), 600).then(crisp);
   };
   // drag to look about while close
   let drag = null,
@@ -2096,7 +2155,7 @@ select {
         x.fillRect(0, 0, c.width, c.height);
         x.globalCompositeOperation = 'source-over';
         x.drawImage(i, 4, 4, i.width, i.height);
-        PARTS[k] = { c, w: i.width, h: i.height };
+        createImageBitmap(c).then(c => (PARTS[k] = { c, w: i.width, h: i.height })); // (stays with the graphics chip)
       };
       i.src = `cupid-art-${k}.svg`;
     }
@@ -2211,20 +2270,21 @@ select {
         c.fill();
       } else {
         if (!off()) {
-          b.vy += b.g * dt;
+          b.vy += (b.g || 0) * dt;
           b.x += b.vx * dt;
-          b.y += b.vy * dt;
+          b.y += (b.vy || 0) * dt;
           if (b.kind === 'petal') b.x += Math.sin(b.t * 3 + b.r) * 26 * dt;
           b.r += b.w * dt;
-          if (b.kind === 'flyer') {
-            b.y = b.y0 + Math.sin(b.t * 1.9) * 16 + Math.sin(b.t * 9 + 2) * 2.5;
-            if (b.who === 'cupid' && (b.shed -= dt) < 0) {
-              b.shed = 0.3 + Math.random() * 0.5;
+          if (b.kind === 'flyer' || b.kind === 'gold') {
+            const gold = b.kind === 'gold';
+            b.y = b.y0 + Math.sin(b.t * 1.9) * 16 + (gold ? 0 : Math.sin(b.t * 9 + 2) * 2.5);
+            if ((gold || b.who === 'cupid') && (b.shed -= dt) < 0) {
+              b.shed = gold ? 0.09 : 0.3 + Math.random() * 0.5;
               more.push({
                 kind: 'petal',
-                x: b.x - b.m * 26,
+                x: b.x - (gold ? b.s * 0.3 : b.m * 26),
                 y: b.y + 24,
-                vx: b.m * 24,
+                vx: gold ? 40 : b.m * 24,
                 vy: 14,
                 t: 0,
                 life: 5,
@@ -2237,7 +2297,14 @@ select {
           }
         }
         c.translate(b.x, b.y);
-        if (b.kind === 'flyer') drawFlyer(c, b);
+        if (b.kind === 'gold') {
+          const f = Math.floor(b.t * 24) % (GOLD.n * 2 - 2),
+            w = b.s,
+            h = (b.s * GOLD.h) / GOLD.w;
+          c.globalAlpha = 1;
+          c.rotate(Math.sin(b.t * 2.2) * 0.05 - 0.03);
+          c.drawImage(GOLD.c, (f < GOLD.n ? f : GOLD.n * 2 - 2 - f) * GOLD.w, 0, GOLD.w, GOLD.h, -w / 2, -h / 2, w, h);
+        } else if (b.kind === 'flyer') drawFlyer(c, b);
         else if (b.kind === 'heart') {
           c.rotate(Math.sin(b.r) * 0.4);
           heartPath(c, b.s);
@@ -2410,11 +2477,28 @@ select {
 
   /* ---------- the table ---------- */
   const HELD = { 30: 'in the Fountain', 54: 'in the net' };
+  let rows = {}; // the table is made once a game; after that only the words that change
+  const put = (e, t) => e.textContent !== t && (e.textContent = t);
   function drawTable() {
     const solo = mode === 'ask';
-    $('seats').innerHTML = G.seats
-      .map((s, i) => {
-        const st = s.held
+    if (rows.G !== G) {
+      $('seats').innerHTML = G.seats
+        .map(
+          s =>
+            `<li>${pieceSvg(PIECES[s.piece])}<span style="min-width:0"><b>${esc(s.name)}</b><small></small></span>${solo ? '' : '<span class="gold"></span>'}</li>`
+        )
+        .join('');
+      rows = { G, li: [...$('seats').children] };
+      $('pool').hidden = solo;
+      $('left').querySelector('h2').textContent = solo ? 'Just you' : 'At the table';
+    }
+    G.seats.forEach((s, i) => {
+      const li = rows.li[i],
+        gold = li.querySelector('.gold');
+      li.classList.toggle('on', i === G.turn && G.winner == null);
+      put(
+        li.querySelector('small'),
+        s.held
           ? HELD[s.at] || 'held'
           : s.at === 63
             ? 'in the Garden'
@@ -2422,15 +2506,20 @@ select {
               ? `on ${s.at}, resting ${s.skip}`
               : s.at
                 ? 'on ' + s.at
-                : 'at the start';
-        return `<li class="${i === G.turn && G.winner == null ? 'on' : ''}">${pieceSvg(PIECES[s.piece])}<span style="min-width:0"><b>${esc(s.name)}</b><small>${st}</small></span>${solo ? '' : `<span class="gold" aria-label="${s.gold} gold">${s.gold}</span>`}</li>`;
-      })
-      .join('');
-    $('pool').hidden = solo;
-    $('poolN').textContent = G.pool;
-    $('left').querySelector('h2').textContent = solo ? 'Just you' : 'At the table';
-    tokens.forEach((t, i) => t.g.classList.toggle('turn', i === G.turn && G.winner == null));
-    if (tokens[G.turn]) men.append(tokens[G.turn].g);
+                : 'at the start'
+      );
+      if (gold && gold.textContent !== String(s.gold)) {
+        gold.textContent = s.gold;
+        gold.setAttribute('aria-label', s.gold + ' gold');
+      }
+    });
+    put($('poolN'), String(G.pool));
+    const t = tokens[G.turn];
+    $('halo').hidden = !t || G.winner != null;
+    lit = t ? G.turn : -1;
+    if (!t) return;
+    $('halo').style.transform = `translate(${(t.x + 361) / 2}px, ${t.y / 2}px)`;
+    if (men.lastChild !== t.g) men.append(t.g); // whoever's turn it is stands in front
   }
   const seatSpot = i => {
     const r = ($('seats').children[i] || $('left')).getBoundingClientRect();
@@ -2590,7 +2679,7 @@ select {
         const [x, y] = at(e.at);
         burst('heart', ...toScreen(x, y), 16);
         await wait(560);
-        if (!flown) await flight(); // once a throw, however many Cupids it hits
+        if (!flown) await flight(i); // once a throw, however many Cupids it hits
         flown = true;
         if (my !== token) return;
         if (who) cat('cupid');
@@ -2689,6 +2778,7 @@ select {
     G.seats.forEach((s, i) => putPiece(i, ...POS(i).slice(0, 2), 0, s.at ? 1.08 : 0.76));
     nets();
     drawTable();
+    if (mode !== 'ask' && G.seats.some(s => s.at > 40)) fetchWake(); // somebody may win soon
   };
   let botT = 0;
   function ready() {
@@ -2769,6 +2859,7 @@ select {
     G.turn = first;
     sit();
     save();
+    setTimeout(audio, 300); // the first sound takes a moment to set up: do it before anybody throws
     if (seats.length > 1) {
       say(`${verb(first, 'throw', 'throws')} highest and ${isYou(first) ? 'go' : 'goes'} first.`);
       $('go').disabled = true;
@@ -2780,7 +2871,7 @@ select {
   function sit() {
     sheets.forEach(s => ($(s).hidden = true));
     wake(false);
-    fetchWake();
+    fetchGold();
     under();
     closeCard();
     over.textContent = '';
@@ -2966,10 +3057,10 @@ select {
       );
     return { stops: trail.filter(n => PLACES[n]), text: lines };
   }
-  /* her garden film, over the whole screen: when somebody lands on a Cupid he flies across it, and when somebody wins the
-     snake yawns first. A phone is only as wide as a quarter of it, so there the picture slides along with him.
-     wake(seconds) starts it from there and says whether it is moving; wake(false) puts it away. If it hasn't moved in
-     time (a slow line, a phone saving its battery), or motion is calm, the game just goes on without it */
+  /* her garden film, over the whole screen, when somebody wins: the snake yawns, then Cupid flies by. A phone is only as
+     wide as a quarter of it, so there the picture slides along with him. wake(seconds) starts it from there and says
+     whether it is moving; wake(false) puts it away. If it hasn't moved in time (a slow line, a phone saving its battery),
+     or motion is calm, the game just goes on without it */
   let film = null,
     asked = false; // wanted now, not only being fetched
   const HIM = [0, 27, 2.4, 27, 3.15, 10, 3.65, 27, 4.15, 46, 4.65, 74, 5.15, 100, 6.4, 100, 8, 27]; // time, then where he is (%)
@@ -3002,16 +3093,36 @@ select {
       setTimeout(done, patience, false);
     });
   }
-  // Cupid's flight: from just before he comes in to just after he's gone; a touch skips it
-  async function flight() {
-    const my = token,
-      moving = await wake(2.6, 1500);
-    if (my !== token) return;
-    if (moving) {
-      $('wake').classList.add('on');
-      await Promise.race([new Promise(r => ($('wake').onclick = r)), wait(2900)]);
-    }
-    if (my === token) wake(false);
+  /* somebody landed on a Cupid: he flies in over the board and shoots as he passes the piece (flight() says when), then
+     goes on out. He is cut from her garden film (tools/cupid-board/gold.py): eleven pictures of one wingbeat, there and back */
+  const GOLD = { n: 11, w: 459, h: 445 };
+  function fetchGold() {
+    if (CALM || GOLD.asked) return;
+    GOLD.asked = true;
+    const i = new Image();
+    i.src = 'cupid-gold.webp';
+    i.decode()
+      .then(() => createImageBitmap(i))
+      .then(c => (GOLD.c = c))
+      .catch(() => {});
+  }
+  function flight(i) {
+    if (!GOLD.c || CALM) return Promise.resolve();
+    const [x, y] = toScreen(tokens[i].x, tokens[i].y),
+      s = Math.max(210, Math.min(400, VH * 0.42, VW * 0.6)), // how wide he is
+      v = (VW + s * 1.2) / 2.7; // across the whole screen in under three seconds
+    bits.push({
+      kind: 'gold',
+      x: -s * 0.55,
+      y0: Math.max(s * 0.42, Math.min(VH - s * 0.45, y - s * 0.3)),
+      vx: v,
+      t: 0,
+      life: 2.9,
+      s,
+      shed: 0.3,
+    });
+    if (!fxRun) fxRun = requestAnimationFrame(fxStep);
+    return wait((1000 * (x + s * 0.11)) / v); // his bow is just over the piece
   }
   function fetchWake() {
     if (film || !WAKE || CALM) return;
@@ -3232,11 +3343,18 @@ select {
     box.append(...two);
     $('title').prepend(box);
     new MutationObserver(() => {
-      if ($('title').hidden) two.forEach(v => v.pause());
-      else two[i % 2].play().catch(() => {});
+      if (!$('title').hidden) return next();
+      // out of the way while the game is on: two films held ready are a lot of memory for nothing
+      i = -1;
+      two.forEach(v => {
+        v.onplaying = null;
+        v.classList.remove('on');
+        v.removeAttribute('src');
+        v.load();
+      });
     }).observe($('title'), { attributes: true, attributeFilter: ['hidden'] });
     // a phone saving its battery won't start a film until it's touched
-    addEventListener('pointerup', () => !$('title').hidden && two[i % 2].paused && two[i % 2].play().catch(() => {}));
+    addEventListener('pointerup', () => !$('title').hidden && two[i % 2]?.paused && two[i % 2].play().catch(() => {}));
     next();
   }
   sounds = pref('sounds') !== 'off';
@@ -4022,6 +4140,7 @@ select {
         'sleep.html',
         'spirits.html',
         'https://www.wormcult.com/',
+        'https://animuscult.github.io/black-dragon-v2-test/',
       ],
     ],
     [
@@ -4037,7 +4156,7 @@ select {
         'library.html',
       ],
     ],
-    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'cupid.html']],
+    ['Games', ['fortune.html', 'arcade.html', 'paw.html', 'cupid.html', 'pearl.html', 'bigworm.html']],
   ];
 
   /* ---------- styles (added last, so they win) ---------- */
@@ -4133,19 +4252,36 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-sheet.vs-drop .vs-x { width: 34px; height: 34px; font-size: 15px; }
 .vs-sheet.vs-drop .vs-sh-fams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
 .vs-sheet.vs-drop .vs-sh-rooms { grid-template-columns: 1fr; gap: 2px; }
-.vs-sheet.vs-drop .vs-sh-rooms a { min-height: 46px; padding: 6px 10px; border-color: transparent; background: none; font-size: 17px; }
+.vs-sheet.vs-drop .vs-sh-rooms a { min-height: 42px; padding: 3px 10px; border-color: transparent; background: none; font-size: 17px; }
 .vs-sheet.vs-drop .vs-sh-rooms a:hover, .vs-sheet.vs-drop .vs-sh-rooms a:focus-visible { background: rgba(214,164,67,.1); border-color: rgba(214,164,67,.3); }
 .vs-sheet.vs-drop .vs-sh-rooms a[aria-current="page"] { border-color: rgba(240,214,143,.7); background: rgba(214,164,67,.13); }
 .vs-sheet.vs-drop .vs-sh-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vs-sheet.vs-drop .vs-sh-close, .vs-sheet.vs-drop .vs-sh-th, .vs-sheet.vs-drop .vs-sh-tools { display: none; }
 @media (max-width: 1000px) { .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* every family in sight at once: four side by side */
+@media (min-width: 1001px) { .vs-sheet.vs-drop { width: min(1080px, calc(100vw - 20px)); } .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* going to another room: the screen dims (not black), names where you're going, and never stays dim */
 .vs-going { position: fixed; left: 50%; top: 50%; z-index: 9999; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; color: #f3e6c4; font: italic 400 18px/1.2 "IM Fell English", Georgia, serif; opacity: 0; transition: opacity .3s ease .15s; }
 .vs-going i { font-style: normal; font-size: 30px; color: #f0c76a; text-shadow: 0 0 18px rgba(240,190,90,.7); animation: vsGo 1.6s ease-in-out infinite; }
 .vs-going.on { opacity: 1; }
 @keyframes vsGo { 50% { opacity: .45; transform: scale(.92); } }
 body[data-solo] .bar .vs-vol { margin-left: auto; }
-@media (min-width: 761px) and (max-width: 843px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
+/* the way back to the house from a page on its own: a solid gold Menu and the link beside it, always there (this bar never fades) */
+body[data-solo] .bar .vs-menu { display: inline-flex; height: 34px; padding: 0 14px 0 12px; font-weight: 600; color: #2a1405 !important; background: linear-gradient(#ffe9b0, #d9a748) !important; border: 1px solid #fff0c4 !important; box-shadow: 0 0 16px rgba(255,205,110,.35); }
+body[data-solo] .bar .vs-menu:hover, body[data-solo] .bar .vs-menu[aria-expanded="true"] { background: linear-gradient(#fff3d0, #e9bd62) !important; box-shadow: 0 0 24px rgba(255,205,110,.6); }
+body[data-solo] .bar .vs-menu svg { color: #2a1405; }
+.bar > a.vs-home { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 6px; font: 500 11.5px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em !important; color: #ffe9b0 !important; opacity: 1 !important; text-decoration: none; white-space: nowrap; border: 0; background: none; }
+.bar > a.vs-home:hover, .bar > a.vs-home:focus-visible { color: #fff !important; text-decoration: underline; text-underline-offset: 4px; }
+body[data-solo].vs-quiet .bar { opacity: 1; }
+@media (max-width: 1239px) { body[data-solo] .bar h1 { display: none !important; } }
+@media (min-width: 761px) and (max-width: 1100px) { .bar > a.vs-home { padding: 0 2px; } }
+@media (min-width: 761px) and (max-width: 940px) { body[data-solo] .vs-mus .lb, body[data-solo] .bar .vs-pow { font-size: 0 !important; gap: 0; } body[data-solo] .bar .motion-btn { font-size: 9px !important; } body[data-solo] .bar .vs-vol svg { display: none; } }
+@media (min-width: 761px) and (max-width: 800px) { body[data-solo] .bar .vs-pow { display: none !important; } }
+@media (max-width: 340px) { body[data-solo] .bar .vs-menu svg { display: none; } }
+@media (max-width: 372px) { body[data-solo] .bar .vs-menu { padding: 0 8px; letter-spacing: .06em; gap: 6px; } .bar > a.vs-home { padding: 0; font-size: 10.5px; letter-spacing: 0 !important; } body[data-solo] .bar .vs-vol svg { display: none; } }
+@media (min-width: 1240px) and (max-width: 1439px) { body[data-solo] .bar h1 { font-size: 15px !important; } }
+body[data-solo] .vs-sheet .vs-sh-home a { border-color: rgba(240,214,143,.7); background: rgba(214,164,67,.16); }
+@media (min-width: 761px) and (max-width: 1060px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
 @media (min-width: 1000px) { body[data-solo] .bar h1 { display: block !important; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 @media (max-width: 760px) { .bar .vs-rooms { display: none !important; } .bar .vs-menu { display: inline-flex; } .bar .vs-menu .vs-here span { display: none; } .bar .vs-vol { margin-left: auto; } }
 /* power: every room switches off and on from the bar */
@@ -4515,7 +4651,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         burst(e.clientX, e.clientY, 26);
         fade.classList.add('on');
         window.VS_FADE_OUT(calm ? 60 : 220);
-        const to = ROOMS.find(([h]) => a.getAttribute('href') === h);
+        const to = ROOMS.find(([h]) => (a.getAttribute('href').replace(/^\.\.\//, '') || './') === h);
         going.innerHTML = to ? `<i aria-hidden="true">${to[2]}</i>${to[1]}` : '';
         going.classList.add('on');
       } catch (er) {}
@@ -4897,7 +5033,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   }
 
   /* ---------- the phone menu ---------- */
-  // (a page on its own has no rooms to list: there it is a Menu button on phones only, holding just the page's own buttons)
+  // (a page on its own, like the snake game, has a gold Menu at every size: the main site first, its own buttons, then the rooms)
   function menu(bar) {
     const cur = ROOMS.find(([h]) => h === here) || ROOMS[0];
     const btn = document.createElement('button');
@@ -4909,6 +5045,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     btn.title = solo ? 'Menu' : 'All the rooms';
     btn.setAttribute('aria-label', solo ? 'Menu' : `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
     bar.prepend(btn);
+    if (solo) {
+      const a = document.createElement('a');
+      a.className = 'vs-room vs-home';
+      a.href = '../';
+      a.innerHTML = '<span aria-hidden="true">‹</span>Main site';
+      a.title = 'Back to Varanus Salvation';
+      btn.after(a);
+      bar.classList.add('vs-tight');
+    }
     const sh = document.createElement('div');
     sh.className = 'vs-sheet';
     sh.hidden = true;
@@ -4920,25 +5065,36 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
       more = ROOMS.filter(([h]) => !placed.has(h)).map(([h]) => h);
     if (more.length) FAMS.push(['More', more]);
+    // from a page on its own the rooms are one folder up
+    const to = h => (!solo || /^https?:/.test(h) ? h : h === here ? './' : '../' + h.replace('./', ''));
     const tile = ([h, n, g, d]) =>
-      `<a class="vs-room" href="${h}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
+      `<a class="vs-room" href="${to(h)}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
     const byHref = Object.fromEntries(ROOMS.map(r => [r[0], r]));
     const top = h =>
         `<div class="vs-sh-top"><h2>${h}</h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>`,
       own = '<div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>';
+    const alone = () =>
+      top(`Menu<small>${cur[1]}</small>`) +
+      `<div class="vs-sh-rooms vs-sh-home">${tile(['./', 'Varanus Salvation', byHref['./'][2], 'Back to the main site.'])}</div>` +
+      `<h2 class="vs-sh-th">This game</h2>${own.replace(/<button.*/, '')}<nav aria-label="Rooms"><div class="vs-sh-fams">${fams()}</div></nav>${own.replace(/^.*?<button/, '<button')}`;
     const all = () =>
       top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
       `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
+      fams() +
+      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
+    const fams = () =>
       FAMS.map(([name, hs]) => {
         const rs = hs.map(h => byHref[h]).filter(Boolean);
         return rs.length
           ? `<section><h3>${name}</h3><div class="vs-sh-rooms">${rs.map(tile).join('')}</div></section>`
           : '';
-      }).join('') +
-      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
-    sh.innerHTML = solo ? top(`Menu<small>${cur[1]}</small>`) + own : all();
+      }).join('');
+    sh.innerHTML = solo ? alone() : all();
     document.body.append(sh);
     const tools = sh.querySelector('.vs-sh-tools');
+    // an iPhone has no full screen for pages: no button that does nothing
+    const fs = bar.querySelector('#fsBtn');
+    if (fs && !document.documentElement.requestFullscreen) fs.style.setProperty('display', 'none', 'important');
     // the tools heading hides itself when the room has no buttons of its own
     const syncHead = () => {
       if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
@@ -4959,47 +5115,61 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       sh.hidden = false;
       sh.scrollTop = 0;
       void sh.offsetWidth;
-      sh.classList.add('on'); // no waiting on a frame: a paused frame once left the menu invisible over the whole screen btn.setAttribute('aria-expanded', 'true');
+      sh.classList.add('on'); // no waiting on a frame: a paused frame once left the menu invisible over the whole screen
+      btn.setAttribute('aria-expanded', 'true');
       // a phone's Back gesture closes the menu instead of leaving the page
       if (!drop && !pushed) {
         try {
-          history.pushState({ vsRooms: 1 }, '');
+          if (!isMenu()) {
+            history.replaceState({ ...history.state, vsBase: 1 }, '');
+            history.pushState({ vsRooms: 1 }, '');
+          }
           pushed = true;
+          left = false;
         } catch (e) {}
       }
       sh.querySelector('.vs-x').focus({ preventScroll: true });
     };
-    let pushed = false;
-    const close = fromBack => {
+    // opening the menu on a phone adds a step for Back to undo. Closing it by hand takes that step off again; pressing one
+    // of the page's own buttons must not (going back puts the page where it was scrolled, and cancels a reload or a link the
+    // button just started), so the step stays behind (`left`) and the next Back walks straight over it
+    const isMenu = () => !!(history.state && history.state.vsRooms);
+    let pushed = false,
+      left = isMenu(); // the page was reloaded, or come back to, on that step
+    const close = how => {
       if (sh.hidden) return;
       sh.classList.remove('on');
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(() => {
         if (!sh.classList.contains('on')) sh.hidden = true;
       }, 230);
-      if (pushed && fromBack !== true) {
-        pushed = false;
+      const was = pushed;
+      pushed = false;
+      if (was && how === 'tool') left = true;
+      else if (was && how !== 'back')
         try {
           history.back();
         } catch (e) {}
-      } else pushed = false;
     };
     const shut = () => {
       sh.classList.remove('on');
       sh.hidden = true;
       btn.setAttribute('aria-expanded', 'false');
+      if (pushed) left = true;
       pushed = false;
     }; // instant, for leaving the page
     window.VS_ROOMS_SHUT = shut;
     addEventListener('popstate', () => {
-      if (pushed) {
-        pushed = false;
-        close(true);
+      if (pushed) return close('back');
+      if (!left) return;
+      if (isMenu() || (history.state && history.state.vsBase)) {
+        left = false;
+        history.back();
       }
     });
     btn.addEventListener('click', open);
-    sh.querySelector('.vs-x').addEventListener('click', close);
-    sh.querySelector('.vs-sh-close').addEventListener('click', close);
+    sh.querySelector('.vs-x').addEventListener('click', () => close());
+    sh.querySelector('.vs-sh-close').addEventListener('click', () => close());
     sh.addEventListener('click', e => {
       if (e.target === sh) close();
     });
@@ -5012,7 +5182,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       true
     );
     // a tool does its job, then the sheet gets out of the way (on the way down: Music keeps its click to itself)
-    tools.addEventListener('click', () => setTimeout(close, 0), true);
+    tools.addEventListener('click', e => e.target !== tools && setTimeout(close, 0, 'tool'), true);
     addEventListener(
       'keydown',
       e => {
