@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-jfs7DwGwcuiiyUJfvjrkLU94SSdBAIj5mXGdUJb6qbY=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-xrr/fN2YwoXHTvj7JKTPYGA5fOnmnyHg/34d7lBTJOU=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-MYLT/8R7A4NOj0ku7xNbT6ImKYXzQXIudfiamEsk7Z0=' 'sha256-Te8nEmq0wjHE9tpcRcYetQnzQiT4jrHNHgIuMMxY/5M=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -783,10 +783,16 @@ figcaption {
   transition: opacity 0.45s ease;
 }
 #wake video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 27% 0; /* the snake's head; the page slides it along with Cupid */
+  object-position: 27% 0;
+}
+#wake video.now {
+  opacity: 1;
 }
 #wake.on ~ #end {
   background: none;
@@ -1873,7 +1879,25 @@ select {
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
-  const WAKE = 'cupid-film-snake.mp4'; // her garden film, for the win ('' for none; see wake())
+  // two more that take the whole screen (see wake()). A phone held upright shows only a quarter of the picture's width, so
+  // there the view slides along; see: time, then where to look (%)
+  const REELS = {
+    // the snake yawns, then a gold Cupid flies by: when somebody wins
+    garden: {
+      src: 'cupid-film-snake.mp4',
+      loop: true,
+      see: [0, 27, 2.4, 27, 3.15, 10, 3.65, 27, 4.15, 46, 4.65, 74, 5.15, 100, 6.4, 100, 8, 27],
+    },
+    // the cat and the snake have tea, fight over it, make it up and go to sleep: when the Snake wins (he gets the crown),
+    // and when nobody has touched the game for a while
+    tea: {
+      src: 'cupid-film-tea.mp4',
+      see: [
+        0, 5, 0.7, 5, 1.6, 36, 2.6, 56, 3.4, 34, 5, 30, 6.6, 34, 7.5, 22, 8.07, 14, 8.08, 44, 9.4, 56, 11.8, 60, 12.8,
+        66, 13.6, 74, 15, 75,
+      ],
+    },
+  };
 
   /* ---------- the board: where every space sits in the picture (the same list as tools/cupid-board/clean.py) ---------- */
   const NODES = [
@@ -2921,6 +2945,11 @@ select {
     meetYou: ['Move.', 'That’s my seat. Off.'],
     meetCat: ['I know where you sleep.', 'Oh, you’re SO dead.'],
     over: ['You missed a whole garden.', 'Use your fingers if you can’t count.'],
+    woke: [
+      'I wasn’t asleep. One of my eyes was open.',
+      'It’s your throw. It’s been your throw for ages.',
+      'You didn’t see the crown thing. Throw.',
+    ],
     winCat: ['Mine! All mine! Get out!', 'I’m buying a hat with your money.'],
     winYou: ['You cheated. I just can’t prove it.', 'Rematch. Now. Sit.'],
   };
@@ -3223,6 +3252,7 @@ select {
     if (busy || !G || G.winner != null || off()) return;
     const my = token;
     if (far && !far.link.game.rolls[G.throws] && !far.link.mine()) return;
+    getUp();
     busy = true;
     fast = false;
     closeCard();
@@ -3249,7 +3279,7 @@ select {
     G.seats.forEach((s, i) => putPiece(i, ...POS(i).slice(0, 2), 0, s.at ? 1.08 : 0.76));
     nets();
     drawTable();
-    if (mode !== 'ask' && G.seats.some(s => s.at > 40)) fetchWake(); // somebody may win soon
+    if (mode !== 'ask') for (const s of G.seats) if (s.at > 40) fetchReel(s.kind === 'snake' ? 'tea' : 'garden'); // may win soon
   };
   let botT = 0;
   function ready() {
@@ -3349,6 +3379,7 @@ select {
   }
   function sit() {
     sheets.forEach(s => ($(s).hidden = true));
+    getUp();
     wake(false);
     fetchGold();
     under();
@@ -3804,39 +3835,36 @@ select {
       );
     return { stops: trail.filter(n => PLACES[n]), text: lines };
   }
-  /* her garden film, over the whole screen, when somebody wins: the snake yawns, then Cupid flies by. A phone is only as
-     wide as a quarter of it, so there the picture slides along with him. wake(seconds) starts it from there and says
-     whether it is moving; wake(false) puts it away. If it hasn't moved in time (a slow line, a phone saving its battery),
-     or motion is calm, the game just goes on without it */
-  let film = null,
-    asked = false; // wanted now, not only being fetched
-  const HIM = [0, 27, 2.4, 27, 3.15, 10, 3.65, 27, 4.15, 46, 4.65, 74, 5.15, 100, 6.4, 100, 8, 27]; // time, then where he is (%)
+  /* one of the REELS over the whole screen. wake(name) starts it and says whether it is moving; wake(false) puts it away. If
+     it hasn't moved in time (a slow line, a phone saving its battery), or motion is calm, the game just goes on without it */
+  let reel = null; // the one wanted now, not only being fetched
   const slide = () => {
-    if (!asked) return;
-    const t = film.currentTime;
+    if (!reel) return;
+    const { v, see } = reel,
+      t = v.currentTime;
     let k = 0;
-    while (k < HIM.length - 4 && HIM[k + 2] < t) k += 2;
-    const e = Math.min(1, (t - HIM[k]) / (HIM[k + 2] - HIM[k]));
-    film.style.objectPosition = `${HIM[k + 1] + (HIM[k + 3] - HIM[k + 1]) * e}% 0`;
-    requestAnimationFrame(slide);
+    while (k < see.length - 4 && see[k + 2] < t) k += 2;
+    const e = Math.min(1, (t - see[k]) / (see[k + 2] - see[k]));
+    v.style.objectPosition = `${see[k + 1] + (see[k + 3] - see[k + 1]) * e}% 0`;
+    if (!v.ended) requestAnimationFrame(slide);
   };
-  function wake(from, patience = 3000) {
-    if (from === false) {
-      asked = false;
+  function wake(name, patience = 3000) {
+    if (!name) {
+      const last = reel;
+      reel = null;
       $('wake').classList.remove('on');
-      setTimeout(() => asked || film?.pause(), 500); // once it has faded
+      if (last) setTimeout(() => reel === last || last.v.pause(), 500); // once it has faded
       return;
     }
-    if (!film) return Promise.resolve(false);
-    asked = true;
-    film.currentTime = from;
+    const r = REELS[name];
+    if (!r.v) return Promise.resolve(false);
+    reel = r;
+    for (const o of Object.values(REELS)) if (o.v) o.v.classList.toggle('now', o === r);
+    r.v.currentTime = 0;
     slide();
     return new Promise(done => {
-      film.ontimeupdate = () => {
-        if (film.currentTime < from - 0.3) film.currentTime = from;
-        else if (!film.seeking && film.currentTime > from) done(true);
-      };
-      film.play().catch(() => done(false));
+      r.v.ontimeupdate = () => !r.v.seeking && r.v.currentTime > 0 && done(true);
+      r.v.play().catch(() => done(false));
       setTimeout(done, patience, false);
     });
   }
@@ -3871,22 +3899,89 @@ select {
     if (!fxRun) fxRun = requestAnimationFrame(fxStep);
     return wait((1000 * (x + s * 0.11)) / v); // his bow is just over the piece
   }
-  function fetchWake() {
-    if (film || !WAKE || CALM) return;
-    film = Object.assign(document.createElement('video'), {
+  function fetchReel(name) {
+    const r = REELS[name];
+    if (r.v || CALM) return;
+    const v = (r.v = Object.assign(document.createElement('video'), {
       muted: true,
       playsInline: true,
-      loop: true,
+      loop: !!r.loop,
       preload: 'auto',
-    });
-    film.src = WAKE;
-    $('wake').append(film);
+    }));
+    v.onerror = () => {
+      v.remove();
+      r.v = null;
+    };
+    v.src = r.src;
+    $('wake').append(v);
     // an iPhone won't fetch a film until it plays, so it plays a moment, unseen
-    film.play().then(
-      () => asked || film.pause(),
+    v.play().then(
+      () => reel === r || v.pause(),
       () => {}
     );
   }
+
+  /* ---------- nobody has touched the game for a while: tea, a fight, and a nap until somebody does ---------- */
+  const BORED = 40000;
+  let nap = false,
+    stirred = Date.now();
+  function getUp() {
+    if (!nap) return;
+    nap = false;
+    stirred = Date.now();
+    $('wake').onclick = null;
+    wake(false);
+    if (!$('title').hidden)
+      document
+        .querySelector('#films .on')
+        ?.play()
+        .catch(() => {});
+  }
+  if (!CALM) {
+    for (const t of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'input'])
+      addEventListener(
+        t,
+        e => {
+          stirred = Date.now();
+          if (!nap) return;
+          if (t === 'keydown') {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            e.preventDefault(); // the key that wakes them doesn't throw the dice as well
+            e.stopImmediatePropagation();
+          } else if (t !== 'pointerdown' || $('wake').contains(e.target)) return; // (a touch on the film: when it lifts, below)
+          getUp();
+          if ($('title').hidden) cat('woke', true);
+        },
+        { capture: true, passive: t === 'wheel' }
+      );
+    setInterval(async () => {
+      const quiet = Date.now() - stirred,
+        waiting = G && G.winner == null && !busy && humanTurn(G.turn) && $('card').hidden && $('end').hidden,
+        may = () =>
+          !nap &&
+          !reel &&
+          !document.hidden &&
+          !off() &&
+          $('book').hidden &&
+          !document.querySelector('.vs-sheet.on') &&
+          (!$('title').hidden || waiting);
+      if (quiet < BORED - 15000 || !may()) return;
+      fetchReel('tea'); // it has fifteen seconds to arrive
+      if (quiet < BORED) return;
+      const my = token;
+      nap = true;
+      const moving = await wake('tea', 9000);
+      if (!nap) return;
+      if (!moving || my !== token) return getUp();
+      $('wake').classList.add('on');
+      setTimeout(() => nap && document.querySelectorAll('#films video').forEach(v => v.pause()), 600); // nobody sees those now
+      $('wake').onclick = () => {
+        getUp();
+        if ($('title').hidden) cat('woke', true);
+      };
+    }, 2500);
+  }
+
   function finish() {
     const solo = mode === 'ask';
     save();
@@ -3909,7 +4004,8 @@ select {
     const card = () => my === token && $('end').hidden && openSheet('end');
     wait(1500).then(async () => {
       if (my !== token) return;
-      const moving = await wake(0);
+      const tea = G.seats[i].kind === 'snake',
+        moving = await wake(tea ? 'tea' : 'garden');
       if (my !== token) return;
       if (!moving) {
         wake(false);
@@ -3917,7 +4013,7 @@ select {
       }
       $('wake').classList.add('on');
       $('wake').onclick = card; // in a hurry: touch it and the card comes
-      wait(5600).then(card); // Cupid has crossed the board by then
+      wait(tea ? 11500 : 5600).then(card); // he has his crown by then, or Cupid has crossed the board
     });
   }
   function showReading() {
@@ -4134,6 +4230,7 @@ select {
       get far() {
         return far;
       },
+      bored: (ms = BORED) => (stirred = Date.now() - ms),
       load: v => (loaded = v),
       flyBy,
       whoFlies,
@@ -4810,7 +4907,7 @@ select {
     ['geometry.html', 'Geometry', '❋', 'Sacred geometry and mandalas.'],
     ['sigils.html', 'Sigils', '✧', 'Seals from your words. Cast the runes.'],
     ['systems.html', 'Systems', '△', 'Spells, taught. Abracadabra first.'],
-    ['engine.html', 'Engine', '⚙︎', 'The dome machine. Scry with him.'],
+    ['engine.html', 'Engine', '⚙︎', 'Something got into the dome. You drive.'],
     ['radio.html', 'Radio', '⌁', 'Live voices from everywhere.'],
     ['compendium.html', 'Compendium', '☘', 'The library of plant medicine, A to Z.'],
     ['crystals.html', 'Crystals', '❖', 'A cave of stones. What each is for.'],
