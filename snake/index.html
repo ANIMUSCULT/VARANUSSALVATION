@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-hcTWSpTxLuv9+NpgJjHdi8/0VkOwSkgMctnCiWOvZKw=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-gOuP5+7vLf9ZdG1R5J8zTD06RNJyA9sBgpllTOXgepc=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -714,6 +714,35 @@ figcaption {
 #films video.on {
   opacity: 1;
 }
+/* the win: the garden wakes up over the whole screen, then the winner's card opens on top of it */
+#wake {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: #3a1f1a;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.9s ease,
+    visibility 0s 0.9s;
+}
+#wake.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.9s ease;
+}
+#wake video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 27% 0; /* a phone keeps the snake's head, and Cupid flies through */
+}
+#wake.on ~ #end {
+  background: none;
+}
+#wake:has(~ #end:not([hidden])) video {
+  filter: brightness(0.8);
+}
 #title .box {
   position: relative;
   width: min(480px, 100%);
@@ -1164,6 +1193,7 @@ select {
   </div>
 </section>
 <section id="book" class="sheet" role="dialog" aria-modal="true" aria-label="How to play" tabindex="-1" hidden></section>
+<div id="wake" aria-hidden="true"></div>
 <section id="end" class="sheet" role="dialog" aria-modal="true" aria-label="The end of the game" tabindex="-1" hidden></section>
 <p class="foot"></p>
 
@@ -1353,6 +1383,7 @@ select {
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
+  const WAKE = 'cupid-film-snake.mp4'; // the win: the snake yawns and a gold Cupid flies over (her film; '' for none)
 
   /* ---------- the board: where every space sits in the picture (the same list as tools/cupid-board/clean.py) ---------- */
   const NODES = [
@@ -2744,6 +2775,8 @@ select {
   }
   function sit() {
     sheets.forEach(s => ($(s).hidden = true));
+    wake(false);
+    if (mode !== 'ask') fetchWake();
     under();
     closeCard();
     over.textContent = '';
@@ -2789,6 +2822,7 @@ select {
     busy = false;
     closeCard();
     $('end').hidden = $('book').hidden = true;
+    wake(false);
     $('title').hidden = false;
     $('setup').hidden = $('ask').hidden = true;
     $('menu').hidden = false;
@@ -2928,6 +2962,32 @@ select {
       );
     return { stops: trail.filter(n => PLACES[n]), text: lines };
   }
+  /* the garden wakes up when somebody wins. The film is fetched once a game is under way, so it's ready by then; if it
+     isn't, or motion is calm, the card just opens as usual */
+  let film = null;
+  function wake(on) {
+    if (on === false) {
+      $('wake').classList.remove('on');
+      film?.pause();
+      return false;
+    }
+    if (!WAKE || CALM || !film || film.readyState < 3) return false;
+    film.currentTime = 0;
+    film.play().catch(() => {});
+    $('wake').classList.add('on');
+    return true;
+  }
+  function fetchWake() {
+    if (film || !WAKE || CALM) return;
+    film = Object.assign(document.createElement('video'), {
+      muted: true,
+      playsInline: true,
+      loop: true,
+      preload: 'auto',
+    });
+    film.src = WAKE;
+    $('wake').append(film);
+  }
   function finish() {
     const solo = mode === 'ask';
     save();
@@ -2947,7 +3007,13 @@ select {
           ''
         )}</ul><div class="row"><button type="button" class="go" style="width:auto" data-again>Play again</button><button type="button" class="lite" data-home>Change players</button></div></div>`;
     const my = token;
-    wait(1500).then(() => my === token && openSheet('end'));
+    const card = () => my === token && $('end').hidden && openSheet('end');
+    wait(1500).then(() => {
+      if (my !== token) return;
+      if (!wake(true)) return card();
+      $('wake').onclick = card; // in a hurry: touch it and the card comes
+      wait(5600).then(card); // Cupid has crossed the board by then
+    });
   }
   function showReading() {
     const r = reading();
