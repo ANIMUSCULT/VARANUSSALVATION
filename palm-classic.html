@@ -508,6 +508,24 @@ main {
     padding: 8px 0 18px;
   }
 }
+/* a phone: the glass is small, so the ghost hand and the drop hint make room for the words */
+@media (max-width: 480px) {
+  .device .intro {
+    gap: 8px;
+    padding: 12px;
+  }
+  .device .intro .hand-ghost,
+  .device .intro .drop {
+    display: none;
+  }
+  .device .intro h2 {
+    font-size: 21px;
+  }
+  .device .intro p {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-full) .beam.on,
   html:not(.motion-full) .entry {
@@ -539,7 +557,7 @@ main {
             <button type="button" class="btn big primary" id="photoBtn">Upload a photo</button>
             <button type="button" class="btn big" id="camBtn">Use the camera</button>
           </div>
-          <small>Or drop a photo here. Read on this machine; the picture never leaves it.</small>
+          <small><span class="drop">Or drop a photo here. </span>Read on this machine; the picture never leaves it.</small>
           <input type="file" id="file" accept="image/*" capture="environment" hidden>
         </div>
         <div class="status" id="status" aria-live="polite"></div>

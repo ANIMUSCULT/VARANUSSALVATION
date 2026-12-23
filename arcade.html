@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-09Xgxm0h1GweJjexguAimGrGCkHxQtS7pfnU4d5hJmU=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-+F02asXL/vmIGtfLPHDfhNGCbIsLrod/WG9zRFOHaQ0=' 'sha256-44cPSnWLQvFlqPqaKa5nKvQfs8h+CLDIo/jLTfmmC3Q=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -536,6 +536,11 @@ table.scores tr.me td {
   justify-content: flex-end;
   gap: 8px;
 }
+.ov .kbd {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 10px;
+}
 @media (max-width: 980px) {
   .game {
     grid-template-columns: minmax(120px, 170px) auto minmax(130px, 190px);
@@ -565,6 +570,7 @@ table.scores tr.me td {
   }
   .box small,
   .keys,
+  .ov .kbd,
   .side .hint {
     display: none;
   }
@@ -1082,7 +1088,7 @@ table.scores tr.me td {
   const VIBE_CARDS = Object.fromEntries(
     Object.entries(VIBES).map(([id, [n, rar, x]]) => [id, R(`vibe-${id}`, n, 'Your vibe', rar, x)])
   );
-  // the games rooms (arcade.html, fortune.html): earned by skill or by trying a booth once, never by time played or late hours
+  // the games rooms (arcade.html, fortune.html, engine.html): earned by skill or by trying a booth once, never by time played or late hours
   const GAMES = {
     'cauldron-first': ['First Brew', 'The Cauldron', 'common', 'One cauldron cleared. Don’t frame it.'],
     'cauldron-5': ['Imp Catcher', 'The Cauldron', 'uncommon', 'Five pots, no imps left. They talk about you now.'],
@@ -1184,6 +1190,47 @@ table.scores tr.me td {
       'The Fortune Booth',
       'common',
       'It swung and it answered. Your hand was steadier than you are.',
+    ],
+    'engine-lodger': ['The Lodger', 'The Engine', 'common', 'You held it for a whole sentence. It still hasn’t paid.'],
+    'engine-operator': [
+      'The Night Operator',
+      'The Engine',
+      'common',
+      'She put you through. She also stayed on the line.',
+    ],
+    'engine-large': [
+      'Something Large',
+      'The Engine',
+      'uncommon',
+      'It didn’t fit in the dome. It doesn’t fit on this card either.',
+    ],
+    'engine-twins': [
+      'The Misses Ashdown',
+      'The Engine',
+      'uncommon',
+      'You kept up with both of them. Neither thanked you.',
+    ],
+    'engine-moth': ['The Moth', 'The Engine', 'uncommon', 'You sat still for once. Check your coats.'],
+    'engine-diver': ['The Diver', 'The Engine', 'uncommon', 'You found him. You did not pull the rope. Typical.'],
+    'engine-elsewhere': [
+      'Mr. Elsewhere',
+      'The Engine',
+      'rare',
+      'He was here. The card is the only proof and it keeps moving.',
+    ],
+    'engine-shy': ['Someone Shy', 'The Engine', 'rare', 'It let you look at it. Don’t make it weird.'],
+    'engine-othercat': ['The Other Cat', 'The Engine', 'legendary', 'I don’t know him. Put this one at the back.'],
+    'engine-perfect': [
+      'Every Letter',
+      'The Engine',
+      'rare',
+      'Nothing dropped. I looked for a mistake. I looked twice.',
+    ],
+    'engine-all': [
+      'Full House',
+      'The Engine',
+      'mythic',
+      'All nine, held. The dome is very crowded and it’s your fault.',
     ],
   };
   const GAME_CARDS = Object.fromEntries(
@@ -1929,7 +1976,7 @@ function title() {
   showOv(`<div><h2>The Cauldron</h2><p>Four of an element in a line and they melt. Catch the imps in the melt. Empty pot, next pot.</p>
     <div class="row"><label for="oLvl">Start at</label><select id="oLvl">${opts}</select></div>
     <div class="row"><button class="btn go" id="oGo">Light the fire</button></div>
-    <p style="font-size:14px;opacity:.7;margin-top:10px">Enter to start · Gamepad Start</p></div>`);
+    <p class="kbd">Enter to start · Gamepad Start</p></div>`);
   $('oGo').onclick = () => {
     OPT.start = S.startLevel = +$('oLvl').value;
     saveOpt();
