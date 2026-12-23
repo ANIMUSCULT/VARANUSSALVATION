@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-Ic9X5Zx5vnHkdJ+gzOc2iC7oj6R1vuXoilNXuEtl/wk=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l87IDF83s2ZUwRn38apf1f4TLUOkiGJ2PrBypwMB7O8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-Ic9X5Zx5vnHkdJ+gzOc2iC7oj6R1vuXoilNXuEtl/wk=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -2220,6 +2220,367 @@ addEventListener('hashchange', () => {
   if (D && location.hash) fromHash();
 });
 size();
+</script>
+<script id="vs-vol-compendium">
+/* The rooms' trippy volumes (owner, 2026-12-23: "fun and different", "trippy as fuck"). This is the part they share: size,
+   easing, trails and when to rest. Each room's picture is its own file in this folder; tools/build-home.py puts this in
+   front of it at the marker <script id="vs-vol-ROOM"> (before vs-chrome), and chrome.js asks window.VS_VOLSKIN for the
+   painter (see cupid-volume.js). The real slider sits on top unseen, so dragging, arrow keys and screen readers still work.
+   Nothing brightens and darkens more than about twice a second. */
+const VOLKIT = (() => {
+  const H = 60, // every picture is drawn on a strip 60 units high
+    TAU = Math.PI * 2,
+    THUMB = 40,
+    lerp = (a, b, t) => a + (b - a) * t,
+    clamp = v => Math.max(0, Math.min(1, v)),
+    hsl = (h, s = 100, l = 60, a = 1) => `hsla(${((h % 360) + 360) % 360},${s}%,${l}%,${a})`,
+    calm = () => !document.documentElement.classList.contains('motion-full'),
+    // the same "random" number for the same n, so nothing jitters from one picture to the next
+    rnd = n => {
+      const s = Math.sin(n * 127.1 + 11.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+  const css = document.createElement('style');
+  css.textContent = `
+.vs-vol .vs-roll.vs-trip { --u: .9px; --pad: 27; width: 214px; height: calc(${H} * var(--u)); margin: 0 0 -10px; }
+.vs-roll.vs-trip canvas, .vs-vol.mute .vs-roll.vs-trip canvas { filter: none; pointer-events: none; }
+.vs-vol .vs-roll.vs-trip input { inset: 0 auto 0 calc((var(--pad) - ${THUMB / 2}) * var(--u)); width: calc(100% - (2 * var(--pad) - ${THUMB}) * var(--u)); cursor: grab; }
+.vs-vol .vs-roll.vs-trip input:active { cursor: grabbing; }
+.vs-vol .vs-roll.vs-trip input::-webkit-slider-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+.vs-vol .vs-roll.vs-trip input::-moz-range-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+/* a crowded bar: first it slims, then it hangs just underneath */
+.vs-vol .vs-roll.vs-trip.vs-slim { width: 146px; }
+.vs-vol.vs-hang { position: fixed; top: var(--barh, 44px); right: 8px; border-radius: 0 0 12px 12px; background: rgba(6,5,10,.85); transition: opacity 1.8s ease; }
+body:has(.gate:not([hidden])) .vs-vol.vs-hang { z-index: 9 !important; }
+body.vs-quiet .vs-vol.vs-hang, body.sitting .vs-vol.vs-hang { opacity: 0; }
+body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
+@media (max-width: 1290px) { .vs-vol .vs-roll.vs-trip { width: 176px; } }
+@media (max-width: 1100px) { .vs-vol .vs-roll.vs-trip { width: 146px; } }
+@media (max-width: 760px) { .vs-vol .vs-roll.vs-trip { --u: .8px; width: 140px; margin: 0 0 -6px; } .vs-vol .vs-roll.vs-trip.vs-slim { width: 100px; } }`;
+  document.head.append(css);
+
+  // light round something. It flattens near an edge, so it always dies away before the picture ends
+  const glow = (x, cx, cy, r, h, a = 0.8, s = 100, l = 62) => {
+    const w = x.canvas.width / (x.canvas.height / H),
+      rx = Math.min(r, Math.max(6, Math.min(cx, w - cx))),
+      ry = Math.min(r, Math.max(6, Math.min(cy, H - cy)));
+    if (r <= 0 || a <= 0) return;
+    x.save();
+    x.translate(cx, cy);
+    x.scale(rx / r, ry / r);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, hsl(h, s, l, a));
+    g.addColorStop(0.35, hsl(h, s, l, a * 0.45));
+    g.addColorStop(1, hsl(h, s, l, 0));
+    x.fillStyle = g;
+    x.fillRect(-r, -r, r * 2, r * 2);
+    x.restore();
+  };
+  // a dark glass capsule to look into; everything after it stays inside until x.restore()
+  const glass = (x, w, top = 9, bot = 51, fill = '#07050f') => {
+    x.save();
+    x.beginPath();
+    x.roundRect(2, top, w - 4, bot - top, (bot - top) / 2);
+    x.fillStyle = fill;
+    x.fill();
+    x.clip();
+  };
+  const rim = (x, w, h, top = 9, bot = 51, turn = 0) => {
+    const g = x.createLinearGradient(0, 0, w, 0);
+    for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, hsl(h + Math.sin(i + turn) * 70, 90, 66));
+    x.strokeStyle = g;
+    x.lineWidth = 1.5;
+    x.beginPath();
+    x.roundRect(2, top, w - 4, bot - top, (bot - top) / 2);
+    x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.35)';
+    x.lineWidth = 0.8;
+    x.beginPath();
+    x.moveTo(24, top + 3);
+    x.lineTo(w - 24, top + 3);
+    x.stroke();
+  };
+  // an almond eye: open 0..1
+  const eye = (x, cx, cy, r, open, h, look = 0, slit = true) => {
+    x.save();
+    x.translate(cx, cy);
+    const lid = r * 0.72 * open;
+    x.beginPath();
+    x.moveTo(-r, 0);
+    x.quadraticCurveTo(0, -lid * 2, r, 0);
+    x.quadraticCurveTo(0, lid * 2, -r, 0);
+    x.closePath();
+    if (open > 0.06) {
+      const g = x.createRadialGradient(look, 0, 0, look, 0, r);
+      g.addColorStop(0, hsl(h + 40, 100, 78));
+      g.addColorStop(0.5, hsl(h, 100, 55));
+      g.addColorStop(1, hsl(h - 40, 100, 26));
+      x.fillStyle = g;
+      x.fill();
+      x.save();
+      x.clip();
+      x.fillStyle = '#040208';
+      x.beginPath();
+      x.ellipse(look, 0, slit ? r * 0.17 : r * 0.36, r * (slit ? 0.7 : 0.36), 0, 0, TAU);
+      x.fill();
+      x.fillStyle = '#fff';
+      x.beginPath();
+      x.arc(look - r * 0.25, -r * 0.22, r * 0.12, 0, TAU);
+      x.fill();
+      x.restore();
+    }
+    x.strokeStyle = hsl(h, 80, 72, 0.9);
+    x.lineWidth = Math.max(0.6, r * 0.12);
+    x.stroke();
+    x.restore();
+  };
+
+  // skin(name, { title, pad, draw(x, s) }): s holds w, H, X (the handle), v (level, eased), p (level asked for), t (clock),
+  // on (0 asleep, 1 awake), kick (how hard it is being dragged) and trail(), which smears the last picture into this one
+  const skin = (name, o) => {
+    const PAD = o.pad || 27;
+    window.VS_VOLSKIN = (label, cv, inp) => {
+      cv.parentNode.classList.add('vs-trip', 'vs-trip-' + name);
+      cv.parentNode.style.setProperty('--pad', PAD);
+      label.title = 'Volume (every room): ' + o.title;
+      const x = cv.getContext('2d'),
+        old = document.createElement('canvas'),
+        ox = old.getContext('2d'),
+        want = () => inp.value / 100;
+      let v = want(),
+        on = v > 0 ? 1 : 0,
+        t = 7,
+        kick = 0,
+        raf = 0,
+        timer = 0,
+        prev = 0,
+        fresh = false; // is there a last picture to smear?
+      const draw = () => {
+        const d = Math.min(3, window.devicePixelRatio || 1),
+          bw = Math.round((cv.clientWidth || 214) * d),
+          bh = Math.round((cv.clientHeight || 54) * d);
+        if (cv.width !== bw || cv.height !== bh) {
+          cv.width = old.width = bw;
+          cv.height = old.height = bh;
+          fresh = false;
+        }
+        const k = bh / H,
+          w = bw / k,
+          X = lerp(PAD, w - PAD, v);
+        if (o.trails && fresh) {
+          ox.clearRect(0, 0, bw, bh);
+          ox.drawImage(cv, 0, 0);
+        }
+        x.setTransform(1, 0, 0, 1, 0, 0);
+        x.globalAlpha = 1;
+        x.globalCompositeOperation = 'source-over';
+        x.clearRect(0, 0, bw, bh);
+        x.setTransform(k, 0, 0, k, 0, 0);
+        x.lineJoin = x.lineCap = 'round';
+        const trail = (cx, cy, size, spin, keep) => {
+          if (!fresh) return;
+          x.save();
+          x.globalAlpha = keep;
+          x.translate(cx, cy);
+          x.rotate(spin);
+          x.scale(size, size);
+          x.translate(-cx, -cy);
+          x.drawImage(old, 0, 0, w, H);
+          x.restore();
+        };
+        o.draw(x, { w, H, X, PAD, v, p: want(), t, on, kick, trail, still: calm() });
+        fresh = !!o.trails && !calm();
+      };
+      const still = () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+        raf = timer = 0;
+        v = want();
+        on = v > 0 ? 1 : 0;
+        kick = 0;
+        t = 7;
+        fresh = false;
+        draw();
+      };
+      const wait = () => {
+        raf = 0;
+        timer = setTimeout(() => {
+          timer = 0;
+          go();
+        }, 600);
+      };
+      const frame = now => {
+        if (calm()) return still();
+        // nobody can see the bar during a sitting, in Quiet or with the power off: look again later
+        const b = document.body.classList;
+        if (b.contains('sitting') || b.contains('vs-quiet') || b.contains('vs-off')) return wait();
+        raf = requestAnimationFrame(frame);
+        if (now - prev < 30) return; // about 30 pictures a second is plenty at this size
+        const dt = Math.min(0.2, (now - prev) / 1000),
+          p = want(),
+          goal = p > 0 ? 1 : 0,
+          was = v;
+        prev = now;
+        v += (p - v) * (1 - Math.exp(-dt * 13));
+        if (Math.abs(p - v) < 0.002) v = p;
+        on += (goal - on) * (1 - Math.exp(-dt * 5));
+        if (Math.abs(goal - on) < 0.01) on = goal;
+        kick = Math.max(kick * Math.exp(-dt * 2.2), clamp((Math.abs(v - was) / dt) * 0.8));
+        if (kick < 0.01) kick = 0;
+        t += dt * (0.55 + 0.75 * v + 1.2 * kick);
+        draw();
+        if (p === 0 && v === 0 && on === 0 && kick === 0) {
+          cancelAnimationFrame(raf); // silence: asleep, and nothing runs
+          raf = 0;
+          fresh = false;
+          draw();
+        }
+      };
+      const go = () => {
+        if (raf || timer) return;
+        prev = performance.now();
+        raf = requestAnimationFrame(frame);
+      };
+      const paint = () => {
+        if (calm() || !cv.isConnected) return still();
+        if (want() > 0 || v > 0 || on > 0) go();
+        else draw();
+      };
+      new ResizeObserver(() => {
+        draw();
+        paint();
+      }).observe(cv);
+      // a room with a lot of buttons: when the bar runs out of width, the volume slims, then moves out from among them
+      const roll = cv.parentNode,
+        home = document.createComment('volume');
+      let bar = null;
+      const fit = () => {
+        bar = bar || label.closest('.bar');
+        if (!bar) return;
+        if (home.parentNode) home.replaceWith(label);
+        label.classList.remove('vs-hang');
+        label.style.zIndex = '';
+        roll.classList.remove('vs-slim');
+        const full = () => bar.scrollWidth > bar.clientWidth + 1 || label.getBoundingClientRect().right > innerWidth;
+        if (innerWidth <= 760) return void (full() && roll.classList.add('vs-slim'));
+        if (innerWidth > 1022) {
+          if (!full()) return;
+          roll.classList.add('vs-slim');
+          if (!full()) return;
+          roll.classList.remove('vs-slim');
+        }
+        label.style.setProperty('--barh', Math.round(bar.getBoundingClientRect().bottom) + 'px');
+        label.style.zIndex = getComputedStyle(bar).zIndex;
+        label.classList.add('vs-hang');
+        label.replaceWith(home);
+        document.body.append(label);
+      };
+      addEventListener('resize', fit);
+      addEventListener('load', fit);
+      requestAnimationFrame(fit);
+      document.fonts?.ready.then(fit);
+      return paint;
+    };
+  };
+  return { skin, TAU, lerp, clamp, hsl, rnd, glow, glass, rim, eye };
+})();
+
+/* The Compendium: mushrooms come up behind the big one as you drag it. They breathe, they swap colours, and the loud ones let their spores go. */
+/* global VOLKIT */
+(() => {
+  const { skin, TAU, hsl, glow, rnd, eye, clamp } = VOLKIT;
+  const shroom = (x, cx, base, s, h, breathe, lean, a) => {
+    x.save();
+    x.translate(cx, base);
+    x.rotate(lean);
+    x.scale(s, s);
+    x.globalAlpha = a;
+    let g = x.createLinearGradient(-2.4, 0, 2.4, 0);
+    g.addColorStop(0, '#fffaf0');
+    g.addColorStop(1, hsl(h + 40, 40, 62));
+    x.fillStyle = g;
+    x.beginPath();
+    x.moveTo(-1.7, -11);
+    x.quadraticCurveTo(-1.6, -4, -2.7, 0);
+    x.lineTo(2.7, 0);
+    x.quadraticCurveTo(1.6, -4, 1.7, -11);
+    x.fill();
+    const W = 9 + breathe;
+    g = x.createRadialGradient(-2.5, -16, 0.5, 0, -11, W * 1.25);
+    g.addColorStop(0, hsl(h + 26, 100, 78));
+    g.addColorStop(0.55, hsl(h, 95, 54));
+    g.addColorStop(1, hsl(h - 34, 95, 28));
+    x.fillStyle = g;
+    x.beginPath();
+    x.moveTo(-W, -10);
+    x.bezierCurveTo(-W * 0.95, -21 - breathe, W * 0.95, -21 - breathe, W, -10);
+    x.quadraticCurveTo(0, -7.4, -W, -10);
+    x.fill();
+    x.fillStyle = 'rgba(255,255,255,.92)';
+    for (const [dx, dy, r] of [
+      [-4.6, -12.6, 1.4],
+      [0.4, -15.8, 1.7],
+      [5, -12.4, 1.2],
+      [-1.4, -11.2, 0.8],
+    ]) {
+      x.beginPath();
+      x.ellipse((dx * W) / 9, dy - breathe * 0.4, r * 1.1, r * 0.85, 0, 0, TAU);
+      x.fill();
+    }
+    x.restore();
+  };
+  skin('compendium', {
+    title: 'drag the big mushroom. More come up',
+    trails: true,
+    draw(x, { w, X, v, t, on, kick, trail }) {
+      trail(X, 52, 1.02, 0, 0.26 * on);
+      let g = x.createLinearGradient(0, 48, 0, 58);
+      g.addColorStop(0, hsl(105 + 80 * v * Math.sin(t * 0.4), 60, 30 + 10 * v));
+      g.addColorStop(1, '#150d08');
+      x.fillStyle = g;
+      x.beginPath();
+      x.moveTo(3, 58);
+      for (let px = 3; px <= w - 3; px += 4)
+        x.lineTo(px, 51 + Math.sin(px * 0.13 + 1) * 1.3 + Math.sin(px * 0.05 - t) * 1.2 * v * on);
+      x.lineTo(w - 3, 58);
+      x.fill();
+      const N = Math.round(w / 11);
+      for (let i = 0; i < N; i++) {
+        const cx = 9 + (i * (w - 18)) / (N - 1) + (rnd(i) - 0.5) * 4,
+          up = on * clamp((X - cx - 5) / 22),
+          s = 0.18 + up * (0.55 + 0.75 * rnd(i + 5)) * (0.55 + 0.6 * v),
+          h = 350 + i * 41 * clamp(v * 1.5) + t * 40 * v;
+        if (up > 0.2) glow(x, cx, 51 - 13 * s, 17 * s, h, 0.5 * up);
+        shroom(
+          x,
+          cx,
+          53,
+          s,
+          h,
+          Math.sin(t * 1.7 + i) * 1.2 * v * up,
+          Math.sin(t * 1.1 + i * 1.4) * 0.16 * v * up,
+          0.35 + 0.65 * Math.max(up, 0.25)
+        );
+      }
+      for (let i = 0; i < 22 * v * on; i++) {
+        const f = (t * 0.2 + rnd(i)) % 1,
+          px = X - rnd(i + 30) * X * 0.95 + Math.sin(t + i) * 5,
+          y = 40 - f * 38;
+        x.fillStyle = hsl(i * 50 + t * 60, 100, 80, Math.sin(f * Math.PI) * 0.95);
+        x.beginPath();
+        x.arc(px, y, 0.6 + rnd(i + 7), 0, TAU);
+        x.fill();
+      }
+      const s = 1.45 + 0.75 * v,
+        h = 352 + t * 34 * v;
+      glow(x, X, 34, 36, h + 40, 0.75 * on);
+      shroom(x, X, 55, s, h, (Math.sin(t * 1.8) * 1.1 + kick * 3) * on, Math.sin(t * 1.2) * 0.09 * on, 1);
+      g = t % 5.4 < 0.2 ? 0.1 : 1;
+      for (const k of [-1, 1]) eye(x, X + k * s * 1.7, 55 - s * 6.4, s * 1.35, on * g * (0.35 + 0.6 * v), 60, 0, false);
+    },
+  });
+})();
+
 </script>
 <script id="vs-chrome">
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's

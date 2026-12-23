@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-G4PeoDjMqiBI0lrVVW043H7po6YUeiK4R6RL2ELsahw=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-COIZgYw+fLMEmurr5GThg+adw+8Y7rMEMyq23hydzUE=' 'sha256-QTVDnKgwHIWGmzUV3R2Ul1+1NNFntIgro3Kyp8jmbz0=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-G4PeoDjMqiBI0lrVVW043H7po6YUeiK4R6RL2ELsahw=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-EclZiBlTMrjdSBVuYsHvGSGEQNBIRg2ZUQI/7mJc8EE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -1630,6 +1630,7 @@ addEventListener('vs-volume', () => {
 function partials(f, v, list, dec, pan = 0) {
   const c = AU.c;
   if (!c || !vol()) return;
+  window.VS_VOLPULSE?.(Math.min(1, v * 6)); // the mandala in the bar blooms with it (mandala-volume.js)
   const t = c.currentTime,
     out = c.createGain();
   out.gain.value = v;
@@ -4356,6 +4357,485 @@ async function start() {
   if (location.search.includes('debug')) window.__geo = { ST, FIG, M, MASK, choose, openHolo, fps: () => fps };
 }
 start();
+</script>
+<script id="vs-mandalavol">
+/* The Geometry room's volume (owner, 2026-12-23): a magic mandala that changes shape. It is the slider's handle. Turning it up
+   carries it along a braided gold thread past eight little figures, and each one it passes gives it more sides: a bud, then
+   three petals, four, five, six, eight, nine, twelve, sixteen. Left alone it still wanders between neighbouring shapes. A ring
+   of petals always melts into a plain circle before it comes out as another number, so it never looks lopsided. Dragging it
+   sheds coloured sand; the room's own notes make it bloom (window.VS_VOLPULSE, called from geometry.html). Silence: a
+   shut bud, and nothing runs. chrome.js asks window.VS_VOLSKIN for the painter (see cupid-volume.js); marker
+   <script id="vs-mandalavol"> before vs-chrome. */
+(() => {
+  const H = 60, // everything is drawn on a strip 60 units high
+    MID = 30,
+    BIG = 26, // the mandala at full volume, and shut
+    SMALL = 9,
+    THUMB = 46;
+  const css = document.createElement('style');
+  css.textContent = `
+.vs-vol .vs-roll.vs-mandala { --u: .96px; width: 232px; height: calc(${H} * var(--u)); margin: -5px 0 -9px; }
+.vs-roll.vs-mandala canvas, .vs-vol.mute .vs-roll.vs-mandala canvas { filter: none; pointer-events: none; }
+.vs-vol .vs-roll.vs-mandala input { cursor: grab; }
+.vs-vol .vs-roll.vs-mandala input:active { cursor: grabbing; }
+.vs-vol .vs-roll.vs-mandala input::-webkit-slider-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+.vs-vol .vs-roll.vs-mandala input::-moz-range-thumb { width: calc(${THUMB} * var(--u)); height: calc(${THUMB} * var(--u)); }
+@media (max-width: 1290px) { .vs-vol .vs-roll.vs-mandala { width: 200px; } }
+@media (max-width: 1130px) { .vs-vol .vs-roll.vs-mandala { width: 170px; } }
+@media (min-width: 761px) and (max-width: 1100px) { .bar .vs-vol { position: absolute; top: 100%; right: 8px; background: rgba(6,5,10,.85); } .vs-vol .vs-roll.vs-mandala { margin: 0; } } /* a tablet: it hangs under the bar so every button fits */
+@media (max-width: 760px) { .vs-vol .vs-roll.vs-mandala { --u: .8px; width: 140px; margin: 0 0 -6px; } }`;
+  document.head.append(css);
+
+  const TAU = Math.PI * 2,
+    lerp = (a, b, t) => a + (b - a) * t,
+    clamp = v => Math.max(0, Math.min(1, v)),
+    soft = v => v * v * (3 - 2 * v),
+    calm = () => !document.documentElement.classList.contains('motion-full'),
+    hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)),
+    mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)),
+    ink = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`,
+    WHITE = [255, 246, 220],
+    NIGHT = [14, 10, 34];
+
+  // how far out the edge is, 0 in the valley to 1 at the tip; c runs 0 to 1 to 0 across each petal
+  const EDGE = {
+    petal: c => Math.sin((c * Math.PI) / 2) ** 0.75,
+    lotus: c => 0.72 * Math.sin((c * Math.PI) / 2) ** 0.7 + 0.28 * c ** 6,
+    star: c => c ** 1.15,
+    flame: c => 0.35 * c + 0.65 * c ** 3,
+    // a flat side is nearest the middle halfway between two corners
+    poly: (c, n) => {
+      const low = Math.cos(Math.PI / n);
+      return (low / Math.cos((c * Math.PI) / n) - low) / (1 - low);
+    },
+  };
+
+  // each shape, outside in: [petals, edge, radius, depth]; then its three colours
+  const SHAPES = [
+    [
+      [6, 'petal', 0.9, 0.1],
+      [6, 'petal', 0.66, 0.12],
+      [3, 'petal', 0.42, 0.1],
+      [3, 'petal', 0.22, 0.1],
+      '#6b4a1e',
+      '#b98a3c',
+      '#ffe2a0',
+    ],
+    [
+      [3, 'lotus', 1, 0.5],
+      [3, 'poly', 0.74, 0.5],
+      [6, 'petal', 0.44, 0.4],
+      [3, 'star', 0.24, 0.4],
+      '#123a8c',
+      '#2f7fd0',
+      '#ffd98a',
+    ],
+    [
+      [4, 'lotus', 1, 0.42],
+      [4, 'poly', 0.76, 0.29],
+      [8, 'star', 0.48, 0.42],
+      [4, 'petal', 0.24, 0.45],
+      '#0b5a78',
+      '#26a7b8',
+      '#ffce7a',
+    ],
+    [
+      [5, 'petal', 1, 0.42],
+      [5, 'star', 0.78, 0.56],
+      [5, 'poly', 0.42, 0.19],
+      [5, 'petal', 0.24, 0.5],
+      '#0d6a55',
+      '#3cc79a',
+      '#ffb45e',
+    ],
+    [
+      [6, 'lotus', 1, 0.4],
+      [6, 'star', 0.76, 0.46],
+      [6, 'petal', 0.46, 0.5],
+      [6, 'poly', 0.2, 0.13],
+      '#8a5a0c',
+      '#f0b83c',
+      '#e0503c',
+    ],
+    [
+      [8, 'lotus', 1, 0.34],
+      [8, 'star', 0.78, 0.46],
+      [8, 'petal', 0.5, 0.42],
+      [4, 'petal', 0.24, 0.5],
+      '#a03a1c',
+      '#f58a3c',
+      '#2fb8c4',
+    ],
+    [
+      [9, 'flame', 1, 0.36],
+      [9, 'lotus', 0.78, 0.4],
+      [9, 'star', 0.48, 0.5],
+      [3, 'petal', 0.24, 0.45],
+      '#96204a',
+      '#f0607a',
+      '#ffd670',
+    ],
+    [
+      [12, 'lotus', 1, 0.28],
+      [12, 'petal', 0.8, 0.36],
+      [12, 'star', 0.54, 0.5],
+      [6, 'petal', 0.26, 0.45],
+      '#5a1f96',
+      '#b070f0',
+      '#ff9a5a',
+    ],
+    [
+      [16, 'flame', 1, 0.28],
+      [16, 'lotus', 0.82, 0.32],
+      [8, 'lotus', 0.58, 0.46],
+      [8, 'star', 0.3, 0.5],
+      '#1a2f9c',
+      '#e8486a',
+      '#ffe07a',
+    ],
+    [
+      [12, 'star', 1, 0.3],
+      [6, 'lotus', 0.86, 0.42],
+      [12, 'petal', 0.52, 0.42],
+      [6, 'star', 0.28, 0.5],
+      '#0a6a8c',
+      '#58d8d0',
+      '#ff6a5a',
+    ],
+    [
+      [24, 'petal', 1, 0.16],
+      [12, 'flame', 0.86, 0.4],
+      [8, 'petal', 0.52, 0.46],
+      [4, 'lotus', 0.28, 0.5],
+      '#a8185a',
+      '#ffb03a',
+      '#7af0e0',
+    ],
+  ].map(s => ({ rings: s.slice(0, 4), cols: s.slice(4).map(hex) }));
+  const LAST = 8; // the shape full volume lands on; it wanders up to two past that
+  const FIGS = [3, 4, 5, 6, 8, 9, 12, 16];
+
+  window.VS_VOLSKIN = (label, cv, inp) => {
+    cv.parentNode.classList.add('vs-mandala');
+    const x = cv.getContext('2d'),
+      want = () => inp.value / 100,
+      sand = [];
+    let near = want(), // where it sits: a breath behind the slider
+      shape = Math.ceil(near * LAST), // which shape it is, in between ones included
+      stroll = 0,
+      clock = 0,
+      hold = 5,
+      bloom = 0, // a note just rang
+      ringAt = -9,
+      spin = 0,
+      size = '',
+      raf = 0,
+      timer = 0,
+      prev = 0;
+
+    // which shape it is making for: its place on the thread, plus where its stroll has got to
+    const goal = () => (want() > 0 ? Math.max(1, Math.round(near * LAST)) + [0, 1, 2, 1][stroll % 4] : 0);
+
+    // one ring, part of the way from one shape to the next: petals melt to a circle, then come out as the new number
+    const ring = (a, b, u) => {
+      const s = u < 0.5 ? a : b;
+      return { n: s[0], edge: EDGE[s[1]], r: lerp(a[2], b[2], soft(u)), deep: s[3] * soft(Math.abs(u * 2 - 1)) };
+    };
+    const outline = (g, R, turn) => {
+      const steps = g.n * 14;
+      x.beginPath();
+      for (let i = 0; i < steps; i++) {
+        const c = 1 - Math.abs(((i % 14) / 14) * 2 - 1),
+          r = R * g.r * (1 - g.deep + g.deep * g.edge(c, g.n)),
+          a = (i / steps) * TAU + turn - Math.PI / 2 - Math.PI / g.n;
+        x.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      x.closePath();
+    };
+
+    const mandala = (cx, cy, R, at, turn) => {
+      const i = Math.max(0, Math.min(SHAPES.length - 2, Math.floor(at))),
+        f = clamp(at - i),
+        A = SHAPES[i],
+        B = SHAPES[i + 1],
+        [deep, mid, gem] = A.cols.map((c, k) => mix(c, B.cols[k], soft(f))),
+        gold = [255, 222, 146];
+      x.save();
+      x.translate(cx, cy);
+      const far = Math.min(R * 1.35, MID); // the light stops at the edge of the strip
+      const halo = x.createRadialGradient(0, 0, R * 0.3, 0, 0, far);
+      halo.addColorStop(0, ink(mid, 0.5 * near + 0.3 * bloom));
+      halo.addColorStop(1, ink(mid, 0));
+      x.fillStyle = halo;
+      x.beginPath();
+      x.arc(0, 0, far, 0, TAU);
+      x.fill();
+      for (let k = 0; k < 4; k++) {
+        // the outside changes first and the middle last, so there is always a whole ring to look at
+        const g = ring(A.rings[k], B.rings[k], clamp(f * 1.6 - k * 0.2)),
+          way = (k % 2 ? -1 : 1) * turn * (1 + k * 0.35),
+          base = [deep, mid, mix(deep, NIGHT, 0.25), gem][k],
+          Rk = R * g.r;
+        outline(g, R, way);
+        const fill = x.createRadialGradient(0, 0, Rk * 0.25, 0, 0, Rk);
+        fill.addColorStop(0, ink(mix(base, NIGHT, 0.55)));
+        fill.addColorStop(0.62, ink(base));
+        fill.addColorStop(1, ink(mix(base, WHITE, 0.45)));
+        x.fillStyle = fill;
+        x.fill();
+        x.strokeStyle = ink(mix(gold, WHITE, k === 0 ? 0.1 : 0.4), 0.95);
+        x.lineWidth = Math.max(0.45, R * [0.034, 0.03, 0.028, 0.026][k]);
+        x.stroke();
+        // a vein up every petal and a bead at its tip
+        if (g.deep > 0.05 && k < 3) {
+          x.beginPath();
+          for (let p = 0; p < g.n; p++) {
+            const a = (p / g.n) * TAU + way - Math.PI / 2,
+              r0 = Rk * (1 - g.deep) * 0.98,
+              r1 = Rk * (1 - g.deep * 0.28);
+            x.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+            x.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          }
+          x.strokeStyle = ink(k === 1 ? gem : gold, 0.75);
+          x.lineWidth = Math.max(0.35, R * 0.02);
+          x.stroke();
+        }
+        if (k === 1 || (k === 0 && near > 0.3)) {
+          x.fillStyle = ink(k ? WHITE : gem);
+          for (let p = 0; p < g.n; p++) {
+            const a = ((p + (k ? 0 : 0.5)) / g.n) * TAU + way - Math.PI / 2,
+              r = k ? Rk * 0.86 : Rk * (1 - g.deep * 0.72);
+            x.beginPath();
+            x.arc(Math.cos(a) * r, Math.sin(a) * r, R * (g.n > 12 ? 0.026 : 0.036) * (1 + bloom * 0.6), 0, TAU);
+            x.fill();
+          }
+        }
+      }
+      // the point in the middle
+      const eye = x.createRadialGradient(0, 0, 0, 0, 0, R * 0.13);
+      eye.addColorStop(0, '#fffdf2');
+      eye.addColorStop(0.6, ink(gold));
+      eye.addColorStop(1, ink(gold, 0));
+      x.fillStyle = eye;
+      x.beginPath();
+      x.arc(0, 0, R * (0.13 + 0.05 * bloom), 0, TAU);
+      x.fill();
+      // full volume: light comes off it
+      const loud = clamp((near - 0.8) * 5);
+      if (loud > 0) {
+        x.strokeStyle = ink(gold, 0.8 * loud);
+        x.lineWidth = 0.7;
+        x.beginPath();
+        for (let p = 0; p < 24; p++) {
+          const a = (p / 24) * TAU - turn * 0.6,
+            l = 1.05 + (p % 2 ? 0.05 : 0.12) * loud * (1 + 0.5 * Math.sin(clock * 2 + p * 2.1));
+          x.moveTo(Math.cos(a) * R * 1.03, Math.sin(a) * R * 1.03);
+          x.lineTo(Math.cos(a) * R * l, Math.sin(a) * R * l);
+        }
+        x.stroke();
+      }
+      x.restore();
+    };
+
+    const spot = () => {
+      const w = cv.width / (cv.height / H);
+      return [13, w - BIG - 3];
+    };
+    const draw = () => {
+      const cw = cv.clientWidth || 232,
+        ch = cv.clientHeight || H,
+        d = Math.min(3, window.devicePixelRatio || 1),
+        bw = Math.round(cw * d),
+        bh = Math.round(ch * d);
+      if (cv.width !== bw || cv.height !== bh) {
+        cv.width = bw;
+        cv.height = bh;
+      }
+      const k = bh / H,
+        w = bw / k,
+        [x0, x1] = spot(),
+        mx = lerp(x0, x1, near),
+        // the last bit of the thread is short, so it does most of its growing early
+        R = lerp(SMALL, BIG - 2.5, near ** 0.6) * (1 + 0.05 * bloom),
+        key = `${cw}x${ch}`;
+      if (key !== size) {
+        size = key; // the real slider lies exactly where the mandala runs
+        inp.style.inset = `0 auto 0 ${(x0 - THUMB / 2) * (ch / H)}px`;
+        inp.style.width = `${(x1 - x0 + THUMB) * (ch / H)}px`;
+      }
+      x.setTransform(k, 0, 0, k, 0, 0);
+      x.clearRect(0, 0, w, H);
+      x.lineCap = x.lineJoin = 'round';
+
+      /* ---- the thread, still to come: one dim line ---- */
+      x.strokeStyle = 'rgba(214,164,67,.4)';
+      x.lineWidth = 1;
+      x.beginPath();
+      x.moveTo(mx, MID);
+      x.lineTo(w - 4, MID);
+      x.stroke();
+      /* ---- and the part it has braided behind it ---- */
+      if (mx - x0 > 4) {
+        const gap = (x1 - x0) / FIGS.length;
+        for (let s = 0; s < 3; s++) {
+          x.beginPath();
+          for (let px = 4; px <= mx; px += 1.5) {
+            const ends = clamp((px - 4) / 12) * clamp((mx - px) / 14),
+              y = Math.sin(((px - x0) / gap) * Math.PI + (s * TAU) / 3 + clock * 0.7) * (2 + 5.5 * near) * ends;
+            px === 4 ? x.moveTo(px, MID + y) : x.lineTo(px, MID + y);
+          }
+          x.strokeStyle = ['rgba(255,222,146,.95)', 'rgba(88,200,208,.8)', 'rgba(240,96,110,.8)'][s];
+          x.lineWidth = s ? 0.9 : 1.2;
+          x.stroke();
+        }
+      }
+      /* ---- the figures it passes ---- */
+      FIGS.forEach((n, i) => {
+        const px = lerp(x0, x1, (i + 0.5) / FIGS.length),
+          lit = clamp((mx - px) / 10 + 0.2),
+          r = 2.9 + 1.5 * lit,
+          col = SHAPES[i + 1].cols[1];
+        if (Math.abs(px - mx) < R * 0.7) return;
+        x.beginPath();
+        const stars = n > 6;
+        for (let p = 0; p < (stars ? n * 2 : n); p++) {
+          const a = (p / (stars ? n * 2 : n)) * TAU - Math.PI / 2 + lit * spin * (i % 2 ? -1 : 1),
+            q = stars && p % 2 ? r * 0.62 : r;
+          x.lineTo(px + Math.cos(a) * q, MID + Math.sin(a) * q);
+        }
+        x.closePath();
+        x.fillStyle = lit > 0.5 ? ink(mix(col, WHITE, 0.15)) : '#171126';
+        x.fill();
+        x.strokeStyle = lit > 0.5 ? '#ffe9b4' : 'rgba(214,164,67,.6)';
+        x.lineWidth = 0.7;
+        x.stroke();
+      });
+
+      /* ---- sand ---- */
+      for (const g of sand) {
+        x.globalAlpha = Math.min(1, (g.max - g.life) * 2.5);
+        x.fillStyle = g.col;
+        x.fillRect(g.x, g.y, g.s, g.s);
+      }
+      x.globalAlpha = 1;
+
+      /* ---- a note going out from it ---- */
+      const age = clock - ringAt;
+      if (age < 0.9) {
+        x.strokeStyle = `rgba(255,232,176,${0.7 * (1 - age / 0.9)})`;
+        x.lineWidth = 1.1;
+        x.beginPath();
+        x.arc(mx, MID, lerp(R, MID - 0.6, soft(age / 0.9)), 0, TAU);
+        x.stroke();
+      }
+      mandala(mx, MID, R, shape, spin);
+    };
+
+    const step = (dt, moved) => {
+      const [x0, x1] = spot(),
+        to = goal(),
+        off = to - shape,
+        go = Math.min(Math.abs(off), dt * Math.max(1.1, Math.abs(off) * 3.2));
+      shape += Math.sign(off) * go;
+      spin += dt * (0.1 + 0.45 * near + 0.9 * Math.min(1, Math.abs(off)));
+      bloom *= Math.exp(-dt * 3.2);
+      // it holds each shape a while, then strolls on; louder, it is more restless
+      if (near > 0 && Math.abs(off) < 0.01 && (hold -= dt) < 0) {
+        stroll++;
+        hold = 4.6 - 2.2 * near;
+      }
+      const shed = Math.min(
+        8,
+        Math.floor(Math.abs(moved) * 160 + Math.random() * 0.9 * Math.min(1, Math.abs(moved) * 400))
+      );
+      for (let i = 0; i < shed && sand.length < 140; i++) {
+        const a = Math.random() * TAU,
+          r = lerp(SMALL, BIG, near ** 0.6) * (0.5 + Math.random() * 0.5),
+          c = SHAPES[Math.min(SHAPES.length - 1, Math.round(shape))].cols[Math.floor(Math.random() * 3)];
+        sand.push({
+          x: lerp(x0, x1, near) + Math.cos(a) * r,
+          y: MID + Math.sin(a) * r,
+          vx: -moved * 500 * Math.random() + (Math.random() - 0.5) * 12,
+          vy: -6 - Math.random() * 14,
+          s: 0.9 + Math.random() * 0.9,
+          col: ink(mix(c, WHITE, 0.35)),
+          life: 0,
+          max: 0.7 + Math.random() * 0.6,
+        });
+      }
+      for (const g of sand) {
+        g.life += dt;
+        g.vy += dt * 70;
+        g.x += g.vx * dt;
+        g.y += g.vy * dt;
+      }
+      for (let i = sand.length; i--;) if (sand[i].life >= sand[i].max) sand.splice(i, 1);
+    };
+
+    const still = () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      raf = timer = 0;
+      near = want();
+      stroll = 0;
+      shape = goal(); // held still, but dragging it still changes it
+      sand.length = bloom = 0;
+      ringAt = -9;
+      draw();
+    };
+    const wait = () => {
+      raf = 0;
+      timer = setTimeout(() => {
+        timer = 0;
+        go();
+      }, 600);
+    };
+    const frame = now => {
+      if (calm()) return still();
+      // nobody can see the bar in Quiet or with the power off: look again later
+      const b = document.body.classList;
+      if (b.contains('sitting') || b.contains('vs-quiet') || b.contains('vs-off')) return wait();
+      raf = requestAnimationFrame(frame);
+      if (now - prev < 30) return; // about 30 pictures a second is plenty at this size
+      const dt = Math.min(0.1, (now - prev) / 1000),
+        p = want(),
+        was = near;
+      prev = now;
+      near += (p - near) * (1 - Math.exp(-dt * 14));
+      if (Math.abs(p - near) < 0.002) near = p;
+      clock += dt;
+      step(dt, near - was);
+      draw();
+      if (p === 0 && near === 0 && shape === 0 && !sand.length) {
+        cancelAnimationFrame(raf); // silence: a shut bud, and nothing runs
+        raf = 0;
+      }
+    };
+    const go = () => {
+      if (raf || timer) return;
+      prev = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    const paint = () => {
+      if (calm() || !cv.isConnected) return still();
+      if (want() > 0 || near > 0 || shape > 0) go();
+      else draw();
+    };
+    // the room rang a note: it blooms, and at most three rings a second go out
+    window.VS_VOLPULSE = (loud = 1) => {
+      if (calm() || want() === 0) return;
+      bloom = Math.min(1, bloom + 0.7 * loud);
+      if (loud > 0.35 && clock - ringAt > 0.34) ringAt = clock; // the soft drawing bells only bloom
+    };
+    new ResizeObserver(() => {
+      draw();
+      paint();
+    }).observe(cv);
+    label.title = 'Volume (every room): turn the mandala up';
+    return paint;
+  };
+})();
+
 </script>
 <script id="vs-chrome">
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's
