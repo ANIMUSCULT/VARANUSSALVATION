@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-MYLT/8R7A4NOj0ku7xNbT6ImKYXzQXIudfiamEsk7Z0=' 'sha256-Te8nEmq0wjHE9tpcRcYetQnzQiT4jrHNHgIuMMxY/5M=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-+iRv6EfGFbi5CpfglvquSOVjAvnaftjcww/8NndakpU=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-Te8nEmq0wjHE9tpcRcYetQnzQiT4jrHNHgIuMMxY/5M=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -781,6 +781,10 @@ figcaption {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.45s ease;
+}
+/* asleep: over the title card too (for a win it stays under the winner's card) */
+#wake.nap {
+  z-index: 40;
 }
 #wake video {
   position: absolute;
@@ -3859,6 +3863,7 @@ select {
     const r = REELS[name];
     if (!r.v) return Promise.resolve(false);
     reel = r;
+    $('wake').classList.toggle('nap', nap);
     for (const o of Object.values(REELS)) if (o.v) o.v.classList.toggle('now', o === r);
     r.v.currentTime = 0;
     slide();
