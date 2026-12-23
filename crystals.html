@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4Capz5cO/V0I9b/eSb8zb18s8vJL+iNBE8/y2sJ+Od8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-EvXXgFeHuZhpVA85fTET6/tcOjd+rENZwkFE3Hgoczg=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-O81GX3QV9CvV+TObhYKgWd5vpSNUFQ5tsB8PPfioCUw=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4Capz5cO/V0I9b/eSb8zb18s8vJL+iNBE8/y2sJ+Od8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-EvXXgFeHuZhpVA85fTET6/tcOjd+rENZwkFE3Hgoczg=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -3104,6 +3104,12 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-sheet.vs-drop .vs-sh-rooms a[aria-current="page"] { border-color: rgba(240,214,143,.7); background: rgba(214,164,67,.13); }
 .vs-sheet.vs-drop .vs-sh-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vs-sheet.vs-drop .vs-sh-close, .vs-sheet.vs-drop .vs-sh-th, .vs-sheet.vs-drop .vs-sh-tools { display: none; }
+/* a phone on its side, a small window: the buttons that didn't fit the bar come first, then the rooms */
+.vs-sheet.vs-drop.vs-fold:not([hidden]) { display: flex; flex-direction: column; }
+.vs-sheet.vs-drop.vs-fold > * { flex: none; }
+.vs-sheet.vs-drop.vs-fold .vs-sh-top { order: -2; }
+.vs-sheet.vs-drop.vs-fold .vs-sh-tools { order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; margin-bottom: 10px; border-top: 0; }
+.vs-sheet .vs-sh-tools > #fsBtn[aria-label="Full screen"]::after { content: "Full screen"; margin-left: 8px; }
 @media (max-width: 1000px) { .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* every family in sight at once: four side by side */
 @media (min-width: 1001px) { .vs-sheet.vs-drop { width: min(1080px, calc(100vw - 20px)); } .vs-sheet.vs-drop .vs-sh-fams { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -3947,12 +3953,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
     };
     const phone = matchMedia('(max-width: 760px)');
+    let need = 0; // how wide the bar asks to be, once that has been more than the screen has
+    const crowded = () => need > 0 && innerWidth < need && innerWidth <= 1180;
     const open = () => {
       if (sh.classList.contains('on')) return close();
       hint.done();
       // a computer gets a dropdown hanging from the button; a phone gets the whole screen
       const drop = !phone.matches;
       sh.classList.toggle('vs-drop', drop);
+      sh.classList.toggle('vs-fold', drop && crowded());
       if (drop) {
         const b = btn.getBoundingClientRect(),
           r = bar.getBoundingClientRect();
@@ -4041,12 +4050,13 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       },
       true
     );
-    // on a phone the page's own bar buttons live in the sheet; on a wider screen they go back where they came from
+    // on a phone the page's own bar buttons live in the sheet, and on any screen too narrow for them (a phone on its side
+    // used to push Power, Music and Full screen off the edge); on a wider screen they go back where they came from
     const pick = el => el.matches('button, a, .motion-btn') && !el.matches('.vs-menu, .vs-room, .unzoom');
     let moving = false;
     const place = () => {
       moving = true;
-      if (phone.matches) {
+      if (phone.matches || crowded()) {
         [...bar.children].filter(pick).forEach(el => {
           if (!el.__vsHome) {
             el.__vsHome = document.createComment('vs');
@@ -4073,6 +4083,18 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       }
       bar.classList.remove('vs-tight');
       if (nav.scrollWidth > nav.clientWidth + 2) bar.classList.add('vs-tight');
+      if (crowded()) return place();
+      if (need) {
+        need = 0; // there may be room again: put them back, then look
+        place();
+      }
+      // a bar that slides sideways by itself (the Parlour, the Compendium) hides nothing
+      if (innerWidth > 1180 || /auto|scroll/.test(getComputedStyle(bar).overflowX)) return;
+      const over = bar.scrollWidth - bar.clientWidth;
+      if (over > 2) {
+        need = innerWidth + over + 4;
+        place();
+      }
     };
     let fq = 0;
     const fitSoon = () => {
