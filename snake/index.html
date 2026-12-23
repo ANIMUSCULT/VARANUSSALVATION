@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-AsNyjIUyyXnJpuSzShGBbKA0F/wMXS4ZBukK/9ELaI0=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-8HZLkqZwvrDQiRrhXmt+vjAFTquavhQRHhmtm/yzJxo=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-hB4vEKzkh5vMFmGtP/6GGTFN/k2IS//UlKGxhnJfeSQ=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -1942,21 +1942,31 @@ select {
   // The board is a placeholder (its numbers are wrong), so it stays dim behind the title card.
   const FILMS = [
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
+    // the snake's eyes go red and a gold Cupid runs across, dropping hearts
+    { src: 'cupid-film-eyes.mp4', at: '0% 0', phone: '12% 0' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
-  // two more that take the whole screen (see wake()). A phone held upright shows only a quarter of the picture's width, so
-  // there the view slides along; see: time, then where to look (%)
+  // three more that take the whole screen (see wake()). A phone held upright shows only a quarter of the picture's width, so
+  // there the view slides along; see: time, then where to look (%). card: when the winner's card opens on it (ms)
   const REELS = {
-    // the snake yawns, then a gold Cupid flies by: when somebody wins
+    // the snake yawns, then a gold Cupid flies by: when somebody wins, turn about with the next one
     garden: {
       src: 'cupid-film-snake.mp4',
       loop: true,
+      card: 5600,
       see: [0, 27, 2.4, 27, 3.15, 10, 3.65, 27, 4.15, 46, 4.65, 74, 5.15, 100, 6.4, 100, 8, 27],
+    },
+    // down into the middle of the board, where Cupid drops petals on the last space
+    petals: {
+      src: 'cupid-film-petals.mp4',
+      card: 10000,
+      see: [0, 5, 1.2, 5, 3.2, 0, 5.4, 0, 6, 6, 6.5, 19, 7, 28, 7.5, 42, 8, 53, 8.6, 62, 12.5, 60],
     },
     // the cat and the snake have tea, fight over it, make it up and go to sleep: when the Snake wins (he gets the crown),
     // and when nobody has touched the game for a while
     tea: {
       src: 'cupid-film-tea.mp4',
+      card: 11500, // he has his crown by then
       see: [
         0, 5, 0.7, 5, 1.6, 36, 2.6, 56, 3.4, 34, 5, 30, 6.6, 34, 7.5, 22, 8.07, 14, 8.08, 44, 9.4, 56, 11.8, 60, 12.8,
         66, 13.6, 74, 15, 75,
@@ -3353,7 +3363,7 @@ select {
     G.seats.forEach((s, i) => putPiece(i, ...POS(i).slice(0, 2), 0, s.at ? 1.08 : 0.76));
     nets();
     drawTable();
-    if (mode !== 'ask') for (const s of G.seats) if (s.at > 40) fetchReel(s.kind === 'snake' ? 'tea' : 'garden'); // may win soon
+    if (mode !== 'ask') for (const s of G.seats) if (s.at > 40) fetchReel(prize(s)); // may win soon
   };
   let botT = 0;
   function ready() {
@@ -3974,6 +3984,7 @@ select {
     if (!fxRun) fxRun = requestAnimationFrame(fxStep);
     return wait((1000 * (x + s * 0.11)) / v); // his bow is just over the piece
   }
+  const prize = seat => (seat.kind === 'snake' ? 'tea' : pref('prize') === 'petals' ? 'garden' : 'petals'); // the winner's film
   function fetchReel(name) {
     const r = REELS[name];
     if (r.v || CALM) return;
@@ -4079,8 +4090,8 @@ select {
     const card = () => my === token && $('end').hidden && openSheet('end');
     wait(1500).then(async () => {
       if (my !== token) return;
-      const tea = G.seats[i].kind === 'snake',
-        moving = await wake(tea ? 'tea' : 'garden');
+      const film = prize(G.seats[i]),
+        moving = await wake(film);
       if (my !== token) return;
       if (!moving) {
         wake(false);
@@ -4088,7 +4099,8 @@ select {
       }
       $('wake').classList.add('on');
       $('wake').onclick = card; // in a hurry: touch it and the card comes
-      wait(tea ? 11500 : 5600).then(card); // he has his crown by then, or Cupid has crossed the board
+      if (film !== 'tea') pref('prize', film);
+      wait(REELS[film].card).then(card);
     });
   }
   function showReading() {
