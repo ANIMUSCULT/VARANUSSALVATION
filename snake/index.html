@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-+JoYLH34XDaaTEXcYf9LTQd718tbl5Q9/JOk7Xol9DA=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-E7xrrWQYBryvYqDPx0B7Pws0rJ3Yj4rX/rp1Bv51Kzk=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-bhqOOv2T1Hwqj4Uo44aH7DNRNKyZYLm0lQ3TtaHhuKQ=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
 <script>try{if(!localStorage.getItem('vs-motion-demo')){localStorage.setItem('vs-motion-demo','1');localStorage.setItem('vs-motion','full')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Game of the Snake · Ouija Cat</title>
+<title>The Royal Pastime of Cupid, or Entertaining Game of the Snake · Ouija Cat</title>
 <meta name="description" content="A real gambling game from about 1810. Race the cat round a snake. Whoever lands on 63 first takes everybody’s gold.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://animuscult.github.io/VARANUSSALVATION/snake/">
-<meta property="og:title" content="The Game of the Snake">
+<meta property="og:title" content="The Royal Pastime of Cupid, or Entertaining Game of the Snake">
 <meta property="og:description" content="A real gambling game from about 1810. Race the cat round a snake. Whoever lands on 63 first takes everybody’s gold.">
 <meta property="og:image" content="https://animuscult.github.io/VARANUSSALVATION/snake/cupid-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -714,7 +714,7 @@ figcaption {
 #films video.on {
   opacity: 1;
 }
-/* the win: the garden wakes up over the whole screen, then the winner's card opens on top of it */
+/* her garden film over the whole screen: Cupid's flight, and the win, where the winner's card opens on top of it */
 #wake {
   position: fixed;
   inset: 0;
@@ -723,19 +723,19 @@ figcaption {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.9s ease,
-    visibility 0s 0.9s;
+    opacity 0.45s ease,
+    visibility 0s 0.45s;
 }
 #wake.on {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.45s ease;
 }
 #wake video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 27% 0; /* a phone keeps the snake's head, and Cupid flies through */
+  object-position: 27% 0; /* the snake's head; the page slides it along with Cupid */
 }
 #wake.on ~ #end {
   background: none;
@@ -1148,7 +1148,7 @@ select {
 </head>
 <!-- her five songs open this game, the music plays on under the dice, and the volume's snake is pink -->
 <body data-solo="cupid.html" data-nopaw="1" data-songs="hey-snake omg-im-so-obsessed obsession-magic poison-rain poison-reign-soundscape" data-fxover data-snake="pink">
-<header class="bar"><h1>The Game of the Snake</h1>
+<header class="bar"><h1>The Royal Pastime of Cupid</h1>
   <button type="button" id="bBook">How to play</button>
   <button type="button" id="bSkin" aria-pressed="false" title="Swap between the garden and the old paper board">Paper board</button>
   <button type="button" id="bSnd" aria-pressed="true">Sounds</button>
@@ -1172,7 +1172,7 @@ select {
 
 <section id="title" class="sheet" aria-label="Begin">
   <div class="box enamel">
-    <h2>The Royal Pastime of Cupid<small>or, Entertaining Game of the Snake</small></h2>
+    <h2>The Royal Pastime of Cupid<small>or Entertaining Game of the Snake</small></h2>
     <div id="menu">
       <p>A real gambling game from about 1810. Race the cat round a snake. Whoever lands on 63 first takes everybody’s gold.</p>
       <button type="button" class="go" id="mResume" hidden>Carry on</button>
@@ -1383,7 +1383,7 @@ select {
     { src: 'cupid-film-cat.mp4', at: '75% 40%', phone: '12% 50%' },
     { src: 'cupid-film-board.mp4', at: '20% 30%', phone: '4% 0', lit: 0.62 },
   ];
-  const WAKE = 'cupid-film-snake.mp4'; // the win: the snake yawns and a gold Cupid flies over (her film; '' for none)
+  const WAKE = 'cupid-film-snake.mp4'; // her garden film, for a Cupid and for the win ('' for none; see wake())
 
   /* ---------- the board: where every space sits in the picture (the same list as tools/cupid-board/clean.py) ---------- */
   const NODES = [
@@ -2553,7 +2553,8 @@ select {
   async function play(ev) {
     const my = token,
       solo = mode === 'ask';
-    let sum = 0;
+    let sum = 0,
+      flown = false;
     for (const e of ev) {
       if (my !== token) return;
       const i = e.seat,
@@ -2588,8 +2589,11 @@ select {
         SFX.cupid();
         const [x, y] = at(e.at);
         burst('heart', ...toScreen(x, y), 16);
-        if (who) cat('cupid');
         await wait(560);
+        if (!flown) await flight(); // once a throw, however many Cupids it hits
+        flown = true;
+        if (my !== token) return;
+        if (who) cat('cupid');
         // he sends the piece on with the arrow; the hops that follow are already flown
         const nx = ev[ev.indexOf(e) + 1];
         if (nx && nx.t === 'move') {
@@ -2776,7 +2780,7 @@ select {
   function sit() {
     sheets.forEach(s => ($(s).hidden = true));
     wake(false);
-    if (mode !== 'ask') fetchWake();
+    fetchWake();
     under();
     closeCard();
     over.textContent = '';
@@ -2962,23 +2966,52 @@ select {
       );
     return { stops: trail.filter(n => PLACES[n]), text: lines };
   }
-  /* the garden wakes up when somebody wins. The film is asked for once a game is under way. An iPhone won't load a film
-     ahead, so it is told to play and shown the moment it moves; if it hasn't in 3 seconds, or motion is calm, the card
-     just opens as usual */
-  let film = null;
-  function wake(on) {
-    if (!on) {
+  /* her garden film, over the whole screen: when somebody lands on a Cupid he flies across it, and when somebody wins the
+     snake yawns first. A phone is only as wide as a quarter of it, so there the picture slides along with him.
+     wake(seconds) starts it from there and says whether it is moving; wake(false) puts it away. If it hasn't moved in
+     time (a slow line, a phone saving its battery), or motion is calm, the game just goes on without it */
+  let film = null,
+    asked = false; // wanted now, not only being fetched
+  const HIM = [0, 27, 2.4, 27, 3.15, 10, 3.65, 27, 4.15, 46, 4.65, 74, 5.15, 100, 6.4, 100, 8, 27]; // time, then where he is (%)
+  const slide = () => {
+    if (!asked) return;
+    const t = film.currentTime;
+    let k = 0;
+    while (k < HIM.length - 4 && HIM[k + 2] < t) k += 2;
+    const e = Math.min(1, (t - HIM[k]) / (HIM[k + 2] - HIM[k]));
+    film.style.objectPosition = `${HIM[k + 1] + (HIM[k + 3] - HIM[k + 1]) * e}% 0`;
+    requestAnimationFrame(slide);
+  };
+  function wake(from, patience = 3000) {
+    if (from === false) {
+      asked = false;
       $('wake').classList.remove('on');
-      film?.pause();
+      setTimeout(() => asked || film?.pause(), 500); // once it has faded
       return;
     }
     if (!film) return Promise.resolve(false);
-    film.currentTime = 0;
+    asked = true;
+    film.currentTime = from;
+    slide();
     return new Promise(done => {
-      film.addEventListener('playing', () => done(true), { once: true });
+      film.ontimeupdate = () => {
+        if (film.currentTime < from - 0.3) film.currentTime = from;
+        else if (!film.seeking && film.currentTime > from) done(true);
+      };
       film.play().catch(() => done(false));
-      setTimeout(done, 3000, false);
+      setTimeout(done, patience, false);
     });
+  }
+  // Cupid's flight: from just before he comes in to just after he's gone; a touch skips it
+  async function flight() {
+    const my = token,
+      moving = await wake(2.6, 1500);
+    if (my !== token) return;
+    if (moving) {
+      $('wake').classList.add('on');
+      await Promise.race([new Promise(r => ($('wake').onclick = r)), wait(2900)]);
+    }
+    if (my === token) wake(false);
   }
   function fetchWake() {
     if (film || !WAKE || CALM) return;
@@ -2990,6 +3023,11 @@ select {
     });
     film.src = WAKE;
     $('wake').append(film);
+    // an iPhone won't fetch a film until it plays, so it plays a moment, unseen
+    film.play().then(
+      () => asked || film.pause(),
+      () => {}
+    );
   }
   function finish() {
     const solo = mode === 'ask';
@@ -3013,9 +3051,10 @@ select {
     const card = () => my === token && $('end').hidden && openSheet('end');
     wait(1500).then(async () => {
       if (my !== token) return;
-      const moving = await wake(true);
-      if (my !== token || !moving) {
-        film?.pause();
+      const moving = await wake(0);
+      if (my !== token) return;
+      if (!moving) {
+        wake(false);
         return card();
       }
       $('wake').classList.add('on');
@@ -3049,7 +3088,7 @@ select {
       try {
         await navigator.clipboard.writeText(
           [
-            question || 'The Game of the Snake',
+            question || 'The Royal Pastime of Cupid',
             '',
             ...r.text,
             '',
@@ -3904,7 +3943,7 @@ select {
     ['arcade.html', 'Cauldron', '⚗︎', 'His falling-pair game. Banish the imps.'],
     ['fortune.html', 'Fortune Booth', '⚅︎', 'Tea leaves, wax, dice, the wheel, the pendulum.'],
     ['paw.html', 'Monkey’s Paw', '☜︎', 'Three wishes. All of them wrong.'],
-    ['cupid.html', 'Game of the Snake', '➳︎', 'Race the cat round a snake for all the gold. From about 1810.'],
+    ['cupid.html', 'Royal Pastime of Cupid', '➳︎', 'Race the cat round a snake for all the gold. From about 1810.'],
     ['library.html', 'Library', '❦', 'Rare old books, whole. The Voynich first.'],
     ['mind.html', 'Mind to Mind', '⚭', 'Two minds, one sealed card. The ganzfeld.'],
     ['eyes.html', 'Eyes', '⦿', 'Every eye colour, the readings, the lore.'],
