@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-V7RiG5OkwcZuhXtdOUNNxyG8tiswah3gKsEVMkgXBtE=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-09Xgxm0h1GweJjexguAimGrGCkHxQtS7pfnU4d5hJmU=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -124,31 +124,32 @@ body {
   white-space: nowrap;
   flex: 1;
 }
+/* the room: her winged cat on his altar of potions (arcade-altar.webp), behind the whole game; he sits above the pot */
 .hero {
-  margin-top: var(--bar);
-  max-height: 26vh;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  position: relative;
+  pointer-events: none;
 }
 .hero img {
-  display: block;
-  width: 100%;
-  height: 26vh;
-  object-fit: cover;
-  object-position: 50% 42%;
-}
-.hero::after {
-  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 55%, #0d0911);
+  left: 50%;
+  top: calc(var(--bar) + 9vh);
+  width: max(112vw, 150vh);
+  transform: translate(-50%, -42%);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 99%);
+  mask-image: linear-gradient(#000 62%, transparent 99%);
 }
 .hero + .game {
-  margin-top: -5vh;
+  margin-top: calc(var(--bar) + 17vh);
 }
 @media (max-width: 760px), (max-height: 620px) {
-  .hero {
-    display: none;
+  .hero img {
+    width: max(150vw, 110vh);
+    top: 0;
+    transform: translate(-50%, 0);
+    opacity: 0.55;
   }
   .hero + .game {
     margin-top: calc(var(--bar) + 6px);
@@ -2075,7 +2076,7 @@ function layout() {
   DPR = Math.min(2, devicePixelRatio || 1);
   const phone = innerWidth <= 760;
   const hero = document.querySelector('.hero'),
-    heroH = hero && getComputedStyle(hero).display !== 'none' ? hero.offsetHeight - innerHeight * 0.05 : 0; // the room picture above the game, when it shows
+    heroH = hero && !phone && innerHeight > 620 ? innerHeight * 0.17 - 10 : 0; // room for him above the pot
   const padCS = getComputedStyle($('pad'));
   const pad = padCS.display !== 'none'; // a tablet shows the buttons too
   const sidePad = pad && padCS.position === 'fixed'; // a phone held sideways: buttons down the edges
@@ -3288,7 +3289,7 @@ $('tellw').addEventListener('click', e => {
   DPR = save;
   SPR = {};
 })();
-// his room picture, once vs-images makes it (research/IMAGE-QUEUE.md): shown above the game if the file exists
+// his room picture (the owner's own render), behind the game if the file exists
 (() => {
   const im = new Image();
   im.alt = '';
@@ -3299,7 +3300,7 @@ $('tellw').addEventListener('click', e => {
     document.body.insertBefore(h, $('game'));
     layout();
   };
-  im.src = 'arcade-room.webp';
+  im.src = 'arcade-altar.webp';
 })();
 addEventListener('resize', layout);
 layout();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PMX/KhdTtNBgdnGapjh+fF5R9FBNfNkfXhSpQ2JYx44=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-4n8lvGeyyCcvDUFeCrHgzg3u8LEt90+1Bo7CDD7YD5w=' 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-4n8lvGeyyCcvDUFeCrHgzg3u8LEt90+1Bo7CDD7YD5w=' 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-PMX/KhdTtNBgdnGapjh+fF5R9FBNfNkfXhSpQ2JYx44=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -162,7 +162,7 @@ body {
   width: calc(100% + 80px);
   height: calc(100% + 80px);
   object-fit: cover;
-  filter: blur(28px) brightness(0.32) saturate(1.2);
+  filter: brightness(0.82);
   pointer-events: none;
 }
 .board {
@@ -1083,7 +1083,7 @@ body {
 
 <div class="main">
   <div class="stage" id="stage">
-    <img class="back" src="systems-console.webp" alt="" aria-hidden="true">
+    <img class="back" src="systems-roses.webp" alt="" aria-hidden="true">
     <div class="board" id="board">
       <img class="art" id="art" src="systems-console.webp" alt="Four machines in a night jungle: a kaiju shrine, Ouija Cat holding his star mirror, and two peach consoles, one reading OUIJA CAT V1, one with a great eye">
       <canvas id="heal" width="2000" height="1120" aria-hidden="true"></canvas>
@@ -1098,7 +1098,7 @@ body {
     </div>
     <!-- System II: the owner's pink console (2000x1114), the Sator square -->
     <div class="scene2" id="scene2" hidden>
-      <img class="back" src="systems-two.webp" alt="" aria-hidden="true">
+      <img class="back" src="systems-pink-hall.webp" alt="" aria-hidden="true">
       <div class="board2" id="board2">
         <img class="art2b" id="art2" src="systems-two.webp" alt="Ouija Cat at a pink console of speakers, crystals and books, the OUIJA CAT V1 desk with fangs">
         <canvas id="led2" width="2000" height="1114" aria-hidden="true"></canvas>

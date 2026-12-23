@@ -1011,7 +1011,12 @@ body.vs-quiet .deck:focus-within {
   gap: 14px;
   padding: 16px;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 50%, rgba(10, 6, 20, 0.9), rgba(2, 2, 6, 0.98));
+  /* her blacklight cat at the desk, sharp, the words along the bottom */
+  place-content: end center;
+  padding-bottom: max(5vh, 26px);
+  background:
+    linear-gradient(transparent 42%, rgba(4, 2, 10, 0.86) 74%, rgba(4, 2, 10, 0.96)),
+    #04020a url(deck-dj.webp) center 30% / cover no-repeat;
 }
 .gate h2 {
   margin: 0;

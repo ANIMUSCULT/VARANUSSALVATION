@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4Capz5cO/V0I9b/eSb8zb18s8vJL+iNBE8/y2sJ+Od8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-qERFQqF9odCTf01dQhqniDYUCCX8zY0pre2EaPSEZBE=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-4Capz5cO/V0I9b/eSb8zb18s8vJL+iNBE8/y2sJ+Od8=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-WNoc9JF+4QHPrfku2s7X9TfYqa/3aVmXp0g6ooG2FO8=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -1442,13 +1442,26 @@ function size() {
 const X = p => OX + p[0] * S,
   Y = p => OY + p[1] * S;
 const nodeR = n => (n.r === 'c' ? 0.085 : n.r === 'k' ? 0.045 : 0.06) * S;
+const ALTAR = new Image(); // the owner's pink mandala, under the cloth
+ALTAR.src = 'crystals-grid-altar.webp';
 function cloth(t) {
-  const g = cx.createRadialGradient(OX, OY, 0, OX, OY, Math.max(W, H) * 0.7);
-  g.addColorStop(0, '#2c1532');
-  g.addColorStop(0.6, '#150a1b');
-  g.addColorStop(1, '#07040a');
-  cx.fillStyle = g;
+  cx.fillStyle = '#07040a';
   cx.fillRect(0, 0, W, H);
+  if (ALTAR.complete && ALTAR.naturalWidth) {
+    const k = Math.max(W / ALTAR.naturalWidth, H / ALTAR.naturalHeight),
+      w = ALTAR.naturalWidth * k,
+      h = ALTAR.naturalHeight * k;
+    cx.drawImage(ALTAR, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  // the cloth itself: a dark round, so the lines and the stones stay easy to read
+  const g = cx.createRadialGradient(OX, OY, 0, OX, OY, S);
+  g.addColorStop(0, 'rgba(44, 21, 50, 0.93)');
+  g.addColorStop(0.9, 'rgba(18, 8, 24, 0.93)');
+  g.addColorStop(1, 'rgba(10, 5, 14, 0.96)');
+  cx.fillStyle = g;
+  cx.beginPath();
+  cx.arc(OX, OY, S, 0, TAU);
+  cx.fill();
   cx.strokeStyle = 'rgba(214,164,67,.18)';
   cx.lineWidth = 1;
   cx.beginPath();

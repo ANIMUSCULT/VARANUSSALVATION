@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uYQev8ascoaXOUMlklR19svyLakxzbfQy0rDtgkjjBU=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-O00RAdahUEuyjK95afGBdTwBaGFXi9X3eRg6y2dP/WE=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-b6N28OA25SOVfYyfB1Ynga8M58GYZG0mmgKUfubCLaI=' 'sha256-e6arSnlVrSU7iZBQ5vj2ll6XUWGd827Q5QyRXsNEFlU=' 'sha256-guCW31U9SE7ecnvOgh4xtLdZyK8dw7+BS59hwvtVA5o=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-b6N28OA25SOVfYyfB1Ynga8M58GYZG0mmgKUfubCLaI=' 'sha256-e6arSnlVrSU7iZBQ5vj2ll6XUWGd827Q5QyRXsNEFlU=' 'sha256-guCW31U9SE7ecnvOgh4xtLdZyK8dw7+BS59hwvtVA5o=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-uYQev8ascoaXOUMlklR19svyLakxzbfQy0rDtgkjjBU=' 'sha256-xY+NYF83TaeLAQy0CbARm4Ugp1U417zMtFIayhP6Cc8=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -137,12 +137,38 @@ main {
   margin: 0 auto;
   padding: 22px 20px 90px;
 }
+/* her specimen plate across the top, the title laid over its dark foot */
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 18px;
   align-items: end;
   margin-bottom: 14px;
+  min-height: clamp(340px, 56vh, 620px);
+  padding: 20px clamp(14px, 2vw, 28px);
+  background:
+    linear-gradient(transparent 34%, rgba(11, 8, 7, 0.78) 70%, rgba(11, 8, 7, 0.95)),
+    #000 url(worms-banner.webp) center 30% / cover no-repeat;
+  border: 1px solid rgba(214, 164, 67, 0.3);
+}
+/* the first card of every shelf: a picture (or a film) of that kind */
+.plate {
+  position: relative;
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 300px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(214, 164, 67, 0.4);
+}
+.plate img,
+.plate video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .hero h2 {
   margin: 0;
@@ -702,6 +728,11 @@ main {
   }
   .hero {
     grid-template-columns: 1fr;
+    align-content: end;
+    min-height: 460px;
+    background:
+      linear-gradient(transparent 22%, rgba(11, 8, 7, 0.88) 50%, rgba(11, 8, 7, 0.96)),
+      #000 url(worms-banner.webp) 32% top / auto 62% no-repeat;
   }
   .dig {
     justify-content: flex-start;
@@ -709,6 +740,12 @@ main {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
     gap: 10px;
+  }
+  .plate {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
   .card .nm {
     font-size: 15px;
@@ -2976,6 +3013,33 @@ if (D.art) {
   document.body.classList.add('has-art');
   document.body.style.setProperty('--art', `url(${D.art})`);
 }
+// a picture of hers at the head of each shelf; two of them are films that run only while they're on screen
+const PLATE = {
+  earth: 'worms-earth.webp',
+  fresh: 'worms-fresh.webp',
+  sea: 'worms-sea.webp',
+  parasite: 'worms-parasite.webp',
+  notworm: 'worms-notworm.webp',
+  ancestor: 'worms-ancestor.webp',
+  myth: 'worms-myth-film.mp4',
+  astral: 'worms-astral.webp',
+  spell: 'worms-spell.webp',
+  cult: 'worms-cult-film.mp4',
+  animus: 'worms-animus.webp',
+};
+const plate = k => {
+  const f = PLATE[k];
+  if (!f) return '';
+  return `<div class="plate" role="presentation">${
+    f.endsWith('.mp4')
+      ? `<video src="${f}" poster="${f.replace('.mp4', '.webp')}" muted loop playsinline preload="none"></video>`
+      : `<img src="${f}" alt="" loading="lazy" decoding="async">`
+  }</div>`;
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-full');
+const rolling = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause())), {
+  threshold: 0.2,
+});
 const SVG = new Map();
 const art = (w, size) => {
   const k = w.id + ':' + size;
@@ -3027,7 +3091,7 @@ function render() {
   $('list').innerHTML = ORDER.filter(k => shown.some(w => w.kind === k))
     .map(
       k =>
-        `<h2 class="sect">${esc(K[k])}<small>${esc(SUB[k])}</small></h2><div class="grid" role="list">${shown
+        `<h2 class="sect">${esc(K[k])}<small>${esc(SUB[k])}</small></h2><div class="grid" role="list">${F.q ? '' : plate(k)}${shown
           .filter(w => w.kind === k)
           .map(
             (w, i) =>
@@ -3036,6 +3100,8 @@ function render() {
           .join('')}</div>`
     )
     .join('');
+  rolling.disconnect();
+  document.querySelectorAll('.plate video').forEach(v => rolling.observe(v));
 }
 $('kinds').onclick = e => {
   const b = e.target.closest('.kind');
