@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-jfs7DwGwcuiiyUJfvjrkLU94SSdBAIj5mXGdUJb6qbY=' 'sha256-kbAI1hib1aXDHorkHANtWnNntK1tpVTUStxdzccawxg=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-jfs7DwGwcuiiyUJfvjrkLU94SSdBAIj5mXGdUJb6qbY=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-xrr/fN2YwoXHTvj7JKTPYGA5fOnmnyHg/34d7lBTJOU=' 'sha256-yIgsDATJ/18UbZYd1NxbQa/UBrajQ4lQighHo6zR0Zk=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -601,17 +601,25 @@ body.vs-off .cube {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: -36px;
-  width: 116px;
-  height: 55px;
+  top: -40px;
+  width: 126px;
+  height: 60px;
   translate: -50% 0;
-  background: url(cupid-art-putto.svg) center / 100% 100% no-repeat;
+  background: url(cupid-art-wink.svg) center / 100% 100% no-repeat;
   filter: drop-shadow(0 2px 2px rgba(43, 20, 12, 0.35));
   pointer-events: none;
 }
-/* once in a while it isn't him */
-.enamel.odd::before {
-  background-image: url(cupid-art-cat.svg);
+#title .enamel::before {
+  top: -62px;
+  width: 176px;
+  height: 84px;
+}
+/* the white cat: he winks with one side eye and keeps the other two on you. In calm motion he holds the wink; otherwise one
+   card at a time winks (see "he winks"). Both pictures are always loaded, or the first wink would blank him */
+.winks .enamel:not(.wink)::before {
+  background:
+    url(cupid-art-white.svg) center / 100% 100% no-repeat,
+    url(cupid-art-wink.svg) center / 0 0 no-repeat;
 }
 .enamel::after {
   content: '';
@@ -733,7 +741,7 @@ figcaption {
   display: grid;
   justify-items: end;
   align-items: start;
-  padding: clamp(44px, 8vh, 72px) clamp(20px, 4vw, 64px) 40px;
+  padding: max(82px, 9vh) clamp(20px, 4vw, 64px) 40px; /* room for the cat's ears under the bar */
 }
 /* her films, over the still picture of him (which stays while they load, and in calm motion) */
 #films {
@@ -2802,11 +2810,22 @@ select {
     bits = bits.filter(b => b.t < b.life).concat(more);
     fxRun = bits.length ? requestAnimationFrame(fxStep) : 0;
   }
+  // he winks: one card at a time, so nothing else is drawn again for it
+  if (!CALM) {
+    document.body.classList.add('winks');
+    setInterval(() => {
+      if (document.hidden || off()) return;
+      const cards = [...document.querySelectorAll('.enamel')].filter(e => e.offsetHeight),
+        one = cards[Math.floor(Math.random() * cards.length)];
+      if (!one) return;
+      one.classList.add('wink');
+      setTimeout(() => one.classList.remove('wink'), 1000);
+    }, 2800);
+  }
   // petals come down all through the game, and every so often somebody flies over
   if (!CALM)
     setInterval(() => {
       if (document.hidden || off() || !$('title').hidden || bits.length > 14) return;
-      if (Math.random() < 0.05) $('left').classList.toggle('odd');
       if (Math.random() < 0.24 && !bits.some(b => b.who)) return flyBy();
       bits.push({
         kind: 'petal',
