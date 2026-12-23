@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4Capz5cO/V0I9b/eSb8zb18s8vJL+iNBE8/y2sJ+Od8=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-UPZjohcnFDnLMt0NagT5CQMbYXoGAxELmjWmhumd8MA=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hu0YVdAYSXsy4vRvZYRJ1cnM2eXTbTpetQDatmHRmK0=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-UPZjohcnFDnLMt0NagT5CQMbYXoGAxELmjWmhumd8MA=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -1284,12 +1284,142 @@ CRYS.load().then(d => {
    painter (see cupid-volume.js). The real slider sits on top unseen, so dragging, arrow keys and screen readers still work.
    Nothing brightens and darkens more than about twice a second. */
 const VOLKIT = (() => {
+  let pal = null; // this room's colours
   const H = 60, // every picture is drawn on a strip 60 units high
     TAU = Math.PI * 2,
     THUMB = 40,
+    small = matchMedia('(max-width: 760px), (pointer: coarse)'),
     lerp = (a, b, t) => a + (b - a) * t,
     clamp = v => Math.max(0, Math.min(1, v)),
-    hsl = (h, s = 100, l = 60, a = 1) => `hsla(${((h % 360) + 360) % 360},${s}%,${l}%,${a})`,
+    // each room's own colours (2026-12-23: no rainbows), read off its art as
+    // [hue, how strong]. The pictures still ask for any hue they like: the wheel is bent so it only passes through these
+    PALS = {
+      templum: [
+        [218, 0.75],
+        [42, 0.85],
+        [205, 0.6],
+        [36, 0.9],
+      ], // night blue and gold
+      parlour: [
+        [222, 0.75],
+        [43, 0.9],
+        [222, 0.75],
+        [6, 0.7],
+      ], // enamel blue, gold, the red buttons
+      engine: [
+        [212, 0.75],
+        [42, 0.8],
+        [4, 0.75],
+      ], // blue panels, brass, red lamps
+      radio: [
+        [6, 0.9],
+        [28, 0.95],
+        [44, 0.9],
+      ], // ember to amber
+      seance: [
+        [38, 0.85],
+        [26, 0.8],
+        [46, 0.65],
+      ], // candlelight
+      trance: [
+        [216, 0.75],
+        [42, 0.85],
+        [6, 0.75],
+      ], // the tub: blue, gold, red
+      sleep: [
+        [14, 0.6],
+        [218, 0.65],
+        [42, 0.8],
+      ], // rose copper, moon blue, gold
+      sigils: [
+        [352, 0.85],
+        [192, 0.55],
+        [338, 0.7],
+      ], // pink cloud and pale sky
+      systems: [
+        [14, 0.7],
+        [43, 0.85],
+        [214, 0.65],
+        [352, 0.75],
+      ], // peach, gold, blue, roses
+      longnight: [
+        [6, 0.8],
+        [42, 0.9],
+        [28, 0.85],
+      ], // the poster's red and yellow
+      compendium: [
+        [125, 0.45],
+        [42, 0.8],
+        [20, 0.75],
+        [85, 0.45],
+      ], // the green drawers, brass, copper, moss
+      library: [
+        [348, 0.45],
+        [38, 0.7],
+        [300, 0.28],
+      ], // dusty pink, old gold, quartz
+      phrenometer: [
+        [42, 0.75],
+        [184, 0.5],
+        [36, 0.35],
+      ], // brass, teal, ivory
+      screening: [
+        [352, 0.8],
+        [38, 0.9],
+        [46, 0.85],
+      ], // velvet and marquee bulbs
+      wormery: [
+        [8, 0.85],
+        [218, 0.6],
+        [345, 0.6],
+      ], // coral and periwinkle, like the real ones
+      crystals: [
+        [345, 0.5],
+        [200, 0.45],
+        [268, 0.42],
+      ], // rose quartz, ice, amethyst
+      pearl: [
+        [176, 0.75],
+        [192, 0.7],
+        [28, 0.95],
+      ], // the egg and the goldfish
+      bigworm: [
+        [340, 0.9],
+        [324, 0.75],
+        [352, 0.85],
+      ], // his own pinks
+      cauldron: [
+        [150, 0.55],
+        [42, 0.85],
+        [275, 0.45],
+      ],
+      fortune: [
+        [345, 0.75],
+        [44, 0.9],
+        [12, 0.8],
+      ],
+      paw: [
+        [42, 0.85],
+        [348, 0.75],
+        [26, 0.6],
+      ],
+    },
+    hsl = (h, s = 100, l = 60, a = 1) => {
+      h = ((h % 360) + 360) % 360;
+      if (pal) {
+        const n = pal.length,
+          at = (h / 360) * n,
+          i = Math.floor(at) % n,
+          k = clamp((at - Math.floor(at) - 0.3) / 0.4), // stay on a colour, then move across to the next
+          [h0, s0] = pal[i],
+          [h1, s1] = pal[(i + 1) % n];
+        // through a paler, greyer middle, never the long way round the wheel
+        h = k < 0.5 ? h0 : h1;
+        s *=
+          (k < 0.5 ? s0 : s1) * (Math.abs(((h1 - h0 + 540) % 360) - 180) > 70 ? 0.35 + 0.65 * Math.abs(1 - 2 * k) : 1);
+      }
+      return `hsla(${h},${s}%,${l}%,${a})`;
+    },
     calm = () => !document.documentElement.classList.contains('motion-full'),
     // the same "random" number for the same n, so nothing jitters from one picture to the next
     rnd = n => {
@@ -1395,6 +1525,7 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
   // on (0 asleep, 1 awake), kick (how hard it is being dragged) and trail(), which smears the last picture into this one
   const skin = (name, o) => {
     const PAD = o.pad || 27;
+    pal = PALS[name] || null;
     window.VS_VOLSKIN = (label, cv, inp) => {
       cv.parentNode.classList.add('vs-trip', 'vs-trip-' + name);
       cv.parentNode.style.setProperty('--pad', PAD);
@@ -1410,6 +1541,7 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
         raf = 0,
         timer = 0,
         prev = 0,
+        until = 0, // lively until then; after that it idles
         fresh = false; // is there a last picture to smear?
       const draw = () => {
         const d = Math.min(3, window.devicePixelRatio || 1),
@@ -1470,8 +1602,11 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
         // nobody can see the bar during a sitting, in Quiet or with the power off: look again later
         const b = document.body.classList;
         if (b.contains('sitting') || b.contains('vs-quiet') || b.contains('vs-off')) return wait();
+        // about 30 pictures a second while it's touched; a few seconds later a slow 12, and on a phone it rests
+        const idle = performance.now() > until;
+        if (idle && small.matches && Math.abs(want() - v) < 0.002) return void (raf = 0);
         raf = requestAnimationFrame(frame);
-        if (now - prev < 30) return; // about 30 pictures a second is plenty at this size
+        if (now - prev < (idle ? 80 : 30)) return;
         const dt = Math.min(0.2, (now - prev) / 1000),
           p = want(),
           goal = p > 0 ? 1 : 0,
@@ -1499,9 +1634,14 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
       };
       const paint = () => {
         if (calm() || !cv.isConnected) return still();
+        until = performance.now() + 6000;
         if (want() > 0 || v > 0 || on > 0) go();
         else draw();
       };
+      label.addEventListener('pointermove', () => {
+        until = performance.now() + 3000;
+        if (want() > 0) go();
+      });
       new ResizeObserver(() => {
         draw();
         paint();
@@ -1974,14 +2114,17 @@ body.vs-quiet .bar:hover, body.vs-quiet .bar:focus-within, body.vs-quiet .vs-vol
 @media (max-width: 760px) { .vs-film { background: radial-gradient(ellipse 90% 80% at 50% 50%, rgba(0,0,0,0) 62%, rgba(8,3,2,.12) 84%, rgba(4,2,1,.26) 100%); } }   /* phones: the picture is the whole screen, so a lighter edge */
 /* the film stock over every room (like the ANIMUSCULT site): living grain on top of everything, a slow warm light leak,
    the vignette underneath the frame. Nothing catches clicks, nothing flashes; calm motion freezes the grain */
-.vs-grain { position: fixed; z-index: 9996; pointer-events: none; left: -50%; top: -50%; width: 200%; height: 200%; background-size: 220px 220px; opacity: .14; mix-blend-mode: overlay; animation: vsGrain 1s steps(10) infinite; will-change: transform; }
+.vs-grain { position: fixed; z-index: 9996; pointer-events: none; inset: -110px; background-size: 220px 220px; opacity: .14; mix-blend-mode: overlay; animation: vsGrain 1s step-end infinite; will-change: transform; }
 .vs-grain.lift { mix-blend-mode: screen; opacity: .05; animation-delay: -.45s; }   /* the blacks shimmer too, like a real print */
-@keyframes vsGrain { 0% { transform: translate(0, 0); } 10% { transform: translate(-5%, -8%); } 20% { transform: translate(-12%, 4%); } 30% { transform: translate(6%, -14%); } 40% { transform: translate(-4%, 18%); } 50% { transform: translate(-14%, 8%); } 60% { transform: translate(12%, 0); } 70% { transform: translate(0, 12%); } 80% { transform: translate(2%, 22%); } 90% { transform: translate(-8%, 8%); } 100% { transform: translate(0, 0); } }
-.vs-leak { position: fixed; inset: 0; z-index: 9995; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(38% 55% at 0% 28%, rgba(255,150,70,.55), rgba(255,120,60,0) 70%), radial-gradient(32% 46% at 100% 82%, rgba(255,96,128,.42), rgba(255,96,128,0) 70%); animation: vsLeak 23s ease-in-out infinite alternate; transition: opacity 1.5s; }
+@keyframes vsGrain { 0% { transform: translate(0px, 0px); } 10% { transform: translate(-90px, 70px); } 20% { transform: translate(60px, -100px); } 30% { transform: translate(105px, 40px); } 40% { transform: translate(-70px, -85px); } 50% { transform: translate(-30px, 105px); } 60% { transform: translate(90px, -20px); } 70% { transform: translate(-105px, -40px); } 80% { transform: translate(40px, 90px); } 90% { transform: translate(-50px, -105px); } 100% { transform: translate(0, 0); } }
+.vs-leak { position: fixed; inset: 0; z-index: 9995; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(38% 55% at 0% 28%, rgba(255,150,70,.55), rgba(255,120,60,0) 70%), radial-gradient(32% 46% at 100% 82%, rgba(255,96,128,.42), rgba(255,96,128,0) 70%); animation: vsLeak 23s steps(40) infinite alternate; transition: opacity 1.5s; }
 @keyframes vsLeak { 0% { opacity: 0; transform: translate(-3%, 0) scale(1); } 35% { opacity: .07; } 60% { opacity: .025; transform: translate(2%, -2%) scale(1.08); } 100% { opacity: .09; transform: translate(4%, 2%) scale(1.04); } }
 body.sitting .vs-leak, body.duo-on .vs-leak, body.vs-off .vs-leak { animation: none; opacity: 0; }
 body.vs-off .vs-grain { opacity: .05; } body.vs-off .vs-grain.lift { opacity: .02; }
 html.vs-nofx .vs-grain, html.vs-nofx .vs-leak { display: none; }
+/* every step makes the browser blend the whole screen again, so: ten steps a second, sheets half a tile past each edge
+   and no more, and on a phone one sheet only */
+@media (max-width: 760px), (pointer: coarse) { .vs-grain.lift, .vs-leak { display: none; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-full) .vs-grain { animation: none; } html:not(.motion-full) .vs-leak { animation: none; opacity: .04; } }
 .foot { font-size: 11.5px !important; letter-spacing: .04em !important; color: rgba(238,228,203,.5) !important; bottom: 6px !important; }
 /* phones: the rooms fold into one menu button; the page's own buttons move into the same sheet */
@@ -2111,6 +2254,8 @@ body.vs-off .vs-offveil button { opacity: 1; }
 .vs-roll:focus-within { outline: 1px solid rgba(240,199,106,.8); outline-offset: 2px; }
 .vs-vol.mute .vs-roll canvas { filter: grayscale(.5) brightness(.75); }
 @media (max-width: 760px) { .vs-roll { width: 92px; } }
+/* a phone, upright or on its side: every room's volume a third smaller, whatever its picture; the touch area stays taller than the picture */
+@media (max-width: 760px), (max-height: 480px) { .vs-vol .vs-roll { zoom: .66; } .vs-vol .vs-roll input { top: -9px !important; bottom: -9px !important; height: calc(100% + 18px) !important; } }
 /* step outside: real-world help, plain on purpose (outside the room's look and not in his voice); never fades, never hidden */
 .vs-out { position: fixed; left: max(10px, env(safe-area-inset-left, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 9995; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.62); background: rgba(20,20,24,.72); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; cursor: pointer; opacity: .7; transition: opacity .3s, color .3s, border-color .3s; }
 .vs-out:hover, .vs-out:focus-visible { opacity: 1; color: #fff; border-color: rgba(255,255,255,.5); }
@@ -2480,14 +2625,14 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     addEventListener('pageshow', e => {
       if (e.persisted) restore();
     });
-    // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
-    // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
+    // quick rooms: when the pointer rests on a room tab, the browser fetches that page ahead of the click (Chrome's
+    // speculation rules; other browsers ignore this). Fetched, not run: a second whole room running unseen was too heavy
     try {
       if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
-          prerender: [
+          prefetch: [
             {
               where: { and: [{ href_matches: '/*.html' }, { selector_matches: 'a.vs-room, a.play-link' }] },
               eagerness: 'moderate',

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-IwJnrLSow9rGtdFzA4i5AuKtNg27SLqMxJVDE8zp5yM=' 'sha256-PU//La4Hb9r090EvlM+QGsMip/80cHCLI5FR1UNtyaA=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-sTOIvFne9PJ8lDP2ZyA9u2PftggrVLsbJ6zBL1RvGI4=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-CC2O9fIL/l1qsK4ogxrh1zruqquMgALwZg7Z0Tci5CY=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-tWKxZFhS25uJ7OSYR7oTgKnBWImixvamZrEawEsSEQY=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-sTOIvFne9PJ8lDP2ZyA9u2PftggrVLsbJ6zBL1RvGI4=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -2613,13 +2613,14 @@ addEventListener('resize', () => {
     clamp = v => Math.max(0, Math.min(1, v)),
     calm = () => !document.documentElement.classList.contains('motion-full');
 
-  // quiet to loud: [level, hue, saturation, lightness]; hues only ever climb, so it turns through the wheel the pretty way
+  // quiet to loud: [level, hue, saturation, lightness], in the order of the wall on the page: brown, honey, amber, hazel
+  // green, grey blue. Real eyes only, no neon (owner, 2026-12-23)
   const DYE = [
-    [0, 205, 90, 62],
-    [0.25, 165, 85, 52],
-    [0.5, 45, 100, 56],
-    [0.75, -25, 100, 64],
-    [1, -80, 95, 68],
+    [0, 22, 48, 36],
+    [0.25, 33, 68, 48],
+    [0.5, 46, 68, 52],
+    [0.75, 92, 36, 48],
+    [1, 206, 46, 62],
   ];
   function dye(v) {
     let i = 1;
@@ -2714,7 +2715,7 @@ addEventListener('resize', () => {
         const g = tx.createConicGradient(clock * 0.9, S / 2, S / 2),
           k = (v - 0.8) * 5;
         for (let i = 0; i <= 12; i++)
-          g.addColorStop(i / 12, hsl([col[0] + Math.sin((i / 12) * TAU) * 150 * k, 100, 60]));
+          g.addColorStop(i / 12, hsl([col[0] + Math.sin((i / 12) * TAU) * 34 * k, col[1], col[2]]));
         tx.fillStyle = g;
       } else tx.fillStyle = hsl(col);
       tx.fillRect(0, 0, S, S);
@@ -2726,8 +2727,8 @@ addEventListener('resize', () => {
       tx.globalAlpha = 1;
       tx.globalCompositeOperation = 'screen';
       let g = tx.createRadialGradient(S / 2, S / 2, S * 0.1, S / 2, S / 2, S * 0.36);
-      g.addColorStop(0, hsl([col[0] - 40, 100, 62], 0.55 + 0.35 * v));
-      g.addColorStop(1, hsl([col[0] - 40, 100, 50], 0));
+      g.addColorStop(0, hsl([col[0] - 14, 70, 62], 0.55 + 0.35 * v));
+      g.addColorStop(1, hsl([col[0] - 14, 70, 50], 0));
       tx.fillStyle = g;
       tx.fillRect(0, 0, S, S);
       tx.globalCompositeOperation = 'source-over';
@@ -3242,14 +3243,17 @@ body.vs-quiet .bar:hover, body.vs-quiet .bar:focus-within, body.vs-quiet .vs-vol
 @media (max-width: 760px) { .vs-film { background: radial-gradient(ellipse 90% 80% at 50% 50%, rgba(0,0,0,0) 62%, rgba(8,3,2,.12) 84%, rgba(4,2,1,.26) 100%); } }   /* phones: the picture is the whole screen, so a lighter edge */
 /* the film stock over every room (like the ANIMUSCULT site): living grain on top of everything, a slow warm light leak,
    the vignette underneath the frame. Nothing catches clicks, nothing flashes; calm motion freezes the grain */
-.vs-grain { position: fixed; z-index: 9996; pointer-events: none; left: -50%; top: -50%; width: 200%; height: 200%; background-size: 220px 220px; opacity: .14; mix-blend-mode: overlay; animation: vsGrain 1s steps(10) infinite; will-change: transform; }
+.vs-grain { position: fixed; z-index: 9996; pointer-events: none; inset: -110px; background-size: 220px 220px; opacity: .14; mix-blend-mode: overlay; animation: vsGrain 1s step-end infinite; will-change: transform; }
 .vs-grain.lift { mix-blend-mode: screen; opacity: .05; animation-delay: -.45s; }   /* the blacks shimmer too, like a real print */
-@keyframes vsGrain { 0% { transform: translate(0, 0); } 10% { transform: translate(-5%, -8%); } 20% { transform: translate(-12%, 4%); } 30% { transform: translate(6%, -14%); } 40% { transform: translate(-4%, 18%); } 50% { transform: translate(-14%, 8%); } 60% { transform: translate(12%, 0); } 70% { transform: translate(0, 12%); } 80% { transform: translate(2%, 22%); } 90% { transform: translate(-8%, 8%); } 100% { transform: translate(0, 0); } }
-.vs-leak { position: fixed; inset: 0; z-index: 9995; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(38% 55% at 0% 28%, rgba(255,150,70,.55), rgba(255,120,60,0) 70%), radial-gradient(32% 46% at 100% 82%, rgba(255,96,128,.42), rgba(255,96,128,0) 70%); animation: vsLeak 23s ease-in-out infinite alternate; transition: opacity 1.5s; }
+@keyframes vsGrain { 0% { transform: translate(0px, 0px); } 10% { transform: translate(-90px, 70px); } 20% { transform: translate(60px, -100px); } 30% { transform: translate(105px, 40px); } 40% { transform: translate(-70px, -85px); } 50% { transform: translate(-30px, 105px); } 60% { transform: translate(90px, -20px); } 70% { transform: translate(-105px, -40px); } 80% { transform: translate(40px, 90px); } 90% { transform: translate(-50px, -105px); } 100% { transform: translate(0, 0); } }
+.vs-leak { position: fixed; inset: 0; z-index: 9995; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(38% 55% at 0% 28%, rgba(255,150,70,.55), rgba(255,120,60,0) 70%), radial-gradient(32% 46% at 100% 82%, rgba(255,96,128,.42), rgba(255,96,128,0) 70%); animation: vsLeak 23s steps(40) infinite alternate; transition: opacity 1.5s; }
 @keyframes vsLeak { 0% { opacity: 0; transform: translate(-3%, 0) scale(1); } 35% { opacity: .07; } 60% { opacity: .025; transform: translate(2%, -2%) scale(1.08); } 100% { opacity: .09; transform: translate(4%, 2%) scale(1.04); } }
 body.sitting .vs-leak, body.duo-on .vs-leak, body.vs-off .vs-leak { animation: none; opacity: 0; }
 body.vs-off .vs-grain { opacity: .05; } body.vs-off .vs-grain.lift { opacity: .02; }
 html.vs-nofx .vs-grain, html.vs-nofx .vs-leak { display: none; }
+/* every step makes the browser blend the whole screen again, so: ten steps a second, sheets half a tile past each edge
+   and no more, and on a phone one sheet only */
+@media (max-width: 760px), (pointer: coarse) { .vs-grain.lift, .vs-leak { display: none; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-full) .vs-grain { animation: none; } html:not(.motion-full) .vs-leak { animation: none; opacity: .04; } }
 .foot { font-size: 11.5px !important; letter-spacing: .04em !important; color: rgba(238,228,203,.5) !important; bottom: 6px !important; }
 /* phones: the rooms fold into one menu button; the page's own buttons move into the same sheet */
@@ -3379,6 +3383,8 @@ body.vs-off .vs-offveil button { opacity: 1; }
 .vs-roll:focus-within { outline: 1px solid rgba(240,199,106,.8); outline-offset: 2px; }
 .vs-vol.mute .vs-roll canvas { filter: grayscale(.5) brightness(.75); }
 @media (max-width: 760px) { .vs-roll { width: 92px; } }
+/* a phone, upright or on its side: every room's volume a third smaller, whatever its picture; the touch area stays taller than the picture */
+@media (max-width: 760px), (max-height: 480px) { .vs-vol .vs-roll { zoom: .66; } .vs-vol .vs-roll input { top: -9px !important; bottom: -9px !important; height: calc(100% + 18px) !important; } }
 /* step outside: real-world help, plain on purpose (outside the room's look and not in his voice); never fades, never hidden */
 .vs-out { position: fixed; left: max(10px, env(safe-area-inset-left, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 9995; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.62); background: rgba(20,20,24,.72); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; cursor: pointer; opacity: .7; transition: opacity .3s, color .3s, border-color .3s; }
 .vs-out:hover, .vs-out:focus-visible { opacity: 1; color: #fff; border-color: rgba(255,255,255,.5); }
@@ -3748,14 +3754,14 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     addEventListener('pageshow', e => {
       if (e.persisted) restore();
     });
-    // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
-    // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
+    // quick rooms: when the pointer rests on a room tab, the browser fetches that page ahead of the click (Chrome's
+    // speculation rules; other browsers ignore this). Fetched, not run: a second whole room running unseen was too heavy
     try {
       if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
-          prerender: [
+          prefetch: [
             {
               where: { and: [{ href_matches: '/*.html' }, { selector_matches: 'a.vs-room, a.play-link' }] },
               eagerness: 'moderate',
