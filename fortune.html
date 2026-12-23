@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-6IocKmldrpW9QeBH8jYpOKYDu9XH6ije1vo+T+KrVgM=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-QhkCthG/E8F3VwY9yGAKowlqRhIvAFqQWi5l9ZzioLg=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-i7t3phKbpootKdf+m7If/VVS2zjVXvqS+KCUAp+ZLIM=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-2fmB3b5rzcu5RNzUfnTy/syJmBPqVyGScSGId8Ma7R0=' 'sha256-9FXhRYXfqjJP5I4gplDsO4HzgK0zWW/iqEE64EtkCnI=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-h+S8lloIouLynQjM+aR0js5HVswZTEg5gNpIvMrkWRI=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -365,6 +365,7 @@ main {
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   touch-action: manipulation;
 }
 .btn:hover,
@@ -2690,7 +2691,7 @@ B.tea = (() => {
   }
   // dragging round the cup swirls it
   c.addEventListener('pointerdown', e => {
-    S.drag = { a: null };
+    S.drag = { a: null, back: 0 };
     c.setPointerCapture(e.pointerId);
   });
   c.addEventListener('pointermove', e => {
@@ -2702,19 +2703,26 @@ B.tea = (() => {
       if (da > Math.PI) da -= TAU;
       if (da < -Math.PI) da += TAU;
       S.swirlV += da * 6;
-      S.turns += da / TAU;
+      S.turns = Math.max(0, S.turns + da / TAU); // only sunwise turns count
+      S.drag.back = Math.max(0, S.drag.back - da / TAU);
+      if (S.drag.back > 0.5 && !S.drag.told && S.stage === 'dregs') {
+        S.drag.told = 1;
+        status('Other way. Sunwise, like the hands of a clock.');
+      }
       if (!S.drag.snd) {
         wake();
         SND.swirl();
         S.drag.snd = 1;
       }
-      if (Math.abs(S.turns) >= 3) swirled();
+      if (S.turns >= 3) swirled();
     }
     S.drag.a = a;
   });
-  c.addEventListener('pointerup', () => {
-    S.drag = null;
-  });
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    c.addEventListener(ev, () => {
+      S.drag = null;
+    })
+  );
   $('tDrink').onclick = drink;
   $('qTea').onkeydown = e => {
     if (e.key === 'Enter') $('tDrink').click();
@@ -2819,7 +2827,7 @@ B.pour = (() => {
     S.turn = 0;
     shadowCv = null;
     S.mat === 'egg' ? SND.plop() : SND.sizzle(S.mat === 'tin' ? 1.2 : 0.7, S.mat === 'tin' ? 0.09 : 0.05);
-    for (let i = 0; i < 18; i++)
+    for (let i = 0; i < (CALM ? 0 : 18); i++)
       S.steam.push({ x: (Math.random() - 0.5) * 0.3, y: 0, v: 0.1 + Math.random() * 0.2, life: 1 });
     $('pTurn').disabled = false;
     $('pRead').disabled = false;
@@ -2864,7 +2872,7 @@ B.pour = (() => {
     }
     g.restore();
   }
-  function makeShadow(size) {
+  function makeShadow() {
     // drawn small and blown up, so it comes out soft like a real candle shadow
     const k = document.createElement('canvas');
     k.width = k.height = 128;
@@ -3046,6 +3054,15 @@ B.pour = (() => {
   pb.addEventListener('keyup', e => {
     if (e.key === ' ' || e.key === 'Enter') endPour();
   });
+  pb.addEventListener('contextmenu', e => e.preventDefault()); // a long press pours, it doesn't open a menu
+  $('qPour').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.repeat) startPour();
+  });
+  $('qPour').addEventListener('keyup', e => {
+    if (e.key === 'Enter') endPour();
+  });
+  $('qPour').addEventListener('blur', endPour);
+  pb.addEventListener('blur', endPour);
   $('pTurn').oninput = () => {
     S.turn = (+$('pTurn').value / 360) * TAU;
   };
@@ -3063,9 +3080,11 @@ B.pour = (() => {
     S.turn = drag.a + (a - drag.a0);
     $('pTurn').value = Math.round(((((S.turn % TAU) + TAU) % TAU) / TAU) * 360);
   });
-  c.addEventListener('pointerup', () => {
-    drag = null;
-  });
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    c.addEventListener(ev, () => {
+      drag = null;
+    })
+  );
   document.querySelectorAll('.mat').forEach(b => (b.onclick = () => setMat(b.dataset.m)));
   $('pRead').onclick = reveal;
   $('pNew').onclick = clear;
@@ -3422,6 +3441,9 @@ B.charms = (() => {
       dt = Math.max(60, performance.now() - S.drag.t),
       sp = Math.hypot(dx, dy) / dt;
     if (dy < -30 && sp > 0.25) cast(dx, dy, Math.min(1.5, 0.55 + sp * 0.6));
+    S.drag = null;
+  });
+  c.addEventListener('pointercancel', () => {
     S.drag = null;
   });
   $('cCast').onclick = () => cast();
@@ -4481,6 +4503,7 @@ B.memory = (() => {
       r,
       Array.from({ length: 22 }, (_, i) => `major-${String(i).padStart(2, '0')}`)
     ).slice(0, S.n);
+    ids.forEach(id => (new Image().src = `tarot/rws-1910/${id}-sm.webp`)); // ready before the first flip
     S.cards = shuffleR(r, [...ids, ...ids]).map((id, i) => ({ id, i, done: false }));
     S.up = [];
     S.moves = 0;
@@ -4625,7 +4648,14 @@ B.pendulum = (() => {
     again: 'Ask again, better.',
     still: 'Still. It won’t answer that.',
   };
-  const axes = () => ({ yes: CAL.yes != null ? CAL.yes : Math.PI / 2, no: CAL.no != null ? CAL.no : 0 });
+  // yes and no as you set them (whichever you haven't set lies straight across the other); maybe and not yet halfway between
+  const axes = () => {
+    const yes = CAL.yes != null ? CAL.yes : CAL.no != null ? CAL.no + Math.PI / 2 : Math.PI / 2,
+      no = CAL.no != null ? CAL.no : yes + Math.PI / 2,
+      maybe = yes + ((((no - yes) % Math.PI) + Math.PI) % Math.PI) / 2;
+    return { yes, no, maybe, notyet: maybe + Math.PI / 2 };
+  };
+  const CLOSE = 0.7; // yes and no need this much between them (40 degrees), or the words land on each other
   function ask() {
     wake();
     const r = seeded('pendulum', $('qPend').value),
@@ -4647,7 +4677,7 @@ B.pendulum = (() => {
     S.trail = [];
     wake();
     $('rPend').innerHTML =
-      `<p class="his">${which === 'yes' ? 'Ask it out loud: show me yes. Hold the board and let your hand swing it the way it wants for a few seconds.' : 'Now: show me no. Same again.'}</p>`;
+      `<p class="his">${which === 'yes' ? 'Ask it out loud: show me yes. Hold the board and let your hand swing it the way it wants for a few seconds. Arrow keys push it too.' : 'Now: show me no. Same again.'}</p>`;
   }
   function analyse() {
     // the shape of the last swings: a line (and its angle), a circle, or nothing
@@ -4700,7 +4730,14 @@ B.pendulum = (() => {
         S.cal = null;
         return;
       }
+      if (S.cal === 'no' && CAL.yes != null && angDist(res.ang, CAL.yes) < CLOSE) {
+        el.innerHTML =
+          '<p class="his">That’s nearly the same swing as your yes. Show me no again, a different way.</p>';
+        S.cal = null;
+        return;
+      }
       CAL[S.cal] = res.ang;
+      if (S.cal === 'yes' && CAL.no != null && angDist(res.ang, CAL.no) < CLOSE) delete CAL.no;
       store.set('vs-pendulum', CAL);
       el.innerHTML = `<p class="his">${S.cal === 'yes' ? 'That’s your yes. The board turned to match. Now show me no.' : 'That’s your no. Now ask your question.'}</p>`;
       SND.chime(76);
@@ -4714,8 +4751,8 @@ B.pendulum = (() => {
         opts = [
           ['yes', A.yes],
           ['no', A.no],
-          ['maybe', A.yes + Math.PI / 4],
-          ['notyet', A.yes - Math.PI / 4],
+          ['maybe', A.maybe],
+          ['notyet', A.notyet],
         ];
       key = opts.sort((a, b) => angDist(res.ang, a[1]) - angDist(res.ang, b[1]))[0][0];
     }
@@ -4755,14 +4792,7 @@ B.pendulum = (() => {
         fx = Math.cos(ph) * amp;
         fy = Math.sin(ph) * amp;
       } else {
-        const ang =
-          S.ans === 'yes'
-            ? A.yes
-            : S.ans === 'no'
-              ? A.no
-              : S.ans === 'maybe'
-                ? A.yes + Math.PI / 4
-                : A.yes - Math.PI / 4;
+        const ang = A[S.ans];
         fx = Math.cos(ang) * Math.cos(ph) * amp;
         fy = Math.sin(ang) * Math.cos(ph) * amp;
       }
@@ -4813,8 +4843,8 @@ B.pendulum = (() => {
       lab = [
         ['YES', A.yes],
         ['NO', A.no],
-        ['MAYBE', A.yes + Math.PI / 4],
-        ['NOT YET', A.yes - Math.PI / 4],
+        ['MAYBE', A.maybe],
+        ['NOT YET', A.notyet],
       ];
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -4905,8 +4935,20 @@ B.pendulum = (() => {
     S.px = Math.max(-1, Math.min(1, x));
     S.py = Math.max(-1, Math.min(1, y));
   });
-  c.addEventListener('pointerup', () => {
-    S.hold = false;
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    c.addEventListener(ev, () => {
+      S.hold = false;
+    })
+  );
+  // while it learns your yes or no, the arrow keys push the chain
+  const PUSH = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  addEventListener('keydown', e => {
+    const d = PUSH[e.key];
+    if (!d || !S.cal || current !== 'pendulum' || !$('tellw').hidden || e.target.closest?.('input')) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    S.vx = Math.max(-3, Math.min(3, S.vx + d[0] * 1.6));
+    S.vy = Math.max(-3, Math.min(3, S.vy + d[1] * 1.6));
   });
   $('nAsk').onclick = ask;
   $('qPend').onkeydown = e => {
@@ -4917,6 +4959,7 @@ B.pendulum = (() => {
   $('nCalClear').onclick = () => {
     delete CAL.yes;
     delete CAL.no;
+    S.cal = null;
     store.set('vs-pendulum', CAL);
     $('rPend').innerHTML = '<p class="his">Forgotten. Back to the board’s own yes and no.</p>';
   };
@@ -5197,7 +5240,8 @@ if (/[?&]debug\b/.test(location.search))
    looses a heart-tipped arrow; it lands, and the two of them are drawn together. Full is an embrace, silence is the
    snake asleep at the far end. chrome.js asks window.VS_VOLSKIN for the painter, so any page with the
    <script id="vs-cupidvol"> marker before vs-chrome gets this instead of the roll-up keyboard. The real range input still
-   lies unseen on top: dragging, arrow keys and screen readers work as they always did. */
+   lies unseen on top: dragging, arrow keys and screen readers work as they always did.
+   The snake is green; <body data-snake="pink"> makes him pink (the Game of the Snake, owner 2026-12-22). */
 (() => {
   const css = document.createElement('style');
   css.textContent = `
@@ -5431,6 +5475,26 @@ if (/[?&]debug\b/.test(location.search))
     x.restore();
   }
 
+  // his colours: the edge, the bands, the two tones of his back, his head, a closed eye, his cheek, his heart eye
+  const GREEN = {
+      edge: '#08301f',
+      band: '#f2cf63',
+      back: ['#27a062', '#2fae6c'],
+      head: '#35bd77',
+      shut: '#06251a',
+      cheek: '255,120,130',
+      love: '#ff4f7c',
+    },
+    PINK = {
+      edge: '#2a0216',
+      band: '#ffe3ef',
+      back: ['#ff3d9a', '#ff57aa'],
+      head: '#ff70b8',
+      shut: '#2a0216',
+      cheek: '196,0,88',
+      love: '#fff4f9',
+    },
+    SKIN = document.body && document.body.dataset.snake === 'pink' ? PINK : GREEN;
   // the snake, looking left. Two poses of the same spine: reared over its coils, and wound close to him
   const REAR = [
       [13, 12.6],
@@ -5491,8 +5555,8 @@ if (/[?&]debug\b/.test(location.search))
     // laid down tail first, edge and body together, so a coil that passes over another shows its edge
     for (let i = 1; i < n; i++)
       for (const [c, extra] of [
-        ['#08301f', 1.2],
-        [(i >> 1) % 4 === 0 ? '#f2cf63' : i % 2 ? '#2fae6c' : '#27a062', 0],
+        [SKIN.edge, 1.2],
+        [(i >> 1) % 4 === 0 ? SKIN.band : SKIN.back[i % 2], 0],
       ]) {
         const from = extra ? i : Math.max(1, i - 1);
         x.beginPath();
@@ -5515,15 +5579,15 @@ if (/[?&]debug\b/.test(location.search))
       x.lineTo(hx - 7.3, hy + 2.2);
       x.stroke();
     }
-    oval(x, hx - 0.6, hy, 4.1, 2.9, 0.08, '#35bd77', '#08301f');
-    oval(x, hx - 1.4, hy + 1.6, 1.1, 0.6, 0, 'rgba(255,120,130,' + 0.8 * love + ')');
+    oval(x, hx - 0.6, hy, 4.1, 2.9, 0.08, SKIN.head, SKIN.edge);
+    oval(x, hx - 1.4, hy + 1.6, 1.1, 0.6, 0, `rgba(${SKIN.cheek},${0.8 * love})`);
     if (asleep || hug > 0.5) {
-      x.strokeStyle = '#06251a';
+      x.strokeStyle = SKIN.shut;
       x.lineWidth = 0.8;
       x.beginPath();
       x.arc(hx - 1, hy - 0.8, 1, asleep ? 0.2 : Math.PI * 1.1, asleep ? 2.9 : Math.PI * 1.95);
       x.stroke();
-    } else if (love > 0.5) heart(x, hx - 1.1, hy - 0.8, 1.5, '#ff4f7c');
+    } else if (love > 0.5) heart(x, hx - 1.1, hy - 0.8, 1.5, SKIN.love);
     else {
       oval(x, hx - 1.1, hy - 0.9, 1.15, 1.15, 0, '#ffe98a');
       oval(x, hx - 1.2, hy - 0.9, 0.4, 1, 0, '#101010');
@@ -5663,7 +5727,7 @@ if (/[?&]debug\b/.test(location.search))
       } else if (!raf) draw(now);
     };
     new ResizeObserver(() => raf || draw(performance.now())).observe(cv);
-    label.title = 'Volume (every room): turn it up and Cupid lets fly';
+    label.title = `Volume${document.body.dataset.solo ? '' : ' (every room)'}: turn it up and Cupid lets fly`;
     return paint;
   };
 })();
@@ -5673,6 +5737,8 @@ if (/[?&]debug\b/.test(location.search))
 /* The shared frame for every page: the rooms as bold tabs (current room lit), a volume slider that every page's
    sound obeys (window.VS_VOLUME, event 'vs-volume', remembered), gold sparks that follow the cursor and burst on a
    click, and a dissolve between rooms. Costs nothing when idle: the spark canvas only draws while sparks are alive.
+   A page can stand alone, <body data-solo="cupid.html"> (the room it is; tools/build-home.py makes dist/home/snake/ that
+   way): no Rooms tabs or menu, no doors to other rooms, its own name in the bar, and on a phone a Menu of its own buttons.
    Its API is documented in one place, the VS namespace at the bottom of this file (VS.lore, VS.purr, VS.pet, VS.say ...);
    web/shared/kit.js starts that namespace with the helpers rooms need before chrome.js loads (VS.sayer, VS.LED_FONT). */
 (function () {
@@ -5848,7 +5914,8 @@ if (/[?&]debug\b/.test(location.search))
     ['numogram.html', 'Numogram', '⌬', 'The decimal labyrinth. Ten zones, one planchette.'],
   ];
   window.VS_ROOMS = ROOMS; // the Templum's floating doors read this, so a new room shows up there too
-  const page = (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
+  const solo = (document.body && document.body.dataset.solo) || ''; // a page on its own, outside the house
+  const page = solo || (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
   const here =
     {
       'pairs.html': 'tarot.html',
@@ -6041,6 +6108,9 @@ body:has(.gate:not([hidden])) .bar { z-index: 9 !important; opacity: 1 !importan
 .vs-going i { font-style: normal; font-size: 30px; color: #f0c76a; text-shadow: 0 0 18px rgba(240,190,90,.7); animation: vsGo 1.6s ease-in-out infinite; }
 .vs-going.on { opacity: 1; }
 @keyframes vsGo { 50% { opacity: .45; transform: scale(.92); } }
+body[data-solo] .bar .vs-vol { margin-left: auto; }
+@media (min-width: 761px) and (max-width: 843px) { body[data-solo] .bar button { letter-spacing: .03em !important; padding: 5px !important; } }   /* a small tablet: the buttons and the volume share one row */
+@media (min-width: 1000px) { body[data-solo] .bar h1 { display: block !important; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 @media (max-width: 760px) { .bar .vs-rooms { display: none !important; } .bar .vs-menu { display: inline-flex; } .bar .vs-menu .vs-here span { display: none; } .bar .vs-vol { margin-left: auto; } }
 /* power: every room switches off and on from the bar */
 .bar .vs-pow { display: inline-flex !important; align-items: center; gap: 7px; flex: none; font: 500 10.5px/1 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase; color: rgba(238,228,203,.7) !important; background: none !important; border: 0 !important; padding: 6px 6px !important; cursor: pointer; white-space: nowrap; }
@@ -6173,6 +6243,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
         const h = a.getAttribute('href') || '';
         if (ROOMS.some(([r]) => r === h || (r === './' && (h === './' || h === 'index.html')))) a.remove();
       });
+    }
+    if (bar && !solo) {
       const nav = document.createElement('nav');
       nav.className = 'vs-rooms';
       nav.setAttribute('aria-label', 'Rooms');
@@ -6191,7 +6263,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!document.body.dataset.novol) {
       const l = document.createElement('label');
       l.className = 'vs-vol' + (bar ? '' : ' float');
-      l.title = 'Volume (every room)';
+      l.title = solo ? 'Volume' : 'Volume (every room)';
       l.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="vs-roll"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" step="1" aria-label="Volume"></span>`;
       const inp = l.querySelector('input'),
         cv = l.querySelector('canvas'),
@@ -6447,7 +6519,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // instant rooms: when the pointer rests on a room tab, the browser builds that page in the background, so the click
     // just swaps it in (Chrome's speculation rules; other browsers ignore this and load normally)
     try {
-      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      if (!solo && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const sr = document.createElement('script');
         sr.type = 'speculationrules';
         sr.textContent = JSON.stringify({
@@ -6472,7 +6544,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7.05 6.05a7.5 7.5 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const veil = document.createElement('div');
     veil.className = 'vs-offveil';
-    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the room.</button>`;
+    veil.innerHTML = `<button type="button">${'<span>' + ICON + '</span>'}Switched off. Touch to wake the ${solo ? 'game' : 'room'}.</button>`;
     document.body.append(veil);
     let btn = null;
     if (bar) {
@@ -6480,7 +6552,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       btn.type = 'button';
       btn.className = 'vs-pow';
       btn.innerHTML = '<i aria-hidden="true"></i>Power';
-      btn.title = 'Switch this room off and on';
+      btn.title = `Switch this ${solo ? 'game' : 'room'} off and on`;
       btn.setAttribute('aria-pressed', 'true');
       const v = bar.querySelector('.vs-vol');
       v ? v.before(btn) : bar.append(btn);
@@ -6491,7 +6563,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       document.body.classList.toggle('vs-off', !on);
       if (btn) {
         btn.setAttribute('aria-pressed', String(on));
-        btn.title = on ? 'Switch this room off' : 'Switch this room on';
+        btn.title = `Switch this ${solo ? 'game' : 'room'} ${on ? 'off' : 'on'}`;
       }
       dispatchEvent(new CustomEvent('vs-power', { detail: { on } }));
       if (!on) {
@@ -6789,6 +6861,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   }
 
   /* ---------- the phone menu ---------- */
+  // (a page on its own has no rooms to list: there it is a Menu button on phones only, holding just the page's own buttons)
   function menu(bar) {
     const cur = ROOMS.find(([h]) => h === here) || ROOMS[0];
     const btn = document.createElement('button');
@@ -6796,16 +6869,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     btn.className = 'vs-menu';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`;
-    btn.title = 'All the rooms';
-    btn.setAttribute('aria-label', `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
+    btn.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${solo ? 'Menu' : `Rooms<span class="vs-n" aria-hidden="true">${ROOMS.length}</span><span class="vs-here"><i aria-hidden="true">${cur[2]}</i><span>${cur[1]}</span></span>`}`;
+    btn.title = solo ? 'Menu' : 'All the rooms';
+    btn.setAttribute('aria-label', solo ? 'Menu' : `Rooms (${ROOMS.length}). You are in ${cur[1]}`);
     bar.prepend(btn);
     const sh = document.createElement('div');
     sh.className = 'vs-sheet';
     sh.hidden = true;
     sh.setAttribute('role', 'dialog');
     sh.setAttribute('aria-modal', 'true');
-    sh.setAttribute('aria-label', 'Rooms');
+    sh.setAttribute('aria-label', solo ? 'Menu' : 'Rooms');
     // the rooms in families (a room not listed yet lands in More, so a new page always shows up)
     const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Templum's wings read them too)
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
@@ -6814,8 +6887,11 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const tile = ([h, n, g, d]) =>
       `<a class="vs-room" href="${h}"${h === here ? ' aria-current="page"' : ''}><i aria-hidden="true">${g}</i><span>${n}<small>${d}</small></span></a>`;
     const byHref = Object.fromEntries(ROOMS.map(r => [r[0], r]));
-    sh.innerHTML =
-      `<div class="vs-sh-top"><h2>Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small></h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>` +
+    const top = h =>
+        `<div class="vs-sh-top"><h2>${h}</h2><button type="button" class="vs-x" aria-label="Close">✕</button></div>`,
+      own = '<div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>';
+    const all = () =>
+      top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
       `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
       FAMS.map(([name, hs]) => {
         const rs = hs.map(h => byHref[h]).filter(Boolean);
@@ -6823,12 +6899,13 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
           ? `<section><h3>${name}</h3><div class="vs-sh-rooms">${rs.map(tile).join('')}</div></section>`
           : '';
       }).join('') +
-      `</div></nav><h2 class="vs-sh-th">This room</h2><div class="vs-sh-tools"></div><button type="button" class="vs-sh-close">Close</button>`;
+      `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
+    sh.innerHTML = solo ? top(`Menu<small>${cur[1]}</small>`) + own : all();
     document.body.append(sh);
     const tools = sh.querySelector('.vs-sh-tools');
     // the tools heading hides itself when the room has no buttons of its own
     const syncHead = () => {
-      sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
+      if (!solo) sh.querySelector('.vs-sh-th').hidden = !tools.children.length;
     };
     const phone = matchMedia('(max-width: 760px)');
     const open = () => {
@@ -6898,7 +6975,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       },
       true
     );
-    tools.addEventListener('click', () => setTimeout(close, 0)); // a tool does its job, then the sheet gets out of the way
+    // a tool does its job, then the sheet gets out of the way (on the way down: Music keeps its click to itself)
+    tools.addEventListener('click', () => setTimeout(close, 0), true);
     addEventListener(
       'keydown',
       e => {
@@ -6935,6 +7013,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // the room names show in the bar when they all fit; when they don't, the ROOMS button takes their place
     const nav = bar.querySelector('.vs-rooms');
     const fit = () => {
+      if (solo) return;
       if (phone.matches || !nav) {
         bar.classList.add('vs-tight');
         return;
@@ -6981,7 +7060,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     };
     let seen = true;
     try {
-      seen = !!localStorage.getItem('vs-rooms-hint');
+      seen = !!solo || !!localStorage.getItem('vs-rooms-hint');
     } catch (e) {}
     if (!seen)
       hint.t = setTimeout(() => {
@@ -7106,7 +7185,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     if (!c || !lvol()) return;
     if (!LX.purrTried) {
       LX.purrTried = true;
-      for (const f of ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
+      // (a page on its own doesn't carry his recordings: there it is the synth purr)
+      for (const f of solo ? [] : ['purr-3.ogg', 'purr-1.ogg', 'purr-4.ogg']) {
         try {
           const r = await fetch('cat/' + f);
           if (!r.ok) continue;
@@ -7266,7 +7346,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       if (typed.endsWith(w)) {
         typed = '';
         if (window.VS_NOPAW && window.VS_NOPAW()) return;
-        if (w === 'sator' && /systems\.html$/.test(location.pathname)) return; // there it's the rite itself
+        if (w === 'sator' && (solo || /systems\.html$/.test(location.pathname))) return; // there it's the rite itself
         if (w === 'purr') {
           window.VS_PURR(4, 0.5);
           window.VS_SAY('Fine. Since you asked nicely.', 3200);
@@ -7527,10 +7607,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
    It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting, and on any other page it fades out
    the moment something else makes sound (a room's Play, a film, his drone, the Parlour's keys) and fades back in when that
    sound stops. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
+   A page can name the songs it opens with, <body data-songs="hey-snake phi">: they play first, the rest follow in the
+   usual order, and arriving there starts its first song (a reload carries on). <body data-fxover> keeps the music
+   playing under that page's own effects; power off and films still rest it. (The Game of the Snake uses both.)
    Built onto every page after chrome.js by tools/build-home.py (inside <script id="vs-chrome">).
    The songs: web-size MP3s in web/home/songs/ (made from her WAVs with ffmpeg, 128k). To change them, edit SONGS. */
 (function () {
   // [file in web/home/songs/ without .mp3, title shown in the player]. Order = play order; it loops back to the first.
+  // A third word, 'named', keeps a song out of the rooms' queue: only a page that names it in data-songs plays it.
+  // (Add new songs at the end: a visitor's saved place is a number in this list.)
   const SONGS = [
     ['luminol', 'LUMINOL'],
     ['hey-cinematics', 'HEY (CINEMATICS)'],
@@ -7543,6 +7628,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     ['hey-snake', 'HEY SNAKE'],
     ['omg-im-so-obsessed', 'OMG. IM SO OBSESSED'],
     ['phi', 'Φ'],
+    ['poison-rain', 'POISON RAIN', 'named'],
+    ['poison-reign-soundscape', 'POISON REIGN (SOUNDSCAPE)', 'named'],
   ];
   // rooms that play their own sound as the point of the room: the music rests there (the visitor can still press Play)
   const MUSIC_ROOMS = [
@@ -7559,6 +7646,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   ];
   if (window.__vsMusic || !window.Audio || !SONGS.length) return;
   const page = location.pathname.split('/').pop() || 'index.html';
+  const where = location.pathname.replace(/index\.html$/, ''); // the whole path: a game in its own folder isn't the Templum
+  const flags = (document.body && document.body.dataset) || {};
+  // the play order here, as places in SONGS: the page's opening songs, then everything else as usual
+  const opening = (flags.songs || '')
+    .split(/\s+/)
+    .map(f => SONGS.findIndex(s => s[0] === f))
+    .filter(n => n >= 0);
+  const usual = [...SONGS.keys()].filter(n => !SONGS[n][2]);
+  const ORDER = [...new Set([...opening, ...usual])]; // (a song not in it, carried in from the game, leads to the first)
+  const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
   const FADE_OUT = 1.2,
     FADE_IN = 2.4; // seconds
@@ -7576,11 +7673,16 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
   };
+  // a page with its own opening songs begins with them, unless this same page saved the place (a reload)
+  if (opening.length && s0.p !== where) {
+    st.i = opening[0];
+    st.t = 0;
+  }
   const save = () => {
     try {
       // the place in the song: the player's own once it has loaded and found its place, else where this page picked it up
       const t = a.readyState >= 1 && !pending ? a.currentTime : st.t;
-      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t }));
+      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where }));
     } catch (e) {}
   };
 
@@ -7613,7 +7715,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     paint();
   };
   a.addEventListener('ended', () => {
-    cue(st.i + 1);
+    cue(after(st.i));
     save();
     if (level > 0) play();
   });
@@ -7621,7 +7723,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     // a missing file: step on to the next song rather than going quiet for good
     if (!a.src) return;
     setTimeout(() => {
-      cue(st.i + 1);
+      cue(after(st.i));
       if (level > 0) play();
     }, 1500);
   });
@@ -7708,7 +7810,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const TICK = 0.12;
   let pageSound = false;
   const tick = () => {
-    const live = webLevel() > 0.004; // about -48 dB: a real sound, not a denormal or a faded tail
+    // about -48 dB: a real sound, not a denormal or a faded tail
+    const live = flags.fxover == null && webLevel() > 0.004;
     loudFor = live ? loudFor + TICK : 0;
     quietFor = live ? 0 : quietFor + TICK;
     // Web Audio counts after half a second of sound (a click or a single chime doesn't send the music away),
@@ -7807,7 +7910,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     const on = st.on && (!MUSIC_ROOMS.includes(page) || force);
     pp.textContent = on ? '❚❚ Pause' : '▶ Play';
     pp.setAttribute('aria-label', on ? 'Pause the music' : 'Play the music');
-    pop.querySelectorAll('li button').forEach((b, n) => b.setAttribute('aria-current', String(n === st.i)));
+    pop.querySelectorAll('li button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.n === st.i)));
   }
   function mount() {
     if (btn) return;
@@ -7836,7 +7939,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       '<div class="row"><button type="button" class="pp" aria-label="Play the music"></button><button type="button" class="nx" aria-label="Next song">⏭</button>' +
       '<input type="range" min="0" max="100" step="1" aria-label="Music volume"></div>' +
       '<ol>' +
-      SONGS.map(([, t], n) => `<li><button type="button" data-n="${n}">${t}</button></li>`).join('') +
+      ORDER.map(n => `<li><button type="button" data-n="${n}">${SONGS[n][1]}</button></li>`).join('') +
       '</ol>';
     document.body.append(pop);
     const vol = pop.querySelector('input');
@@ -7876,7 +7979,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       save();
       go();
     };
-    pop.querySelector('.nx').addEventListener('click', () => pick(st.i + 1));
+    pop.querySelector('.nx').addEventListener('click', () => pick(after(st.i)));
     pop.querySelectorAll('li button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.n)));
     const place = () => {
       const r = btn.getBoundingClientRect();
@@ -7884,7 +7987,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.right - w)) + 'px';
       if (r.top > innerHeight / 2) {
         pop.style.top = '';
-        pop.style.bottom = innerHeight - r.top + 8 + 'px';
+        // (on a phone the button can sit below the fold of the Rooms list: the panel still opens on the screen)
+        pop.style.bottom = Math.max(10, innerHeight - r.top + 8) + 'px';
       } else {
         pop.style.bottom = '';
         pop.style.top = r.bottom + 8 + 'px';
