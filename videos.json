@@ -60,6 +60,106 @@
       "h": 1920,
       "secs": 49,
       "src": "films/needle.mp4"
+    },
+    {
+      "id": "the-rug",
+      "title": "The Rug",
+      "line": "Three grown men and nobody brought a snack.",
+      "poster": "films/the-rug.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/the-rug.mp4"
+    },
+    {
+      "id": "butterflies",
+      "title": "Butterflies",
+      "line": "One landed on my head. Nobody move.",
+      "poster": "films/butterflies.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/butterflies.mp4"
+    },
+    {
+      "id": "roommate",
+      "title": "Roommate",
+      "line": "He’s right behind me, isn’t he. He still owes me rent.",
+      "poster": "films/roommate.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/roommate.mp4"
+    },
+    {
+      "id": "the-sweater",
+      "title": "The Sweater",
+      "line": "He knitted it himself. I have to wear it when he visits.",
+      "poster": "films/the-sweater.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/the-sweater.mp4"
+    },
+    {
+      "id": "pink-bulb",
+      "title": "Pink Bulb",
+      "line": "Somebody changed the bulb. I’m not getting up to fix it.",
+      "poster": "films/pink-bulb.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/pink-bulb.mp4"
+    },
+    {
+      "id": "hand-reader",
+      "title": "The Hand Reader",
+      "line": "Sir. Stop pressing everything.",
+      "poster": "films/hand-reader.webp",
+      "w": 1664,
+      "h": 928,
+      "secs": 21,
+      "src": "films/hand-reader.mp4"
+    },
+    {
+      "id": "eclipse",
+      "title": "Eclipse",
+      "line": "They turned the sun off. I can see fine. You can’t.",
+      "poster": "films/eclipse.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/eclipse.mp4"
+    },
+    {
+      "id": "the-scarf",
+      "title": "The Scarf",
+      "line": "It’s a scarf. If it moves, it’s still a scarf.",
+      "poster": "films/the-scarf.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 21,
+      "src": "films/the-scarf.mp4"
+    },
+    {
+      "id": "switchboard",
+      "title": "Switchboard",
+      "line": "Your call is very boring to us. Please hold.",
+      "poster": "films/switchboard.webp",
+      "w": 1664,
+      "h": 928,
+      "secs": 21,
+      "src": "films/switchboard.mp4"
+    },
+    {
+      "id": "moon-shift",
+      "title": "Night Shift",
+      "line": "Yes, those are my hands. Don’t make it weird.",
+      "poster": "films/moon-shift.webp",
+      "w": 928,
+      "h": 1664,
+      "secs": 18,
+      "src": "films/moon-shift.mp4"
     }
   ]
 }
