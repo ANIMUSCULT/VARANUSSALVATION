@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-gOuP5+7vLf9ZdG1R5J8zTD06RNJyA9sBgpllTOXgepc=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-+JoYLH34XDaaTEXcYf9LTQd718tbl5Q9/JOk7Xol9DA=' 'sha256-FPE3xIAa1s7hnYKmzpDqO7UlpFm5USqke14vrS/RKQQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-heQLS9WJSnOu6CQL2DI4UCzXvdAPX0tZ/XJxMsnqQSU=' 'sha256-jMU/N7qWRxI8yTPZqOQbO3+03op13xHuxoify0gx+sU=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-bkf1c667gZswxxbrezgeczhhW6moNmUbiEXYRZve1T0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -2962,20 +2962,23 @@ select {
       );
     return { stops: trail.filter(n => PLACES[n]), text: lines };
   }
-  /* the garden wakes up when somebody wins. The film is fetched once a game is under way, so it's ready by then; if it
-     isn't, or motion is calm, the card just opens as usual */
+  /* the garden wakes up when somebody wins. The film is asked for once a game is under way. An iPhone won't load a film
+     ahead, so it is told to play and shown the moment it moves; if it hasn't in 3 seconds, or motion is calm, the card
+     just opens as usual */
   let film = null;
   function wake(on) {
-    if (on === false) {
+    if (!on) {
       $('wake').classList.remove('on');
       film?.pause();
-      return false;
+      return;
     }
-    if (!WAKE || CALM || !film || film.readyState < 3) return false;
+    if (!film) return Promise.resolve(false);
     film.currentTime = 0;
-    film.play().catch(() => {});
-    $('wake').classList.add('on');
-    return true;
+    return new Promise(done => {
+      film.addEventListener('playing', () => done(true), { once: true });
+      film.play().catch(() => done(false));
+      setTimeout(done, 3000, false);
+    });
   }
   function fetchWake() {
     if (film || !WAKE || CALM) return;
@@ -3008,9 +3011,14 @@ select {
         )}</ul><div class="row"><button type="button" class="go" style="width:auto" data-again>Play again</button><button type="button" class="lite" data-home>Change players</button></div></div>`;
     const my = token;
     const card = () => my === token && $('end').hidden && openSheet('end');
-    wait(1500).then(() => {
+    wait(1500).then(async () => {
       if (my !== token) return;
-      if (!wake(true)) return card();
+      const moving = await wake(true);
+      if (my !== token || !moving) {
+        film?.pause();
+        return card();
+      }
+      $('wake').classList.add('on');
       $('wake').onclick = card; // in a hurry: touch it and the card comes
       wait(5600).then(card); // Cupid has crossed the board by then
     });
@@ -3188,6 +3196,8 @@ select {
       if ($('title').hidden) two.forEach(v => v.pause());
       else two[i % 2].play().catch(() => {});
     }).observe($('title'), { attributes: true, attributeFilter: ['hidden'] });
+    // a phone saving its battery won't start a film until it's touched
+    addEventListener('pointerup', () => !$('title').hidden && two[i % 2].paused && two[i % 2].play().catch(() => {}));
     next();
   }
   sounds = pref('sounds') !== 'off';
