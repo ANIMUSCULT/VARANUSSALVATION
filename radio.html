@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9UfFJhCxp13FV4Zr939h7x86uJFo45y8Uv14ZTDKH7o=' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-MWbQbnuJmibqgp2ZTozXSCvJIhB3979tIyMGfKEYHKI=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-MWbQbnuJmibqgp2ZTozXSCvJIhB3979tIyMGfKEYHKI=' 'sha256-hYTOsFwQSNW1fYg65nSW4t+vvHZJqw/QJDW5TRGgVaE=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-uE8oHboXoa9DJn/h52Lk8DmwLI9D+wNljT8GOd3NEd8=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -518,6 +518,10 @@ const VOLKIT = (() => {
     // each room's own colours (2026-12-23: no rainbows), read off its art as
     // [hue, how strong]. The pictures still ask for any hue they like: the wheel is bent so it only passes through these
     PALS = {
+      welcome: [
+        [18, 0.8],
+        [214, 0.6],
+      ], // rose copper and enamel blue
       templum: [
         [218, 0.75],
         [42, 0.85],
@@ -1134,7 +1138,8 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
   })();
 
   const ROOMS = [
-    ['./', 'Templum', '☥', 'The board. Ask him.'],
+    ['./', 'Welcome', '⌂', 'Every room, and what’s in it.'],
+    ['templum.html', 'Templum', '☥', 'He watches the room. Ask him.'],
     ['parlour.html', 'Parlour', '♄', 'His console. Every key plays.'],
     ['deck.html', 'Turntable', '◉', 'ANIMUSCULT on his decks.'],
     ['videos.html', 'Screening Room', '▶︎', 'His films. Lights down.'],
@@ -1175,7 +1180,7 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
     ['eyes.html', 'Eyes', '⦿', 'Every eye colour, the readings, the lore.'],
     ['numogram.html', 'Numogram', '⌬', 'The decimal labyrinth. Ten zones, one planchette.'],
   ];
-  window.VS_ROOMS = ROOMS; // the Templum's floating doors read this, so a new room shows up there too
+  window.VS_ROOMS = ROOMS; // the Welcome room lists these, so a new room shows up there too
   const solo = (document.body && document.body.dataset.solo) || ''; // a page on its own, outside the house
   const page = solo || (location.pathname.split('/').pop() || 'index.html').replace('index.html', '') || './';
   const here =
@@ -1219,11 +1224,12 @@ body.vs-quiet .vs-vol.vs-hang:hover { opacity: 1; transition-duration: .4s; }
     if (!document.body?.dataset.novol) mediaVol();
   });
 
-  /* ---------- the families (the wings): the Rooms menu and the Templum's doors both read this ---------- */
+  /* ---------- the families (the wings): the Rooms menu and the Welcome room both read this ---------- */
   window.VS_FAMS = [
     [
       'Divination',
       [
+        'templum.html',
         'palm.html',
         'phrenometer.html',
         'tarot.html',
@@ -1526,7 +1532,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
 
   function build() {
     document.head.appendChild(st);
-    document.documentElement.dataset.vsRoom = here.replace(/\.html$/, '').replace(/^\.\/$/, '') || 'templum';
+    document.documentElement.dataset.vsRoom = here.replace(/\.html$/, '').replace(/^\.\/$/, '') || 'welcome';
     // the rooms
     const bar = document.querySelector('header.bar, .bar');
     if (bar) {
@@ -1762,6 +1768,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     document.addEventListener('click', e => {
       const a = e.target.closest('a.vs-room, a.play-link');
       if (!a || e.metaKey || e.ctrlKey || a.target === '_blank') return;
+      // a link to another part of this same page (My settings, from the Welcome room): only the menu steps aside
+      if (a.hash && a.pathname === location.pathname) return window.VS_ROOMS_SHUT && window.VS_ROOMS_SHUT();
       // the link goes where it points on its own (no waiting, nothing here can stop it); the dissolve just plays alongside
       try {
         sessionStorage.setItem('vs-arrive', '1');
@@ -2180,7 +2188,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     sh.setAttribute('aria-modal', 'true');
     sh.setAttribute('aria-label', solo ? 'Menu' : 'Rooms');
     // the rooms in families (a room not listed yet lands in More, so a new page always shows up)
-    const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Templum's wings read them too)
+    const FAMS = window.VS_FAMS.map(([n, hs]) => [n, hs.filter(h => ROOMS.some(([r]) => r === h))]); // the families live at the top (the Welcome room reads them too)
     const placed = new Set(['./', ...FAMS.flatMap(f => f[1])]),
       more = ROOMS.filter(([h]) => !placed.has(h)).map(([h]) => h);
     if (more.length) FAMS.push(['More', more]);
@@ -2198,7 +2206,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       `<h2 class="vs-sh-th">This game</h2>${own.replace(/<button.*/, '')}<nav aria-label="Rooms"><div class="vs-sh-fams">${fams()}</div></nav>${own.replace(/^.*?<button/, '<button')}`;
     const all = () =>
       top(`Rooms · ${ROOMS.length}<small>You’re in ${cur[1]}</small>`) +
-      `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}</div><div class="vs-sh-fams">` +
+      `<nav aria-label="Rooms"><div class="vs-sh-rooms vs-sh-home">${byHref['./'] ? tile(byHref['./']) : ''}${tile(['./#customize', 'My settings', '⚙︎', 'Your name, your music.'])}</div><div class="vs-sh-fams">` +
       fams() +
       `</div></nav><h2 class="vs-sh-th">This room</h2>${own}`;
     const fams = () =>
@@ -2401,7 +2409,8 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     };
     let seen = true;
     try {
-      seen = !!solo || !!localStorage.getItem('vs-rooms-hint');
+      // the Welcome room lists them all itself, so it needs no hint
+      seen = !!solo || !!document.getElementById('fams') || !!localStorage.getItem('vs-rooms-hint');
     } catch (e) {}
     if (!seen)
       hint.t = setTimeout(() => {
@@ -2579,7 +2588,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     sayEl.t = setTimeout(() => sayEl.classList.remove('on'), ms);
   };
   const pick1 = a => a[Math.floor(Math.random() * a.length)];
-  const roomKey = () => document.documentElement.dataset.vsRoom || 'templum';
+  const roomKey = () => document.documentElement.dataset.vsRoom || 'welcome';
   const paws = () => {
     try {
       return JSON.parse(localStorage.getItem('vs-paws') || '{}');
@@ -2589,7 +2598,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   };
   const pawCount = () => {
     const p = paws();
-    return [ROOMS.filter(([h]) => p[h.replace(/\.html$/, '').replace(/^\.\/$/, '') || 'templum']).length, ROOMS.length];
+    return [ROOMS.filter(([h]) => p[h.replace(/\.html$/, '').replace(/^\.\/$/, '') || 'welcome']).length, ROOMS.length];
   };
   const PAW_SVG =
     '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8" transform="rotate(-18 14 26)"/><ellipse cx="25" cy="15" rx="6" ry="8.5" transform="rotate(-6 25 15)"/><ellipse cx="39" cy="15" rx="6" ry="8.5" transform="rotate(6 39 15)"/><ellipse cx="50" cy="26" rx="6" ry="8" transform="rotate(18 50 26)"/></svg>';
@@ -2899,7 +2908,7 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
       // descriptors, so `volume` and `noPaw` stay live
       /** @type {Array<[href: string, name: string, glyph: string, line: string]>} every room, in menu order */
       rooms: ROOMS,
-      /** @type {Array<[family: string, hrefs: string[]]>} the families (the Rooms menu and the Templum's door wings) */
+      /** @type {Array<[family: string, hrefs: string[]]>} the families (the Rooms menu and the Welcome room) */
       fams: window.VS_FAMS,
       /**
        * Give this room the shared Lore drawer (a page can also set VS_LORE_CFG before chrome.js loads).
@@ -3017,7 +3026,19 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     vol: s0.vol >= 0 && s0.vol <= 1 ? s0.vol : 0.55, // its own level, under the site volume
     i: s0.i >= 0 && s0.i < SONGS.length ? s0.i : 0,
     t: s0.t > 0 ? s0.t : 0,
+    first: usual.includes(s0.first) ? s0.first : null, // the song they asked to start with (the Welcome room)
+    chose: s0.chose === true, // they picked music or tones themselves; until then a room may open with its own sound
   };
+  // a new visit begins with the song they asked for; moving between rooms and reloading carry on where it was
+  let visiting = true;
+  try {
+    visiting = !!sessionStorage.getItem('vs-visit');
+    sessionStorage.setItem('vs-visit', '1');
+  } catch (e) {}
+  if (!visiting && st.first != null) {
+    st.i = st.first;
+    st.t = 0;
+  }
   // a saved place in a song that only plays when chosen: start the queue instead
   if (picked(st.i)) {
     st.i = ORDER[0];
@@ -3032,7 +3053,10 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     try {
       // the place in the song: the player's own once it has loaded and found its place, else where this page picked it up
       const t = a.readyState >= 1 && !pending ? a.currentTime : st.t;
-      localStorage.setItem(KEY, JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where }));
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({ on: st.on, vol: st.vol, i: st.i, t, p: where, first: st.first ?? undefined, chose: st.chose })
+      );
     } catch (e) {}
   };
 
@@ -3368,6 +3392,39 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     addEventListener('resize', () => !pop.hidden && place());
     paint();
   }
+
+  /* ---------- the Welcome room's settings (web/home/index.html) read and change the same choices ---------- */
+  window.VS_MUSIC = {
+    songs: usual.map(n => ({ n, title: SONGS[n][1] })),
+    get: () => ({ on: st.on, vol: st.vol, first: st.first, chose: st.chose }),
+    // any of { on, vol, first }; naming a first song plays it now, null forgets it
+    set(o) {
+      if ('vol' in o) {
+        st.vol = Math.max(0, Math.min(1, +o.vol || 0));
+        const vol = pop && pop.querySelector('input');
+        if (vol) {
+          vol.value = Math.round(st.vol * 100);
+          vol.style.setProperty('--p', vol.value + '%');
+        }
+      }
+      if ('on' in o) {
+        st.on = !!o.on;
+        st.chose = true;
+      }
+      if ('first' in o) {
+        st.first = usual.includes(o.first) ? o.first : null;
+        if (st.first != null) cue(st.first);
+      }
+      if (st.on) blocked = false; // these are pressed by hand: the touch the browser wants
+      tick();
+      save();
+    },
+    // back to how a stranger finds it
+    forget() {
+      Object.assign(st, { on: true, vol: 0.55, first: null, chose: false });
+      this.set({ vol: 0.55 });
+    },
+  };
 
   /* ---------- start, leave, come back ---------- */
   const start = () => {
