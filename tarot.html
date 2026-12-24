@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-2PJFPeqtSAP9kUiyDjVb2zU2Wj0pBdbu5MmtaRZj0WM=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-UtJiozSWqG4ERw+1g5sAm6taTiK1o8Km8NyeLuGQVzw=' 'sha256-mHbIJFWBKBDyLB/Q//IkcMU5vQKWumbmv0Y5kLfQQqM=' 'sha256-ml8yOqoXfgjCYzLP3BUb6qtggoC7XWv4sch6d31xKpo=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-2PJFPeqtSAP9kUiyDjVb2zU2Wj0pBdbu5MmtaRZj0WM=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-HnvOW54Jn24n4DugCg/5ihWp2haq2AvgIKvs0fnXC6s=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-UtJiozSWqG4ERw+1g5sAm6taTiK1o8Km8NyeLuGQVzw=' 'sha256-ajMravmkyraF1QZmmu88vyz5jTaHEW+aX9LwMACaepE=' 'sha256-ml8yOqoXfgjCYzLP3BUb6qtggoC7XWv4sch6d31xKpo=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -479,28 +479,6 @@ html:not(.motion-full) .candle {
   color: var(--gold-pale);
   font-weight: 500;
 }
-@media (max-width: 600px) {
-  .table .head {
-    padding: 6px 8px;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .table .head .tb {
-    flex: 1 1 auto;
-  }
-  .table .head .t {
-    display: none;
-  }
-  .table button.tb {
-    padding: 6px 7px;
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-  .cap {
-    font-size: 14px;
-    bottom: 4px;
-  }
-}
 .table button.tb {
   font: 10.5px var(--mono);
   letter-spacing: 0.1em;
@@ -896,6 +874,224 @@ html:not(.motion-full) .tc .in {
   margin: 6px 0;
 }
 
+/* ---------- phones: the draw takes the whole screen, one big card at a time (swipe), the reading slides up from below ---------- */
+.shx,
+.tnav,
+.tpop {
+  display: none;
+}
+@media (max-width: 900px) {
+  body.dealt .main {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body.dealt .side {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 26px;
+    z-index: 15;
+    max-height: 66%;
+    padding: 0 20px 24px;
+    border-top: 1px solid rgba(226, 182, 90, 0.55) !important;
+    border-radius: 16px 16px 0 0;
+    background: rgba(10, 8, 20, 0.98);
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.7);
+    transform: translateY(calc(100% + 30px));
+    visibility: hidden;
+    overscroll-behavior: contain;
+    transition:
+      transform 0.35s ease,
+      visibility 0s 0.35s;
+  }
+  body.dealt.sheet .side {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s ease;
+  }
+  /* the Help lines link keeps a strip of its own under the table */
+  body.dealt .vs-foot {
+    left: 0;
+    right: 0 !important;
+    bottom: 3px !important;
+    text-align: center;
+    background: none;
+  }
+  body.dealt .side > :not(#reading):not(.shx) {
+    display: none;
+  }
+  body.dealt .side .reading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body.dealt .side p {
+    font-size: 17px;
+  }
+  body.dealt .side p.kicker,
+  body.dealt .side p.pos,
+  body.dealt .side p.kw {
+    font-size: 11.5px;
+  }
+  body.dealt .shx {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: calc(100% + 40px);
+    height: 44px;
+    margin: 0 -20px;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    background: rgba(10, 8, 20, 0.98);
+    color: var(--gold-pale);
+    font: 11px var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  body.dealt .stage .say {
+    top: 60px;
+    width: 88%;
+  }
+  .table {
+    background: radial-gradient(ellipse at 50% 45%, rgba(16, 12, 30, 0.9), rgba(4, 3, 10, 0.97) 75%);
+  }
+  .table .head {
+    padding: 6px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .table .head .t,
+  .table .head .tb[hidden] {
+    display: none;
+  }
+  .table .head button.tb,
+  .tnav button.tb {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  #tcards {
+    position: absolute;
+    inset: 0;
+    touch-action: none;
+  }
+  .tc {
+    touch-action: none;
+  }
+  .tc.off {
+    visibility: hidden;
+  }
+  .table.drag .tc {
+    transition: none;
+  }
+  .table.big .tc.focus .fc {
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.8);
+  }
+  .table.big .tc .fc,
+  .table.big .tc .bk {
+    border-radius: 13px;
+  }
+  .table.big .tc .num {
+    display: none;
+  }
+  .cap {
+    bottom: 80px;
+    font-size: 23px;
+    line-height: 1.15;
+    z-index: 3;
+  }
+  .cap small {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    margin-bottom: 3px;
+  }
+  .tnav {
+    display: flex;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 28px;
+    gap: 8px;
+    z-index: 3;
+  }
+  .tnav button.tb.arr {
+    flex: 0 0 46px;
+    font-size: 20px;
+    padding: 0;
+  }
+  .tnav button#tMean {
+    background: rgba(226, 182, 90, 0.26);
+    border-color: var(--gold-pale);
+    color: var(--gold-pale);
+  }
+  .table:not(.big) .tnav .arr,
+  .table:not(.big) #tMean {
+    display: none;
+  }
+  /* the buttons that come up on the card itself */
+  .tpop.on {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    gap: 8px;
+    position: absolute;
+    z-index: 4;
+    padding: 40px 10px 10px;
+    border-radius: 0 0 13px 13px;
+    background: linear-gradient(rgba(8, 6, 18, 0), rgba(8, 6, 18, 0.88) 34%);
+  }
+  .tpop button {
+    flex: 1 1 40%;
+    min-height: 44px;
+    background: rgba(14, 10, 28, 0.92);
+    color: var(--gold-pale);
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    font: 12px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tpop p {
+    flex: 1 1 100%;
+    margin: 0;
+    padding: 12px 14px;
+    max-height: 46vh;
+    overflow-y: auto;
+    border-radius: 9px;
+    background: rgba(8, 6, 18, 0.93);
+    color: var(--cream);
+    font-size: 18px;
+    line-height: 1.38;
+  }
+  .tpop p b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gold);
+    font: 11px var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+/* a phone on its side: the card on the left, the words and buttons on the right */
+@media (max-width: 900px) and (orientation: landscape) {
+  .table.big .head,
+  .table.big .cap,
+  .table.big .tnav {
+    left: 50%;
+  }
+  .table.big .cap {
+    bottom: 40%;
+  }
+  body.dealt .side {
+    left: 46%;
+    max-height: calc(100% - 74px); /* clear of the bar above and the Help lines strip below */
+  }
+}
+
 /* ---------- drawers ---------- */
 .drawer {
   position: fixed;
@@ -913,6 +1109,9 @@ html:not(.motion-full) .tc .in {
 }
 .drawer.on {
   transform: none;
+}
+.drawer:not(.on) {
+  box-shadow: none !important; /* a shut drawer throws no shadow back over the room */
 }
 .drawer h2 {
   font-family: var(--display);
@@ -1105,11 +1304,19 @@ pre.txt {
       </div>
       <div id="tcards"></div>
       <div class="cap" id="cap"></div>
+      <div class="tpop" id="tpop"></div>
+      <div class="tnav" id="tnav">
+        <button type="button" class="tb arr" id="tPrev" aria-label="The card before">‹</button>
+        <button type="button" class="tb" id="tMean">What it means</button>
+        <button type="button" class="tb" id="tSpread">The spread</button>
+        <button type="button" class="tb arr" id="tNext" aria-label="The next card">›</button>
+      </div>
     </div>
     <div class="say" id="say" aria-live="polite"></div>
   </div>
 
   <aside class="side" id="side">
+    <button type="button" class="shx" id="shx">Back to the card ↓</button>
     <p class="kicker">Tarot · the 1909 London deck</p>
     <h2>The Desk</h2>
     <p class="sub">Type your question on his keyboard, choose a spread, draw.</p>
@@ -2731,6 +2938,14 @@ async function draw(opts = {}) {
 }
 
 function deal(sp, instant) {
+  if (PHONE.matches) {
+    document.body.classList.add('dealt');
+    fitBoard();
+    if (!instant) {
+      Object.assign(S, { at: 0, big: true });
+      for (const d of S.drawn) new Image().src = img(d.card.id, 'full'); // ready before the card is turned
+    }
+  }
   const tb = $('table'),
     box = $('tcards'),
     W = tb.clientWidth,
@@ -2740,7 +2955,7 @@ function deal(sp, instant) {
   const L = layout(sp, W - 48, H - top - bot, sp.cards === 1 ? 210 : 9e9);
   box.textContent = '';
   if (!instant) S.back = TUI.pickBack(S.seal.bytes); // one back set for every card of this pull
-  const backURL = S.back ? (L.ch > 260 ? S.back.full : S.back.small) : BACK;
+  const backURL = S.back ? (L.ch > 260 || PHONE.matches ? S.back.full : S.back.small) : BACK;
   $('tableT').title =
     `${sp.name}${S.q ? ' · “' + S.q + '”' : ''} · seal ${S.seal.hex.slice(0, 8)}${S.room ? ' · with the room' : ''}${S.back ? ' · back: ' + S.back.name : ''}`;
   $('tableT').innerHTML =
@@ -2759,14 +2974,16 @@ function deal(sp, instant) {
     b.style.opacity = now ? 1 : 0;
     b.innerHTML = `<span class="in"><span class="bk" style="background-image:url(${backURL})"></span><span class="fc"><img alt="" draggable="false"></span></span><span class="num">${d.n}</span>`;
     b.setAttribute('aria-label', `${ROMAN[d.n] || d.n}: ${d.pos.label}. Face down.`);
-    b.addEventListener('click', () => tap(d.n));
-    b.addEventListener('mouseenter', () => caption(d.n));
+    b.addEventListener('click', () => (PHONE.matches ? touchCard(d.n) : tap(d.n)));
+    b.addEventListener('mouseenter', () => PHONE.matches || caption(d.n));
     box.append(b);
     if (!now)
       setTimeout(
         () => {
+          b.dataset.in = 1;
           b.style.opacity = 1;
-          b.style.transform = fin;
+          if (PHONE.matches) place();
+          else b.style.transform = fin;
           snd('deal');
         },
         120 + i * 140
@@ -2776,15 +2993,197 @@ function deal(sp, instant) {
   tb.setAttribute('aria-hidden', 'false');
   $('wholeBtn').disabled = true;
   $('wholeBtn').textContent = S.drawn.length === 1 ? 'The reading' : 'The whole spread';
+  $('turnAll').hidden = false;
+  if (PHONE.matches) {
+    if (calm || instant) box.querySelectorAll('.tc').forEach(b => (b.dataset.in = 1));
+    place();
+  }
   caption(0);
   display();
   renderReading();
 }
+
+/* ================= PHONES: one big card at a time, or the whole spread; touch a card for its buttons ================= */
+const PHONE = matchMedia('(max-width: 900px)');
+const sheet = on => {
+  document.body.classList.toggle('sheet', on);
+  if (on) {
+    popup(null);
+    $('shx').textContent = S.big || S.drawn.length === 1 ? 'Back to the card ↓' : 'Back to the table ↓';
+    $('side').scrollTop = 0;
+  }
+};
+function place(drag = 0) {
+  const tb = $('table'),
+    W = tb.clientWidth,
+    H = tb.clientHeight,
+    one = S.drawn.length === 1,
+    big = S.big || one,
+    side = W > H; // on its side: the card left, the words right
+  tb.classList.toggle('big', big);
+  const top = side && big ? 10 : 60,
+    room = H - top - (side && big ? 10 : 138);
+  const cw = big ? Math.min(W * (side ? 0.4 : 0.8), (room * 7) / 12) : 0,
+    cx = side ? W / 4 : W / 2,
+    L = big ? { cw, ch: (cw * 12) / 7 } : layout(S.sp, W - 28, room, one ? 210 : 9e9);
+  S.box = { x: cx - cw / 2, y: top + (room - L.ch) / 2, w: cw, h: L.ch };
+  S.drawn.forEach((d, i) => {
+    const b = document.querySelector(`.tc[data-n="${d.n}"]`);
+    if (!b) return;
+    const off = i - S.at,
+      far = big && Math.abs(off) > (side ? 0 : 1);
+    b.style.width = L.cw + 'px';
+    b.style.height = L.ch + 'px';
+    b.style.zIndex = big ? 3 - Math.min(2, Math.abs(off)) : '';
+    b.classList.toggle('off', far);
+    b.tabIndex = big && off ? -1 : 0;
+    if (!b.dataset.in) return; // still in the pack
+    const p = big ? null : L.at(d.pos);
+    b.style.opacity = big && off ? 0.6 : 1;
+    b.style.transform = big
+      ? `translate(${S.box.x + off * (cw * 0.92 + 10) + drag}px, ${S.box.y}px) scale(${off ? 0.84 : 1})`
+      : `translate(${14 + p.x - L.cw / 2}px, ${top + p.y - L.ch / 2}px) rotate(${d.pos.rotate || 0}deg)`;
+  });
+  $('tPrev').disabled = S.at === 0;
+  $('tNext').disabled = S.at === S.drawn.length - 1;
+  $('tPrev').hidden = $('tNext').hidden = $('tSpread').hidden = one;
+  $('tSpread').textContent = big ? 'The spread' : 'One by one';
+  const d = S.drawn[S.at];
+  $('tMean').textContent = d && S.turned.has(d.n) ? 'What it means' : 'Turn it';
+  $('turnAll').hidden = S.turned.size === S.drawn.length;
+  $('wholeBtn').hidden = !$('turnAll').hidden;
+}
+function goCard(i) {
+  S.at = Math.max(0, Math.min(S.drawn.length - 1, i));
+  S.big = true;
+  popup(null);
+  const d = S.drawn[S.at];
+  if (S.turned.has(d.n)) tap(d.n);
+  else {
+    S.focus = 0;
+    renderReading();
+    place();
+    caption(d.n);
+  }
+}
+function touchCard(n) {
+  const i = S.drawn.findIndex(d => d.n === n);
+  if (document.body.classList.contains('sheet')) return sheet(false);
+  if (S.big && i !== S.at) return goCard(i);
+  if (!S.big) {
+    S.at = i;
+    S.big = true;
+    tap(n);
+  } else if (!S.turned.has(n)) tap(n);
+  else popup($('tpop').classList.contains('on') ? null : S.drawn[i]);
+}
+// the buttons on the card: a short answer opens on the card itself, the meaning opens the full reading
+function popup(d) {
+  const el = $('tpop');
+  el.classList.toggle('on', !!d);
+  el.textContent = '';
+  if (!d) return;
+  const c = d.card,
+    parts = [
+      ['Love', c.love],
+      ['Work', c.work],
+      ['Spirit', c.spirit],
+      ['Advice', c.advice],
+      ['Ouija Cat', c.cat],
+    ].filter(([, v]) => v);
+  Object.assign(el.style, {
+    left: S.box.x + 'px',
+    width: S.box.w + 'px',
+    bottom: $('table').clientHeight - S.box.y - S.box.h + 'px',
+  });
+  const add = (label, act) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', act);
+    el.append(b);
+  };
+  add('Meaning', () => sheet(true));
+  for (const [k, v] of parts)
+    add(k, () => {
+      el.innerHTML = `<p><b>${esc(k)}</b>${esc(v)}</p>`;
+      el.firstChild.style.maxHeight = Math.max(90, S.box.h - 150) + 'px'; // never taller than the card
+      add('More', () => popup(d));
+      add('See the card', () => popup(null));
+    });
+}
+function phoneTable() {
+  const box = $('tcards');
+  let x0 = null,
+    dx = 0,
+    moved = false;
+  box.addEventListener('pointerdown', e => {
+    if (!PHONE.matches || !S.big || S.drawn.length < 2) return;
+    x0 = e.clientX;
+    dx = 0;
+    moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) < 9) return;
+    if (!moved) popup(null);
+    moved = true;
+    $('table').classList.add('drag');
+    place(dx);
+  });
+  const end = e => {
+    if (x0 === null) return;
+    x0 = null;
+    $('table').classList.remove('drag');
+    if (!moved) return;
+    if (e.type === 'pointerup' && Math.abs(dx) > 45) goCard(S.at - Math.sign(dx));
+    else place();
+    setTimeout(() => (moved = false), 0);
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  // a swipe is not a touch: swallow the click that follows it
+  box.addEventListener(
+    'click',
+    e => {
+      if (moved) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+    true
+  );
+  $('table').addEventListener('click', e => {
+    if (e.target === box || e.target === $('table')) {
+      popup(null);
+      sheet(false);
+    }
+  });
+  $('tPrev').addEventListener('click', () => goCard(S.at - 1));
+  $('tNext').addEventListener('click', () => goCard(S.at + 1));
+  $('tMean').addEventListener('click', () => {
+    const d = S.drawn[S.at];
+    if (!d) return;
+    if (!S.turned.has(d.n)) return tap(d.n);
+    tap(d.n); // the sheet may still hold the whole spread
+    sheet(true);
+  });
+  $('tSpread').addEventListener('click', () => {
+    if (!S.big) return goCard(S.at);
+    S.big = false;
+    popup(null);
+    place();
+    caption(0);
+  });
+  $('shx').addEventListener('click', () => sheet(false));
+}
 function caption(n) {
+  if (PHONE.matches && !n && S.big) n = S.drawn[S.at]?.n; // the big card always carries its name
   const d = S.drawn.find(d => d.n === n);
   $('cap').innerHTML = d
-    ? `<small>${ROMAN[d.n] || d.n} · ${esc(d.pos.label)}</small>${S.turned.has(n) ? esc(d.card.name) + (d.reversed ? ', reversed' : '') : 'face down'}`
-    : `<small>${S.drawn.length} card${S.drawn.length > 1 ? 's' : ''}</small>Touch a card to turn it`;
+    ? `<small>${ROMAN[d.n] || d.n} · ${esc(d.pos.label)}</small>${S.turned.has(n) ? esc(d.card.name) + (d.reversed ? ', reversed' : '') : PHONE.matches ? 'Touch it to turn it' : 'face down'}`
+    : `<small>${S.drawn.length} card${S.drawn.length > 1 ? 's' : ''}</small>${S.turned.size === S.drawn.length ? 'Touch a card to read it' : 'Touch a card to turn it'}`;
 }
 function tap(n, still) {
   const d = S.drawn.find(d => d.n === n),
@@ -2792,7 +3191,7 @@ function tap(n, still) {
   if (!d || !el) return;
   if (!S.turned.has(n)) {
     S.turned.add(n);
-    el.querySelector('img').src = img(d.card.id, 'sm');
+    el.querySelector('img').src = img(d.card.id, PHONE.matches ? 'full' : 'sm');
     el.classList.add('up');
     el.setAttribute(
       'aria-label',
@@ -2805,19 +3204,26 @@ function tap(n, still) {
     }
   }
   S.focus = n;
+  if (PHONE.matches) {
+    if (!still) S.at = S.drawn.indexOf(d);
+    place();
+  }
   document.querySelectorAll('.tc').forEach(c => c.classList.toggle('focus', +c.dataset.n === n));
   caption(n);
   screen();
   display();
   renderReading();
-  if (!still && innerWidth <= 900) $('reading').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
 }
 function turnAll() {
+  popup(null);
+  if (PHONE.matches && S.drawn.length > 1) S.big = false; // see them all turn
   S.drawn.forEach((d, i) =>
     setTimeout(
       () => {
         if (!S.turned.has(d.n)) tap(d.n);
-        if (i === S.drawn.length - 1) whole();
+        if (i !== S.drawn.length - 1) return;
+        if (PHONE.matches) caption(0);
+        else whole();
       },
       calm ? 0 : i * 160
     )
@@ -2827,6 +3233,12 @@ function closeTable(quiet) {
   const tb = $('table');
   tb.classList.remove('on');
   tb.setAttribute('aria-hidden', 'true');
+  popup(null);
+  sheet(false);
+  if (document.body.classList.contains('dealt')) {
+    document.body.classList.remove('dealt');
+    fitBoard();
+  }
   if (!quiet) {
     S.phase = 'idle';
     S.title = '';
@@ -2950,7 +3362,7 @@ function whole() {
   document.querySelectorAll('.tc').forEach(c => c.classList.remove('focus'));
   screen();
   display();
-  if (innerWidth <= 900) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  if (PHONE.matches && !QUIET) sheet(true);
 }
 function readingText() {
   if (!S.drawn.length) return '';
@@ -3345,7 +3757,7 @@ stage.addEventListener('scroll', () => {
   stage.scrollTop = 0;
   stage.scrollLeft = 0;
 }); // the blurred backdrop overhangs the stage; never let focus scroll it
-function fit() {
+function fitBoard() {
   const w = stage.clientWidth,
     h = stage.clientHeight;
   let s, tx, ty;
@@ -3361,6 +3773,11 @@ function fit() {
   }
   board.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
   board.style.setProperty('--hit', 30 / s + 'px'); // a 30px touch area on screen, whatever the scale
+}
+function fit() {
+  popup(null);
+  if (!PHONE.matches) document.body.classList.remove('dealt', 'sheet');
+  fitBoard();
   if ($('table').classList.contains('on') && S.sp) {
     const keep = new Set(S.turned),
       f = S.focus,
@@ -3409,6 +3826,7 @@ $('revBtn').addEventListener('click', () => setRev(!S.rev));
 $('turnAll').addEventListener('click', turnAll);
 $('wholeBtn').addEventListener('click', whole);
 $('closeTable').addEventListener('click', () => closeTable());
+phoneTable();
 for (const [d, b] of Object.entries(DRAWERS)) {
   $(b).addEventListener('click', () => openDrawer(d, !$(d).classList.contains('on')));
   $(d)

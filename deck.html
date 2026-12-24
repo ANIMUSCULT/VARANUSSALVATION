@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-menperf4MpG8xBGy+65FE61YlE9XI9KCnzsXGfian1E=' 'sha256-ovDmhuc45dUp8nbLGqoVSF4Xw+SOj9bToEIVceLOSuI=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o=' https://www.youtube.com https://open.spotify.com https://embed-cdn.spotifycdn.com https://w.soundcloud.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-TeODT/fFHqvZQnmfDPnjHZothw4Mk5o12dNgwBozJu4=' 'sha256-menperf4MpG8xBGy+65FE61YlE9XI9KCnzsXGfian1E=' 'sha256-p68cMtWOf/kjFyfLoberSEfmFJedLHF5sNFaHeY5YO8=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o=' https://www.youtube.com https://open.spotify.com https://embed-cdn.spotifycdn.com https://w.soundcloud.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -203,6 +203,14 @@ body {
 .hot:focus-visible {
   outline: 2px solid var(--gold-pale);
   outline-offset: 2px;
+}
+.hot.key {
+  border-radius: 0;
+}
+.hot.key:focus-visible,
+body.show-hot .hot.key {
+  outline: 0;
+  background: rgba(255, 228, 160, 0.4); /* a clipped shape would cut an outline off */
 }
 body.show-hot .hot {
   outline: 1px dashed rgba(255, 0, 200, 0.8);
@@ -1224,8 +1232,54 @@ const SCREENS = {
   top: { x: 2093, y: 84, w: 231, h: 316 },
 };
 const LEDS = { left: { x: 315, y: 1131, w: 410 }, right: { x: 2219, y: 1131, w: 410 } };
-const KEYS_L = Array.from({ length: 11 }, (_, i) => ({ x: 200 + i * 49.7, y: 1152, w: 48, h: 135 }));
-const KEYS_R = Array.from({ length: 11 }, (_, i) => ({ x: 2198 + i * 50.6, y: 1152, w: 49, h: 135 }));
+// the little keyboards, traced key by key (2026-12-23): the painted keys lean, so straight boxes played the neighbour and
+// left the last red one half dead. Two rows of eleven a side: 0-10 the front row, 11-21 the short row behind it.
+// Each list is the keys' twelve edges, left to right, along one line of the picture
+function traceKeys(backTop, backLow, frontTop, frontLow) {
+  const row = (rows, i) => {
+    const pts = [...rows.map(([xs, y]) => [xs[i], y]), ...rows.map(([xs, y]) => [xs[i + 1], y]).reverse()],
+      X = pts.map(q => q[0]),
+      Y = pts.map(q => q[1]),
+      x = Math.min(...X),
+      y = Math.min(...Y);
+    return { x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y, pts };
+  };
+  const n = Array.from({ length: 11 }, (_, i) => i);
+  return [
+    ...n.map(i =>
+      row(
+        [
+          [frontTop, 1206],
+          [frontLow, 1266],
+          [frontLow, 1297],
+        ],
+        i
+      )
+    ),
+    ...n.map(i =>
+      row(
+        [
+          [backTop, 1144],
+          [backLow, 1206],
+        ],
+        i
+      )
+    ),
+  ];
+}
+const edges = (from, to) => Array.from({ length: 12 }, (_, i) => from + ((to - from) * i) / 11);
+const KEYS_L = traceKeys(
+  [240, 281, 339, 390, 436, 491, 536, 586, 637, 684, 732, 781],
+  [215, 269, 322, 370, 419, 476, 521, 565, 620, 670, 715, 766],
+  edges(211, 765),
+  edges(182, 744)
+);
+const KEYS_R = traceKeys(
+  [2167, 2217, 2265, 2312, 2360, 2412, 2455, 2502, 2552, 2600, 2650, 2707],
+  [2190, 2227, 2277, 2330, 2376, 2425, 2475, 2522, 2572, 2620, 2670, 2715],
+  edges(2187, 2720),
+  edges(2202, 2756)
+);
 const CAT = {
   eyes: [
     [688, 275],
@@ -1466,6 +1520,13 @@ function pluck(f, vel = 0.8) {
     o.stop(t + d + 0.05);
   }
 }
+function playKey(id) {
+  const side = id[1] === 'l' ? 'L' : 'R',
+    i = +id.slice(2),
+    f = keyNote(side, i);
+  pluck(f, 2.2 * Math.min(1, Math.sqrt(330 / f))); // loud enough over a song; the high ones ease off
+  ST.lit[id] = performance.now() + 400;
+}
 function zap() {
   // the plasma ball's crackle under your finger
   if (!ctx) return;
@@ -1497,10 +1558,13 @@ function zap() {
   o.start(t);
   o.stop(t + 0.45);
 }
+// the two keyboards, always in the song's key. The left one sits where small speakers can play it (its old notes started
+// near 92 Hz and vanished on a laptop), the right one an octave above, and each short back row an octave over its front row
 function keyNote(side, i) {
   const song = SONGS[cur] || { key: 'F#', mode: 'minor' },
     sc = PENTA[song.mode] || PENTA.minor,
-    base = keyHz(song.key) * (side === 'L' ? 0.5 : 1);
+    base = keyHz(song.key) * (side === 'L' ? 1 : 2) * (i > 10 ? 2 : 1);
+  i %= 11;
   return base * sc[i % 5] * Math.pow(2, Math.floor(i / 5));
 }
 
@@ -2372,8 +2436,14 @@ for (const [k, c] of Object.entries(CTRL)) hot('c:' + k, circ(c), c.label, 'roun
 for (const [k, c] of Object.entries(KNOBS)) hot('k:' + k, circ(c), c.label + ' knob', 'round');
 SWITCHES.forEach((s, i) => hot('s' + i, s, s.label));
 PALETTE_BTNS.forEach(p => hot('pal' + p.i, p, `Colours: ${PALETTES[p.i].name}`));
-KEYS_L.forEach((k, i) => hot('kl' + i, k, `Left key ${i + 1}`));
-KEYS_R.forEach((k, i) => hot('kr' + i, k, `Right key ${i + 1}`));
+for (const [id, name, keys] of [
+  ['kl', 'Left', KEYS_L],
+  ['kr', 'Right', KEYS_R],
+])
+  keys.forEach((k, i) => {
+    const b = hot(id + i, k, i < 11 ? `${name} key ${i + 1}` : `${name} back key ${i - 10}`, 'key');
+    b.style.clipPath = `polygon(${k.pts.map(([x, y]) => `${(((x - k.x) / k.w) * 100).toFixed(1)}% ${(((y - k.y) / k.h) * 100).toFixed(1)}%`).join(', ')})`;
+  });
 /* ---------- performance effects on the buttons that did nothing ----------
    Hot cues (left blue row), scenes (right blue row), beat repeats (green), tape stop and spinback (red rounds),
    riser / gate / jet (small yellows), one-shots (the right-hand row, the brass ball, the green dome, the lever),
@@ -3035,10 +3105,8 @@ hots.addEventListener('pointerdown', async e => {
     waveCache = null;
     toast(PALETTES[ST.palette].name);
   } else if (/^k[lr]\d/.test(id)) {
-    const side = id[1] === 'l' ? 'L' : 'R',
-      i = +id.slice(2);
-    pluck(keyNote(side, i));
-    ST.lit[id] = performance.now() + 400;
+    playKey(id);
+    slides.set(e.pointerId, id);
   } else if (id === 'ce0') {
     ST.catAt = performance.now();
     $('bHolo').click();
@@ -3066,6 +3134,27 @@ hots.addEventListener('pointerdown', async e => {
       ])
     );
   }
+});
+// a finger or the mouse held down slides along the keys, one or several fingers at a time
+const slides = new Map();
+addEventListener('pointermove', e => {
+  if (!slides.has(e.pointerId)) return;
+  if (!e.buttons) return void slides.delete(e.pointerId);
+  const id = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.id;
+  if (id === slides.get(e.pointerId)) return;
+  const key = /^k[lr]\d/.test(id || '');
+  slides.set(e.pointerId, key ? id : '');
+  if (key) playKey(id);
+});
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => slides.delete(e.pointerId));
+// Enter or Space on a focused control: a click with no pointer behind it
+hots.addEventListener('click', e => {
+  const b = e.target.closest('.hot');
+  if (!b || e.detail || e.pointerType) return;
+  const r = b.getBoundingClientRect(),
+    o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+  b.dispatchEvent(new PointerEvent('pointerdown', o));
+  setTimeout(() => b.dispatchEvent(new PointerEvent('pointerup', o)), 120);
 });
 hots.addEventListener('pointermove', e => {
   const p = toImg(e);
@@ -3159,7 +3248,9 @@ function toast(t) {
 // keys: Z X C V B like the old players; arrows seek and set volume; the A and Q rows play the little keyboards
 const ROWS = { a: "asdfghjkl;'", q: 'qwertyuiop[' };
 addEventListener('keydown', async e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type="range"]), textarea')) return;
+  if (e.key.startsWith('Arrow') && e.target.closest?.('input')) return; // the sliders keep their arrows, the letters still play
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a')) return; // that button's own press
   const k = e.key.toLowerCase();
   if (e.shiftKey && k === 'h') {
     document.body.classList.toggle('show-hot');
@@ -3202,9 +3293,7 @@ addEventListener('keydown', async e => {
     const i = s.indexOf(k);
     if (i >= 0) {
       await wake();
-      const side = row === 'a' ? 'L' : 'R';
-      pluck(keyNote(side, i));
-      ST.lit[(side === 'L' ? 'kl' : 'kr') + i] = performance.now() + 400;
+      playKey((row === 'a' ? 'kl' : 'kr') + i);
     }
   }
 });
@@ -3596,7 +3685,12 @@ function frame(now) {
       continue;
     }
     const k = (id[1] === 'l' ? KEYS_L : KEYS_R)[+id.slice(2)];
-    glow(palRgb(0.3), k.x + k.w / 2, k.y + k.h / 2, k.h * 0.7, 0.7 * a);
+    // the key itself lights, not just the air around it
+    g.fillStyle = `rgba(${palRgb(0.3)},${0.55 * a})`;
+    g.beginPath();
+    for (const [x, y] of k.pts) g.lineTo(x, y);
+    g.fill();
+    glow(palRgb(0.3), k.x + k.w / 2, k.y + k.h / 2, 95, 0.7 * a);
   }
   SWITCHES.forEach(s => {
     if (s.on) glow('255,90,70', s.x + s.w / 2, s.y + s.h / 2, 60, 0.7);
