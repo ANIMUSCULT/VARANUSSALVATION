@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-T4JPxk1N9xQYivWTFiObQ8NmhZeP5IV0mRSYw0Fudu0=' 'sha256-hYTOsFwQSNW1fYg65nSW4t+vvHZJqw/QJDW5TRGgVaE=' 'sha256-o1lBocS6Krhz/WzCuC8L6iB9UJ2SFORHrQEh+Qdtpxk=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' blob: 'sha256-0y83/WnZQVpYC8hfcHCLJrDqyhgrjZIxgYo2efs/WpQ=' 'sha256-FrcOrQPkc7xY/6fC+qA7+xmcO7m7nFwWIsrH1aKzpVQ=' 'sha256-Kz9iE4DvG+BUg6on1qJ00HI7QSoMsH8urMqwOj56uDo=' 'sha256-ORQExOuKZVJWMCj8jC+9Pkx4rFb+0OjkSTg1lZGtWMU=' 'sha256-T4JPxk1N9xQYivWTFiObQ8NmhZeP5IV0mRSYw0Fudu0=' 'sha256-o1lBocS6Krhz/WzCuC8L6iB9UJ2SFORHrQEh+Qdtpxk=' 'sha256-pMsfsRAeeNMGiYqQ6YNFfqBBXxHNJLJlzfWQEbwdQ00=' 'sha256-M9YUVLqKqiRFNfnw4fkoDIBDPTdOtfSKkbKxHaWFb4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://de1.api.radio-browser.info https://fi1.api.radio-browser.info https://at1.api.radio-browser.info https://storage.googleapis.com wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <script>try{var u=new URL(location.href),p=u.searchParams,c=0;['debug','fakecam','model','fast','test'].forEach(function(k){if(p.has(k)){p.delete(k);c=1}});if(c)history.replaceState(null,'',u.pathname+(p.toString()?'?'+p:'')+u.hash)}catch(e){}</script>
@@ -5960,9 +5960,10 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
 })();
 
 /* The site's own music (owner, 2026-12-21): her songs play softly through every room, one after another, looping.
-   It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting, and on any other page it fades out
-   the moment something else makes sound (a room's Play, a film, his drone, the Parlour's keys) and fades back in when that
-   sound stops. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
+   It knows its place. Rooms whose sound is the point (MUSIC_ROOMS) keep it resting. On any other page a short sound only
+   dips it; a room that goes on sounding takes over in a slow crossfade, and it comes back once the room has been quiet a
+   while. Films and rooms that ask for it (VS_PAGE_SOUND) send it away quicker. Between rooms it fades with the page and
+   picks the song up where it was; walking into a music room, the song trails off instead of stopping. The visitor's choices (on/off, the song, where in it, its own volume) carry from page to page.
    A page can name the songs it opens with, <body data-songs="hey-snake phi">: they play first, the rest follow in the
    usual order, and arriving there starts its first song (a reload carries on). <body data-fxover> keeps the music
    playing under that page's own effects; power off and films still rest it. (The Game of the Snake uses both.)
@@ -6017,8 +6018,15 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   const LIST = [...ORDER, ...named.filter(picked)]; // what the player shows
   const after = n => ORDER[(ORDER.indexOf(n) + 1) % ORDER.length];
   const KEY = 'vs-music';
-  const FADE_OUT = 1.2,
-    FADE_IN = 2.4; // seconds
+  // seconds for a whole fade, silent to full
+  const FADE_OUT = 1.2, // a film, the power, Pause
+    FADE_CROSS = 3.2, // the room's own sound taking over
+    FADE_LEAVE = 0.2, // the page is going: it has to be down before the next one opens
+    FADE_IN = 2.4,
+    FADE_ON = 1.4, // carrying on in the next room
+    FADE_BACK = 4; // coming back after the room had the floor
+  const DIP = 0.6, // how far a short sound pushes it down (level; the ear gets its square, about a third)
+    TAIL = 2.5; // how long the song trails into a music room before it starts to fade
   const load = () => {
     try {
       return JSON.parse(localStorage.getItem(KEY)) || {};
@@ -6076,7 +6084,18 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
     unlocked = false, // the browser has let it play at least once
     blocked = false, // the browser refused to start it without a touch: wait for one instead of asking again
     force = false, // Play pressed in a music room: play there anyway, this visit
-    why = '';
+    why = '',
+    leaving = false; // a link was pressed: fade with the page
+  // iPhones ignore a page's volume for a player: no fading or dipping there, only playing or not
+  a.volume = 0.5;
+  const fades = a.volume === 0.5;
+  a.volume = 0;
+  // did the last page leave the music playing, just now? Then this one carries it on
+  let carried = false;
+  try {
+    carried = Date.now() - +sessionStorage.getItem('vs-music-left') < 15000;
+    sessionStorage.setItem('vs-music-left', '0');
+  } catch (e) {}
   const src = n => 'songs/' + SONGS[n][0] + '.mp3';
   const cue = (n, t = 0) => {
     st.i = (n + SONGS.length) % SONGS.length;
@@ -6187,26 +6206,47 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   } catch (e) {}
 
   /* ---------- the fade: one small loop decides how loud it should be ---------- */
-  const TICK = 0.12;
-  let pageSound = false;
-  const tick = () => {
+  const TICK = 0.04, // small steps, so a fade glides
+    LISTEN = 3; // the room is listened to on every third one
+  let n = 0,
+    pageSound = false, // the room has the floor
+    dip = false, // a short sound: down a little, not away
+    hard = false, // a film, or a room that asked: go quickly
+    rested = false, // it went quiet for the room, so it comes back slowly
+    tail = carried && fades ? TAIL : 0;
+  const listen = () => {
+    const dt = TICK * LISTEN;
     // about -48 dB: a real sound, not a denormal or a faded tail
     const live = flags.fxover == null && webLevel() > 0.004;
-    loudFor = live ? loudFor + TICK : 0;
-    quietFor = live ? 0 : quietFor + TICK;
-    // Web Audio counts after half a second of sound (a click or a single chime doesn't send the music away),
-    // and lets it back after two and a half seconds of quiet; a film or a song on the page counts at once
+    quietFor = live ? 0 : quietFor + dt;
+    // the gaps between notes don't start the count again
+    if (live) loudFor += dt;
+    else if (quietFor > 0.8) loudFor = 0;
     const film = mediaSounding();
     // rooms that play through players this can't hear (the Turntable, the Library's pill) say so in VS_PAGE_SOUND
     const told = window.VS_PAGE_SOUND === true;
-    if (film || told || loudFor >= 0.5) pageSound = true;
-    else if (quietFor >= 2.5) pageSound = false;
-    const room = MUSIC_ROOMS.includes(page) && !force;
+    if (film || told) {
+      pageSound = hard = true;
+      quietFor = Math.min(quietFor, 2.5); // back two and a half seconds after it ends
+    } else if (loudFor >= (fades ? 2.5 : 1.2)) {
+      if (!pageSound) hard = false;
+      pageSound = true;
+    } else if (quietFor >= 5) pageSound = false;
+    // a sound of its own for a quarter of a second dips the music; it stays down until two quiet seconds have passed, so a
+    // run of taps is one dip and not a dozen
+    if (loudFor >= 0.25) dip = true;
+    else if (quietFor >= 2) dip = false;
+  };
+  const tick = () => {
+    if (n++ % LISTEN === 0) listen();
+    if (tail > 0) tail = pageSound || dip ? 0 : tail - TICK;
+    const resting = MUSIC_ROOMS.includes(page) && !force,
+      room = resting && tail <= 0;
     const off = document.body && document.body.classList.contains('vs-off');
     const yieldTab = document.hidden && performance.now() - otherTab < 5000;
     why = !st.on
       ? 'Paused'
-      : room
+      : resting
         ? 'Resting. This room plays its own sound'
         : off
           ? 'Resting. The room is switched off'
@@ -6218,16 +6258,26 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
                 ? 'Touch anywhere to start'
                 : '';
     const want = st.on && !room && !off && !pageSound && !yieldTab;
-    const step = TICK / (want ? FADE_IN : FADE_OUT);
-    level = want ? Math.min(1, level + step) : Math.max(0, level - step);
+    const to = !want || leaving ? 0 : (dip || (resting && !room)) && fades ? DIP : 1;
+    let secs;
+    if (to >= level) secs = rested ? FADE_BACK : carried ? FADE_ON : FADE_IN;
+    else if (leaving) secs = FADE_LEAVE;
+    else if (!fades) secs = 0.1;
+    else if (to) secs = FADE_OUT;
+    else secs = st.on && !off && !yieldTab && (pageSound ? !hard : room) ? FADE_CROSS : FADE_OUT;
+    const step = TICK / secs;
+    level = to > level ? Math.min(to, level + step) : Math.max(to, level - step);
+    if (level === 1) carried = rested = false;
     a.volume = Math.max(0, Math.min(1, level * level * st.vol * (window.VS_VOLUME ?? 0.8)));
-    if (want && a.paused && !blocked) {
+    if (want && !leaving && a.paused && !blocked) {
       if (!a.src) cue(st.i, st.t);
       play();
     } else if (!want && level === 0 && !a.paused) {
       a.pause();
+      rested = st.on && pageSound;
       save();
     }
+    if (n % LISTEN) return;
     if (!a.paused && bc && !document.hidden) bc.postMessage('playing');
     paint();
   };
@@ -6443,12 +6493,32 @@ body.vs-quiet .vs-paw.on { opacity: .45; }
   if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });
   else start();
   setInterval(() => !a.paused && save(), 2000);
+  // a link to another page: the music goes down with the picture, from the moment the mouse button does (the next page can
+  // open within a blink of the click). If this page is still here after a while, it comes back
+  let stay = 0;
+  const going = (e, ms) => {
+    const l = e.target.closest && e.target.closest('a[href]');
+    if (!l || e.button || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((l.target && l.target !== '_self') || l.hasAttribute('download') || !/^https?:$/.test(l.protocol)) return;
+    if (l.origin === location.origin && l.pathname === location.pathname && l.hash) return;
+    leaving = true;
+    clearTimeout(stay);
+    stay = setTimeout(() => (leaving = false), ms);
+  };
+  addEventListener('pointerdown', e => e.pointerType === 'mouse' && going(e, 900)); // (a finger may only be scrolling)
+  addEventListener('click', e => going(e, 6000));
   addEventListener('pagehide', () => {
+    try {
+      if (!a.paused) sessionStorage.setItem('vs-music-left', String(Date.now()));
+    } catch (e) {}
     save();
     a.pause();
   });
   addEventListener('pageshow', e => {
     if (e.persisted) {
+      clearTimeout(stay);
+      leaving = false;
+      carried = true;
       level = 0;
       tick();
     }
